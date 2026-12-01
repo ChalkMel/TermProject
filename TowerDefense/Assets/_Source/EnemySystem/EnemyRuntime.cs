@@ -7,6 +7,7 @@ using EnemySystem.Status;
 using LevelSystem;
 using ResourceSystem;
 using SoundSystem;
+using UnityEngine.EventSystems;
 
 namespace EnemySystem
 {
@@ -42,6 +43,27 @@ namespace EnemySystem
     private bool _reachedBase;
     private bool _isDying;
     
+    public string DisplayName =>
+      enemyType != null && !string.IsNullOrEmpty(enemyType.DisplayName)
+        ? enemyType.DisplayName
+        : (enemyType != null ? enemyType.name : name);
+
+    public float MaxHealth => _maxHealth;
+    public float Speed     => _speed;
+    public float Damage    => _damage;
+    public int   Reward    => _reward;
+
+    private void OnMouseEnter()
+    {
+      if (!IsAlive) return;
+      if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+      EnemyTooltip.Instance?.Show(this);
+    }
+
+    private void OnMouseExit()
+    {
+      EnemyTooltip.Instance?.Hide();
+    }
 
     public EnemyStatusController Status { get; private set; }
     public EnemyConfig Config => enemyType;

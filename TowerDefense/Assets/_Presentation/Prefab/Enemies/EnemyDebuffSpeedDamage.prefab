@@ -282,8 +282,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be45a094e7305574e93bfdd14db33aed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyType: {fileID: 0}
+  enemyType: {fileID: 11400000, guid: fb2487f1b07923f4f93ad02027b18f70, type: 2}
   healthBar: {fileID: 7241128973900138494}
+  manaPerKill: 5
   deathParticles: {fileID: 5179872947947195641}
   deathDelay: 1
   autoDelayFromParticles: 0
@@ -480,9 +481,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 053cafbff26043f18c7ddc3a7007081e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  radius: 3
   targetStat: 1
   multiplier: 1.7
-  radius: 3
 --- !u!1 &6654871482453088871
 GameObject:
   m_ObjectHideFlags: 0

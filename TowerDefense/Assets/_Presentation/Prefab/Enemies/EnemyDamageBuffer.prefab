@@ -195,8 +195,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be45a094e7305574e93bfdd14db33aed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyType: {fileID: 0}
+  enemyType: {fileID: 11400000, guid: 724f4d6357eb23a4186cae0f3b846761, type: 2}
   healthBar: {fileID: 7241128973900138494}
+  manaPerKill: 5
   deathParticles: {fileID: 5179872947947195641}
   deathDelay: 1
   autoDelayFromParticles: 0

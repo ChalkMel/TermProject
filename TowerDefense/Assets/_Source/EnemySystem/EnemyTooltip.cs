@@ -1,75 +1,94 @@
 using TMPro;
-using UI;
 using UnityEngine;
-using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 namespace EnemySystem
 {
     public class EnemyTooltip : MonoBehaviour
     {
-        [Header("UI")]
+        public static EnemyTooltip Instance { get; private set; }
+
+        [SerializeField] private GameObject panel;
         [SerializeField] private TextMeshProUGUI nameText;
         [SerializeField] private TextMeshProUGUI statsText;
-        [SerializeField] private Image healthFill;
+        [SerializeField] private Vector2 screenOffset = new Vector2(0f, 80f);
 
-        [Header("Positioning")]
-        [SerializeField] private Vector2 screenOffset = new Vector2(0f, -120f);
-        [SerializeField] private float edgePadding = 8f;
-
-        private RectTransform _rect;
+        private RectTransform _panelRect;
         private RectTransform _canvasRect;
+        private Canvas _canvas;
         private Camera _uiCamera;
+
+        private EnemyRuntime _current;
+        private float _lastHp = -1f;
 
         private void Awake()
         {
-            _rect = transform as RectTransform;
+            if (Instance != null && Instance != this) { Destroy(gameObject); return; }
+            Instance = this;
 
-            var canvas = GetComponentInParent<Canvas>();
-            if (canvas != null)
+            if (panel != null) _panelRect = panel.GetComponent<RectTransform>();
+            _canvas = GetComponentInParent<Canvas>();
+            if (_canvas != null)
             {
-                _canvasRect = canvas.transform as RectTransform;
-                if (canvas.renderMode != RenderMode.ScreenSpaceOverlay)
-                    _uiCamera = canvas.worldCamera;
+                _canvasRect = _canvas.transform as RectTransform;
+                if (_canvas.renderMode != RenderMode.ScreenSpaceOverlay)
+                    _uiCamera = _canvas.worldCamera;
             }
-
-            gameObject.SetActive(false);
+            Hide();
         }
 
-        public void Show(EnemyRuntime enemy, Vector2 screenPos)
+        private void OnDestroy()
         {
-            if (enemy == null || enemy.Config == null) return;
+            if (Instance == this) Instance = null;
+        }
 
-            gameObject.SetActive(true);
-
-            if (nameText != null)
-                nameText.text = enemy.Config.name;
-
-            if (statsText != null)
-            {
-                var status = enemy.Status;
-                string slow = status != null && status.IsSlowed
-                    ? $"\nSlowed: {(1f - status.MoveSpeedMultiplier) * 100f:F0}%"
-                    : "";
-                statsText.text =
-                    $"HP: {enemy.CurrentHealth:F0}\n" +
-                    $"Damage: {enemy.Config.Damage:F0}" +
-                    slow;
-            }
-
-            if (healthFill != null)
-                healthFill.fillAmount = enemy.Config.MaxHealth > 0
-                    ? enemy.CurrentHealth / enemy.Config.MaxHealth
-                    : 0f;
-
-            LayoutRebuilder.ForceRebuildLayoutImmediate(_rect);
-            TooltipPositioner.PlaceNearScreenPoint(
-                _rect, _canvasRect, _uiCamera, screenPos, screenOffset, edgePadding);
+        public void Show(EnemyRuntime enemy)
+        {
+            if (enemy == null || !enemy.IsAlive) return;
+            _current = enemy;
+            _lastHp = -1f;
+            if (panel != null) panel.SetActive(true);
+            Refresh();
         }
 
         public void Hide()
         {
-            gameObject.SetActive(false);
-            
+            _current = null;
+            if (panel != null) panel.SetActive(false);
+        }
+
+        private void LateUpdate()
+        {
+            if (_current == null) return;
+            if (!_current.IsAlive) { Hide(); return; }
+            Refresh();
+            Position();
+        }
+
+        private void Refresh()
+        {
+            if (_current == null) return;
+            if (Mathf.Abs(_current.CurrentHealth - _lastHp) < 0.01f) return;
+            _lastHp = _current.CurrentHealth;
+
+            if (nameText != null) nameText.text = _current.DisplayName;
+            if (statsText != null)
+                statsText.text =
+                    $"HP: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}\n" +
+                    $"Damage: {_current.Damage:F1}\n" +
+                    $"Speed: {_current.Speed:F1}\n" +
+                    $"Reward: {_current.Reward}";
+        }
+
+        private void Position()
+        {
+            if (_panelRect == null || _canvasRect == null || _current == null) return;
+            if (Camera.main == null) return;
+
+            Vector3 screenPos = Camera.main.WorldToScreenPoint(_current.transform.position);
+            RectTransformUtility.ScreenPointToLocalPointInRectangle(
+                _canvasRect, screenPos, _uiCamera, out Vector2 localPoint);
+            _panelRect.anchoredPosition = localPoint + screenOffset;
         }
     }
 }

@@ -1,10 +1,11 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Abilities
 {
-    public class AbilityButton : MonoBehaviour
+    public class AbilityButton : MonoBehaviour,  IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Button button;
         [SerializeField] private TextMeshProUGUI label;
@@ -49,6 +50,17 @@ namespace Abilities
             {
                 label.text = _controller.IsOnCooldown(_config.Type) ? $"{_config.DisplayName} ({_controller.CooldownRemaining(_config.Type):0.0}s)" : $"{_config.DisplayName} ({_config.ManaCost})";
             }
+        }
+        
+        public void OnPointerEnter(PointerEventData eventData)
+        {
+            if (_config == null) return;
+            AbilityTooltip.Instance?.Show(_config, (RectTransform)transform);
+        }
+
+        public void OnPointerExit(PointerEventData eventData)
+        {
+            AbilityTooltip.Instance?.Hide();
         }
     }
 }
