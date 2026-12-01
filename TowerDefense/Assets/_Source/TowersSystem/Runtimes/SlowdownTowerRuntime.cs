@@ -1,62 +1,89 @@
 using System.Collections.Generic;
 using UnityEngine;
 using EnemySystem;
+using EnemySystem.StatusEffects;
 
 namespace TowersSystem.Runtimes
 {
     public class SlowdownTowerRuntime : TowerRuntimeBase
     {
-        private const int slow_bonus_per_level = 5;
-        private const float range_bonus_per_level = .2f;
-        private int maxLevel = 7;
+        private const int SlowBonusPerLevel = 5;
+        private const float RangeBonusPerLevel = 0.2f;
 
-        private readonly List<EnemyRuntime> _slowedEnemies = new();
+        private readonly Dictionary<EnemyRuntime, SlowEffect>
+            _affectedEnemies = new();
+
         private int _levelBuffBonus;
 
         public float EffectiveSlowPercent =>
-            Mathf.Min(Config.Buff + _levelBuffBonus);
+            Mathf.Clamp(Config.Buff + _levelBuffBonus, 0f, 100f);
 
-        protected override Color GizmoColor => new Color(0.4f, 0.7f, 1f);
-
-        public override bool UpgradeTower()
-        {
-            if (!base.UpgradeTower()) return false;
-            _levelBuffBonus += slow_bonus_per_level;
-            _levelRangeBonus += range_bonus_per_level;
-            RefreshSlows();
-            return true;
-        }
+        protected override Color GizmoColor =>
+            new Color(0.4f, 0.7f, 1f);
 
         public override void OnEnemyEnteredRange(EnemyRuntime enemy)
         {
-            if (enemy == null) return;
-            enemy.Status.AddSlow(this, EffectiveSlowPercent / 100f);
-            if (!_slowedEnemies.Contains(enemy))
-                _slowedEnemies.Add(enemy);
+            if (enemy == null || !enemy.IsAlive)
+                return;
+
+            if (_affectedEnemies.ContainsKey(enemy))
+                return;
+
+            var effect = new SlowEffect(
+                enemy.Status,
+                EffectiveSlowPercent / 100f
+            );
+
+            _affectedEnemies.Add(enemy, effect);
+
+            enemy.Status.Apply(this, effect);
         }
 
         public override void OnEnemyExitedRange(EnemyRuntime enemy)
         {
-            if (enemy == null) return;
-            enemy.Status.RemoveSlow(this);
-            _slowedEnemies.Remove(enemy);
+            if (enemy == null)
+                return;
+
+            if (!_affectedEnemies.TryGetValue(enemy, out var effect))
+                return;
+
+            _affectedEnemies.Remove(enemy);
+
+            enemy.Status.Remove(this, effect);
         }
 
-        private void RefreshSlows()
+        public override bool UpgradeTower()
         {
-            for (int i = _slowedEnemies.Count - 1; i >= 0; i--)
+            if (!base.UpgradeTower())
+                return false;
+
+            _levelBuffBonus += SlowBonusPerLevel;
+            _levelRangeBonus += RangeBonusPerLevel;
+
+            RefreshEffects();
+
+            return true;
+        }
+
+        private void RefreshEffects()
+        {
+            foreach (var pair in _affectedEnemies)
             {
-                var e = _slowedEnemies[i];
-                if (e == null) { _slowedEnemies.RemoveAt(i); continue; }
-                e.Status.AddSlow(this, EffectiveSlowPercent / 100f);
+                pair.Value.SetValue(
+                    EffectiveSlowPercent / 100f
+                );
             }
         }
 
         public override void OnBeforeDestroy()
         {
-            foreach (var e in _slowedEnemies)
-                if (e != null) e.Status.RemoveSlow(this);
-            _slowedEnemies.Clear();
+            foreach (var pair in _affectedEnemies)
+            {
+                if (pair.Key != null)
+                    pair.Key.Status.Remove(this, pair.Value);
+            }
+
+            _affectedEnemies.Clear();
         }
 
         public override string GetTooltipText()
@@ -66,14 +93,19 @@ namespace TowersSystem.Runtimes
                    $"Slow: -{EffectiveSlowPercent}%\n" +
                    $"Range: {Range:F1}";
         }
-        
+
         public override string GetUpgradePreviewText()
         {
-            float nextSlow  = Mathf.Min(Config.Buff + _levelBuffBonus + slow_bonus_per_level);
-            float nextRange = Range + level_range_bonus + range_bonus_per_level;
+            float nextSlow = Mathf.Clamp(
+                Config.Buff + _levelBuffBonus + SlowBonusPerLevel,
+                0f,
+                100f
+            );
 
-            return $"Slow:\n -{EffectiveSlowPercent}% → <color={color}>-{nextSlow}%\n</color={color}>" +
-                   $"Range:\n {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
+            float nextRange = Range + _levelRangeBonus + RangeBonusPerLevel;
+
+            return $"Slow:\n -{EffectiveSlowPercent}% → -{nextSlow}%\n" +
+                   $"Range:\n {Range:F1} → {nextRange:F1}";
         }
     }
 }

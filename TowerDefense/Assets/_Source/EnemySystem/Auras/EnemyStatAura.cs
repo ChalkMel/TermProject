@@ -1,22 +1,43 @@
-using EnemySystem.Status;
 using UnityEngine;
+using Core.Effects;
+using EnemySystem.Status;
 
 namespace EnemySystem.Auras
 {
-  public class EnemyStatAura : EnemyAuraEmitter
-  {
-    [SerializeField] private EnemyStat targetStat = EnemyStat.OutgoingDamage;
-    [Tooltip("Множитель: 1.1 = +10%, 0.9 = -10%.")]
-    [SerializeField] private float multiplier = 1.1f;
-
-    protected override void OnEnemyEntered(EnemyRuntime enemy)
+    public sealed class EnemyStatAura : EnemyAuraEmitterBase
     {
-      enemy.Status.AddMultiplier(this, targetStat, multiplier);
-    }
+        [SerializeField] private EnemyStat targetStat =
+            EnemyStat.OutgoingDamage;
 
-    protected override void OnEnemyExited(EnemyRuntime enemy)
-    {
-      enemy.Status.RemoveMultiplier(this, targetStat);
+        [SerializeField] private float multiplier = 1.1f;
+
+        protected override Component FindTarget(Collider2D other)
+        {
+            return other.GetComponentInParent<EnemyRuntime>();
+        }
+
+        protected override bool IsValidTarget(Component target)
+        {
+            var enemy = target as EnemyRuntime;
+
+            return enemy != null
+                   && enemy != GetComponentInParent<EnemyRuntime>()
+                   && enemy.IsAlive;
+        }
+
+        protected override StatusEffectHost GetStatusHost(Component target)
+        {
+            return target.GetComponent<EnemyStatusController>();
+        }
+
+        protected override IStatusEffect CreateEffect(StatusEffectHost host)
+        {
+            var enemy = (EnemyStatusController)host;
+
+            return new ModifierStatusEffect(
+                enemy.GetMultiplierSet(targetStat),
+                multiplier
+            );
+        }
     }
-  }
 }

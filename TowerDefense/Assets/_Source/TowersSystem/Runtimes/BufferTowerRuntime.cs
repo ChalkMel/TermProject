@@ -1,71 +1,87 @@
 using System.Collections.Generic;
 using UnityEngine;
 using TowersSystem.Stats;
+using TowersSystem.StatusEffects;
 
 namespace TowersSystem.Runtimes
 {
     public class BufferTowerRuntime : TowerRuntimeBase
     {
-        [Header("Upgrade Bonus")]
-        private const int buff_bonus_per_level = 5;
-        private const float range_bonus_per_level = 0.2f;
-        private int maxLevel = 5;
+        private const int BuffBonusPerLevel = 5;
+        private const float RangeBonusPerLevel = 0.2f;
 
-        private readonly List<AttackerTowerRuntime> _buffedAttackers = new();
+        private readonly Dictionary<AttackerTowerRuntime, TowerDamageMultiplierEffect>
+            _buffedAttackers = new();
+
         private int _levelBuffBonus;
 
-        public int EffectiveBuff => (int)(Config.Buff + _levelBuffBonus);
+        public int EffectiveBuff =>
+            (int)(Config.Buff + _levelBuffBonus);
 
         protected override Color GizmoColor => Color.cyan;
 
         public override bool UpgradeTower()
         {
-            if (!base.UpgradeTower()) return false;
-            _levelBuffBonus += buff_bonus_per_level;
-            _levelRangeBonus += range_bonus_per_level;
+            if (!base.UpgradeTower())
+                return false;
+
+            _levelBuffBonus += BuffBonusPerLevel;
+            _levelRangeBonus += RangeBonusPerLevel;
+
             RefreshBuffs();
+
             return true;
         }
 
         public override void OnTowerEnteredRange(TowerRuntimeBase other)
         {
-            if (other is AttackerTowerRuntime attacker)
-            {
-                ApplyBuff(attacker);
-                if (!_buffedAttackers.Contains(attacker))
-                    _buffedAttackers.Add(attacker);
-            }
+            if (other is not AttackerTowerRuntime attacker)
+                return;
+
+            if (_buffedAttackers.ContainsKey(attacker))
+                return;
+
+            var effect = new TowerDamageMultiplierEffect(
+                attacker.Status,
+                1f + EffectiveBuff / 100f
+            );
+
+            _buffedAttackers.Add(attacker, effect);
+
+            attacker.Status.Apply(this, effect);
         }
 
         public override void OnTowerExitedRange(TowerRuntimeBase other)
         {
-            if (other is AttackerTowerRuntime attacker)
-            {
-                RemoveBuff(attacker);
-                _buffedAttackers.Remove(attacker);
-            }
+            if (other is not AttackerTowerRuntime attacker)
+                return;
+
+            if (!_buffedAttackers.TryGetValue(attacker, out var effect))
+                return;
+
+            _buffedAttackers.Remove(attacker);
+
+            attacker.Status.Remove(this, effect);
         }
-
-        private void ApplyBuff(AttackerTowerRuntime attacker) =>
-            attacker.Status.AddMultiplier(this, TowerStat.OutgoingDamage, 1f + EffectiveBuff / 100f);
-
-        private void RemoveBuff(AttackerTowerRuntime attacker) =>
-            attacker.Status.RemoveMultiplier(this, TowerStat.OutgoingDamage);
 
         private void RefreshBuffs()
         {
-            for (int i = _buffedAttackers.Count - 1; i >= 0; i--)
+            foreach (var pair in _buffedAttackers)
             {
-                var a = _buffedAttackers[i];
-                if (a == null) { _buffedAttackers.RemoveAt(i); continue; }
-                ApplyBuff(a);
+                pair.Value.SetValue(
+                    1f + EffectiveBuff / 100f
+                );
             }
         }
 
         public override void OnBeforeDestroy()
         {
-            foreach (var a in _buffedAttackers)
-                if (a != null) RemoveBuff(a);
+            foreach (var pair in _buffedAttackers)
+            {
+                if (pair.Key != null)
+                    pair.Key.Status.Remove(this, pair.Value);
+            }
+
             _buffedAttackers.Clear();
         }
 
@@ -76,14 +92,14 @@ namespace TowersSystem.Runtimes
                    $"Damage Buff: +{EffectiveBuff}%\n" +
                    $"Range: {Range:F1}";
         }
-        
+
         public override string GetUpgradePreviewText()
         {
-            int nextBuff    = EffectiveBuff + buff_bonus_per_level;
-            float nextRange = Range + level_range_bonus + range_bonus_per_level;
+            int nextBuff = EffectiveBuff + BuffBonusPerLevel;
+            float nextRange = Range + _levelRangeBonus + RangeBonusPerLevel;
 
-            return $"Buff:\n +{EffectiveBuff}% → +<color={color}>{nextBuff}%\n</color={color}>" +
-                   $"Range:\n {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
+            return $"Buff:\n +{EffectiveBuff}% → +{nextBuff}%\n" +
+                   $"Range:\n {Range:F1} → {nextRange:F1}";
         }
     }
 }

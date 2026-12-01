@@ -1,61 +1,42 @@
-using System.Collections.Generic;
+using UnityEngine;
+using Core.Effects;
 using TowersSystem.Runtimes;
 using TowersSystem.Stats;
-using UnityEngine;
+using TowersSystem.StatusEffects;
 
 namespace EnemySystem.Auras
 {
-    [RequireComponent(typeof(CircleCollider2D))]
-    public class TowerStatDebuffAura : MonoBehaviour
+    public sealed class TowerStatDebuffAura : EnemyAuraEmitterBase
     {
-        [SerializeField] private TowerStat targetStat = TowerStat.OutgoingDamage;
-        [Tooltip("Множитель: 0.9 = -10%.")]
+        [SerializeField] private TowerStat targetStat =
+            TowerStat.OutgoingDamage;
+
         [SerializeField] private float multiplier = 0.9f;
-        [SerializeField] private float radius = 3f;
 
-        private readonly HashSet<TowerRuntimeBase> _towers = new();
-        private CircleCollider2D _collider;
-        private EnemyRuntime _owner;
-
-        private void Awake()
+        protected override Component FindTarget(Collider2D other)
         {
-            _collider = GetComponent<CircleCollider2D>();
-            _collider.isTrigger = true;
-            _collider.radius = radius;
-
-            _owner = GetComponentInParent<EnemyRuntime>();
-            if (_owner != null) _owner.OnEnemyDied += HandleOwnerDied;
+            return other.GetComponentInParent<TowerRuntimeBase>();
         }
 
-        private void OnDestroy()
+        protected override StatusEffectHost GetStatusHost(Component target)
         {
-            if (_owner != null) _owner.OnEnemyDied -= HandleOwnerDied;
-            ClearAll();
+            return target.GetComponent<TowerStatusController>();
         }
 
-        private void HandleOwnerDied(EnemyRuntime _) => ClearAll();
-
-        private void ClearAll()
+        protected override IStatusEffect CreateEffect(StatusEffectHost host)
         {
-            foreach (var t in _towers)
-                if (t != null) t.Status.RemoveMultiplier(this, targetStat);
-            _towers.Clear();
-        }
+            var tower = (TowerStatusController)host;
 
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            var tower = other.GetComponentInParent<TowerRuntimeBase>();
-            if (tower == null) return;
-            if (_towers.Add(tower))
-                tower.Status.AddMultiplier(this, targetStat, multiplier);
-        }
+            return targetStat switch
+            {
+                TowerStat.OutgoingDamage =>
+                    new TowerDamageMultiplierEffect(tower, multiplier),
 
-        private void OnTriggerExit2D(Collider2D other)
-        {
-            var tower = other.GetComponentInParent<TowerRuntimeBase>();
-            if (tower == null) return;
-            if (_towers.Remove(tower))
-                tower.Status.RemoveMultiplier(this, targetStat);
+                TowerStat.AttackSpeed =>
+                    new TowerAttackSpeedEffect(tower, multiplier),
+
+                _ => null
+            };
         }
     }
 }
