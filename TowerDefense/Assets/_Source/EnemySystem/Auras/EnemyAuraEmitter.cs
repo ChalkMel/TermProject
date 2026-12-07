@@ -6,7 +6,7 @@ using Core.Effects;
 namespace EnemySystem.Auras
 {
     [RequireComponent(typeof(CircleCollider2D))]
-    public abstract class EnemyAuraEmitterBase : MonoBehaviour
+    public abstract class EnemyAuraEmitter: MonoBehaviour
     {
         [SerializeField] private float radius = 3f;
 

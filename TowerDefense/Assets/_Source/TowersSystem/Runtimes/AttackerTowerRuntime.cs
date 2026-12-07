@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using EnemySystem;
+using TowersSystem.Stats;
 
 namespace TowersSystem.Runtimes
 {
@@ -14,7 +15,7 @@ namespace TowersSystem.Runtimes
         
 
         public float Damage =>
-            (Tower.Damage + _levelDamageBonus) * Status.DamageMultiplier;
+            (Tower.Damage + _levelDamageBonus) * Status.GetMultiplier(TowerStat.OutgoingDamage);
 
         public bool IsReadyToShoot => _currentCooldown <= 0f;
 
@@ -31,7 +32,7 @@ namespace TowersSystem.Runtimes
         {
             if (Paused) return;
             if (_currentCooldown > 0f)
-                _currentCooldown -= Time.deltaTime * Status.AttackSpeedMultiplier;
+                _currentCooldown -= Time.deltaTime * Status.GetMultiplier(TowerStat.AttackSpeed);;
 
             UpdateTarget();
             if (IsReadyToShoot && _currentTarget != null) Shoot();
@@ -105,7 +106,7 @@ namespace TowersSystem.Runtimes
 
         public override string GetTooltipText()
         {
-            float buffPercent = (Status.DamageMultiplier - 1f) * 100f;
+            float buffPercent = (Status.GetMultiplier(TowerStat.OutgoingDamage) - 1f) * 100f;
             string buffLine = Mathf.Abs(buffPercent) > 0.01f
                 ? $"\nBuff: {(buffPercent >= 0 ? "+" : "")}{buffPercent:F0}%"
                 : "";
@@ -113,12 +114,12 @@ namespace TowersSystem.Runtimes
             return $"<b>{Config.Name}</b> (Lv. {Level})\n" +
                    $"Damage: {Damage}\n" +
                    $"Range: {Range:F1}\n" +
-                   $"Cooldown: {Config.Cooldown * Status.AttackSpeedMultiplier}s{buffLine}";
+                   $"Cooldown: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
         }
         public override string GetUpgradePreviewText()
         {
             float nextBonus  = _levelDamageBonus + Config.Damage * 0.3f;
-            float nextDamage = (Config.Damage + nextBonus) * Status.DamageMultiplier;
+            float nextDamage = (Config.Damage + nextBonus) * Status.GetMultiplier(TowerStat.OutgoingDamage);
             float nextRange  = Range + level_range_bonus;
 
             return $"Damage:\n {Damage:F1} → <color={color}>{nextDamage:F1}\n</color={color}>" +

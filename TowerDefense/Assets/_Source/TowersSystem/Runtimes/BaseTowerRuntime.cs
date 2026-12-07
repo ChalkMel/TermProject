@@ -31,6 +31,7 @@ namespace TowersSystem.Runtimes
     public virtual float Range => Tower.Range + _levelRangeBonus;
     
     protected bool Paused;
+    private EnemyPath _path;
     public virtual void PauseGameplay()  => Paused = true;
     public virtual void ResumeGameplay() => Paused = false;
 
@@ -40,13 +41,17 @@ namespace TowersSystem.Runtimes
       if (Status == null) Status = gameObject.AddComponent<TowerStatusController>();
     }
 
-    public void Initialize(TowerConfig config, Vector3Int cellPosition, IAudioService audio)
+    public void Initialize(TowerConfig config, Vector3Int cellPosition, IAudioService audio, EnemyPath path)
     {
       Tower = config;
       CellPosition = cellPosition;
       Audio = audio;
+      _path = path;
       name = $"Tower_{config.Name}";
       _upgradeFX = Instantiate(Tower.UpgradeFX, transform);
+      var facing = GetComponent<TowerFacing>();
+      if (facing == null) facing = gameObject.AddComponent<TowerFacing>();
+      
       OnInitialized();
     }
 

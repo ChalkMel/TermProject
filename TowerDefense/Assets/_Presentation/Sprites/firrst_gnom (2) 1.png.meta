@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 9262359731bfd564a83d208a515c4f50
+guid: 9143d9a3b10099c4bae536a7c24b0835
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -3454738343640677128
-    second: tort_gnom 1 (1)_0
+      213: 6112808283443204549
+    second: firrst_gnom (2) 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: tort_gnom 1 (1)_0
+      name: firrst_gnom (2) 1_0
       rect:
         serializedVersion: 2
-        x: 5
-        y: 0
-        width: 183
-        height: 188
+        x: 0
+        y: 8
+        width: 500
+        height: 492
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8f4406bc7cd4e00d0800000000000000
-      internalID: -3454738343640677128
+      spriteID: 5c192ba2fbe05d450800000000000000
+      internalID: 6112808283443204549
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      tort_gnom 1 (1)_0: -3454738343640677128
+      firrst_gnom (2) 1_0: 6112808283443204549
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

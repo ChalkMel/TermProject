@@ -1,3 +1,4 @@
+using EnemySystem;
 using SoundSystem;
 using TowersSystem.Config;
 using TowersSystem.Runtimes;
@@ -10,11 +11,13 @@ namespace TowersSystem.BuildSystem
   {
     private readonly Tilemap _tilemap;
     private readonly IAudioService _audio;
+    private readonly EnemyPath _path;
 
-    public TowerFactory(Tilemap tilemap, IAudioService audio)
+    public TowerFactory(Tilemap tilemap, IAudioService audio, EnemyPath path = null)
     {
       _tilemap = tilemap;
-      _audio   = audio;
+      _audio = audio;
+      _path = path;
     }
 
     public TowerRuntimeBase Create(TowerConfig config, Vector3Int cell)
@@ -28,7 +31,10 @@ namespace TowersSystem.BuildSystem
       rb.bodyType = RigidbodyType2D.Kinematic;
 
       var runtime = AddTowerComponent(go, config.Type);
-      runtime.Initialize(config, cell, _audio);
+      runtime.Initialize(config, cell, _audio, _path);
+      
+      var facing = go.AddComponent<TowerFacing>();
+      facing.Initialize(_path, _tilemap, cell);
       
       SetupRangeDetection(runtime);
       
@@ -57,6 +63,7 @@ namespace TowersSystem.BuildSystem
     {
       if (tower == null) return;
 
+      _tilemap.SetTransformMatrix(tower.CellPosition, Matrix4x4.identity);
       _tilemap.SetTile(tower.CellPosition, null);
       tower.OnBeforeDestroy();
       Object.Destroy(tower.gameObject);

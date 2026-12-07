@@ -86,7 +86,6 @@ GameObject:
   - component: {fileID: 6959276075728136005}
   - component: {fileID: 3400057575301924317}
   - component: {fileID: 8461368707393785765}
-  - component: {fileID: 133417903285715627}
   m_Layer: 5
   m_Name: ToolTip Enemy
   m_TagString: Untagged
@@ -152,23 +151,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &133417903285715627
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2648977319334125127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 882faf44b2c24d188f0d4343342b71a5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  nameText: {fileID: 4461579258189170136}
-  statsText: {fileID: 3980261032129402997}
-  healthFill: {fileID: 8085328852816834454}
-  screenOffset: {x: 0, y: -120}
-  edgePadding: 8
 --- !u!1 &3336564659294714984
 GameObject:
   m_ObjectHideFlags: 0

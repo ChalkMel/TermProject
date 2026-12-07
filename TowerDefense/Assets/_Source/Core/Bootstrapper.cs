@@ -27,6 +27,7 @@ namespace Core
     [SerializeField] private AudioService audioService;
     [SerializeField] private GameFlowController gameFlow;
     [SerializeField] private MinigameHost minigameHost;
+    [SerializeField] private EnemyPath enemyPath;
 
     [Header("Level / Difficulty")]
     [SerializeField] private Base baseRef;
@@ -133,7 +134,7 @@ namespace Core
       _placementRange.SetColor(new Color(1f, 1f, 0f, 0.6f));
 
       _registry = new PlacedTowerRegistry();
-      _factory  = new TowerFactory(towerTilemap, audioService);
+      _factory  = new TowerFactory(towerTilemap, audioService, enemyPath);
       _preview  = placementController.gameObject.AddComponent<PlacementPreview>();
       _interaction = new TowerInteractionController(_credits, tooltip, _placementRange, audioService);
 

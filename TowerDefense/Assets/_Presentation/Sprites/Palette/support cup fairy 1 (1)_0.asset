@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: support cup fairy 1 (1)_0
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 8170676265500165575, guid: 67231060f1ed4024785162e3a0fc4f9b, type: 3}
+  m_Sprite: {fileID: -7648703296866257728, guid: ad3930e5ba8ee9840858d9531de69d24, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

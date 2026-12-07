@@ -1,3 +1,4 @@
+using TowersSystem.Stats;
 using UnityEngine;
 
 namespace TowersSystem.Runtimes
@@ -21,7 +22,7 @@ namespace TowersSystem.Runtimes
 
     public override string GetTooltipText()
     {
-      float buffPercent = (Status.DamageMultiplier - 1f) * 100f;
+      float buffPercent = (Status.GetMultiplier(TowerStat.OutgoingDamage) - 1f) * 100f;
       string buffLine = Mathf.Abs(buffPercent) > 0.01f
         ? $"\nBuff: {(buffPercent >= 0 ? "+" : "")}{buffPercent:F0}%"
         : "";
@@ -30,7 +31,7 @@ namespace TowersSystem.Runtimes
              $"Type: Stun\n" +
              $"Stun: {StunOnHit:F2}s\n" +
              $"Range: {Range:F1}\n" +
-             $"Cooldown: {Config.Cooldown * Status.AttackSpeedMultiplier}s{buffLine}";
+             $"Cooldown: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
     }
     
     public override string GetUpgradePreviewText()

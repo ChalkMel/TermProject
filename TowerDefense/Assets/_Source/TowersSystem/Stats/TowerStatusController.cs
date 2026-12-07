@@ -17,12 +17,7 @@ namespace TowersSystem.Stats
                     new ModifierSet(ModifierSet.Combine.Product)
                 }
             };
-
-        public float DamageMultiplier =>
-            GetMultiplier(TowerStat.OutgoingDamage);
-
-        public float AttackSpeedMultiplier =>
-            GetMultiplier(TowerStat.AttackSpeed);
+            
 
         public ModifierSet GetMultiplierSet(TowerStat stat)
         {

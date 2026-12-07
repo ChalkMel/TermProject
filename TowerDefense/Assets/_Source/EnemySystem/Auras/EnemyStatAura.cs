@@ -4,12 +4,15 @@ using EnemySystem.Status;
 
 namespace EnemySystem.Auras
 {
-    public sealed class EnemyStatAura : EnemyAuraEmitterBase
+    public sealed class EnemyStatAura : EnemyAuraEmitter
     {
         [SerializeField] private EnemyStat targetStat =
             EnemyStat.OutgoingDamage;
 
+        public EnemyStat TargetStat => targetStat;
+
         [SerializeField] private float multiplier = 1.1f;
+        public float Multiplier => multiplier;
 
         protected override Component FindTarget(Collider2D other)
         {

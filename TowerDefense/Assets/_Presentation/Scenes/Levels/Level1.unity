@@ -5109,8 +5109,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1051389873}
   m_HandleRect: {fileID: 1051389872}
   m_Direction: 0
-  m_Value: 0.00000030150787
-  m_Size: 0.8223904
+  m_Value: -0.00000030150807
+  m_Size: 0.8223722
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -10718,6 +10718,7 @@ MonoBehaviour:
   audioService: {fileID: 1736981939}
   gameFlow: {fileID: 2089406132}
   minigameHost: {fileID: 1523194174}
+  enemyPath: {fileID: 1245128357}
   baseRef: {fileID: 1178285884}
   heatSystem: {fileID: 1178285885}
   abilityController: {fileID: 1308153349}
@@ -13841,6 +13842,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1942780308}
     m_Modifications:
+    - target: {fileID: 2603000345818228029, guid: 6cbcd8b9ba2b78541983fc93817a6c51, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2648977319334125127, guid: 6cbcd8b9ba2b78541983fc93817a6c51, type: 3}
       propertyPath: m_Name
       value: ToolTip Abiliry
@@ -14602,6 +14607,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1942780308}
     m_Modifications:
+    - target: {fileID: 2603000345818228029, guid: 6cbcd8b9ba2b78541983fc93817a6c51, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2648977319334125127, guid: 6cbcd8b9ba2b78541983fc93817a6c51, type: 3}
       propertyPath: m_Name
       value: ToolTip Enemy

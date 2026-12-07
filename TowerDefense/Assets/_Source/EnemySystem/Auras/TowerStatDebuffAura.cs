@@ -6,12 +6,13 @@ using TowersSystem.StatusEffects;
 
 namespace EnemySystem.Auras
 {
-    public sealed class TowerStatDebuffAura : EnemyAuraEmitterBase
+    public sealed class TowerStatDebuffAura : EnemyAuraEmitter
     {
         [SerializeField] private TowerStat targetStat =
             TowerStat.OutgoingDamage;
-
+        public TowerStat TargetStat => targetStat;
         [SerializeField] private float multiplier = 0.9f;
+        public float Multiplier => multiplier;
 
         protected override Component FindTarget(Collider2D other)
         {

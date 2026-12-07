@@ -1,3 +1,4 @@
+using EnemySystem.Auras;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -72,12 +73,21 @@ namespace EnemySystem
             _lastHp = _current.CurrentHealth;
 
             if (nameText != null) nameText.text = _current.DisplayName;
+            
+            if(_current.gameObject.TryGetComponent( out EnemyStatAura emitter)){}
+            if(_current.gameObject.TryGetComponent( out TowerStatDebuffAura emitter2)){}
+            
             if (statsText != null)
                 statsText.text =
                     $"HP: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}\n" +
                     $"Damage: {_current.Damage:F1}\n" +
                     $"Speed: {_current.Speed:F1}\n" +
-                    $"Reward: {_current.Reward}";
+                    $"Reward: {_current.Reward}\n";
+            if(emitter != null)
+                statsText.text += $"{emitter.Multiplier} on {emitter.TargetStat}";
+            if(emitter2 != null)
+                statsText.text += $"{emitter2.Multiplier} on {emitter2.TargetStat}";
+            
         }
 
         private void Position()
