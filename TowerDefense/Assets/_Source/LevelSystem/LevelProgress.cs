@@ -6,6 +6,7 @@ namespace LevelSystem
   public static class LevelProgress
   {
     private const string CompletedSuffix = "_Completed";
+    private const bool UnlockAllForTesting = true;
 
     private static string Key(LevelConfig level) =>
       "Level_" + level.name + CompletedSuffix;
@@ -18,6 +19,7 @@ namespace LevelSystem
     
     public static bool IsUnlocked(LevelConfig level, IList<LevelConfig> orderedLevels)
     {
+      if (UnlockAllForTesting) return level != null;
       if (level == null || orderedLevels == null) return false;
 
       int idx = IndexOf(level, orderedLevels);
@@ -32,6 +34,7 @@ namespace LevelSystem
     
     public static int FirstUnlockedIndex(IList<LevelConfig> orderedLevels)
     {
+      if (UnlockAllForTesting) return 0;
       if (orderedLevels == null) return -1;
       for (int i = 0; i < orderedLevels.Count; i++)
         if (IsUnlocked(orderedLevels[i], orderedLevels)) return i;

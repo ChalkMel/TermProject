@@ -114,7 +114,7 @@ namespace TowersSystem.Runtimes
             return $"<b>{Config.Name}</b> (Ур. {Level})\n" +
                    $"Урон: {Damage}\n" +
                    $"Радиус: {Range:F1}\n" +
-                   $"Кулдаун: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
+                   $"Перезарядка: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
         }
         public override string GetUpgradePreviewText()
         {

@@ -96,6 +96,11 @@ public void ShowUpgradePreview()
 
 public void HideUpgradePreview()
 {
+    if (_rect == null)
+    {
+        _rect = transform as RectTransform;   // lazy init на случай порядка Awake
+        if (_rect == null) return;
+    }
     if (upgradePreviewText == null) return;
 
     bool wasActive = upgradePreviewText.gameObject.activeSelf;

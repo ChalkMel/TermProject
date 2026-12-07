@@ -126,7 +126,7 @@ namespace Tutorial
             if (step.Condition == TutorialConditionType.TowerUpgraded && _lastPlacedTower != null)
             {
                 var screenPos = Camera.main.WorldToScreenPoint(_lastPlacedTower.transform.position);
-                _towerPlacement.OpenTooltipFor(_lastPlacedTower, screenPos + new Vector3(0f,50f,0f));
+                _towerPlacement.OpenTooltipFor(_lastPlacedTower, screenPos + new Vector3(0f,140f,0f));
             }
             
             _baselinePlaced   = _towerPlaced;

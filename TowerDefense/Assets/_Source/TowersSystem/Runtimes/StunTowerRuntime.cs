@@ -31,7 +31,7 @@ namespace TowersSystem.Runtimes
              $"Тип: Станящий\n" +
              $"Стан: {StunOnHit:F2}s\n" +
              $"Радиус: {Range:F1}\n" +
-             $"Кулдаун: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
+             $"Перезарядка: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
     }
     
     public override string GetUpgradePreviewText()

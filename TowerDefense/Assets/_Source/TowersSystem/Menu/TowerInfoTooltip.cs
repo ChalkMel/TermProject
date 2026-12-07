@@ -87,7 +87,7 @@ namespace TowersSystem.Menu
                 case TowerType.Attacker:
                     return "Тип: Атакующий\n" 
                            + $"Урон: {c.Damage}\n" 
-                           + $"Кулдаун: {c.Cooldown}s\n";
+                           + $"Перезарядка: {c.Cooldown}s\n";
 
                 case TowerType.Buffer:
                     return "Тип: Поддерживающий\n" 
@@ -100,7 +100,7 @@ namespace TowersSystem.Menu
                 case TowerType.Stun:
                     return "Тип: Станящий\n"
                            + $"Стан: {c.StunDuration}s\n"
-                           + $"Кулдаун: {c.Cooldown}s\n";
+                           + $"Перезарядка: {c.Cooldown}s\n";
                 case TowerType.Blocker:
                     return "Тип: Блокирующий\n"
                            + $"Здоровье: {c.Damage}\n";

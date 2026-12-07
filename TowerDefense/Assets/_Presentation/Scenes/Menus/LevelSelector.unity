@@ -1082,7 +1082,7 @@ MonoBehaviour:
   m_ChildAlignment: 0
   m_StartCorner: 0
   m_StartAxis: 0
-  m_CellSize: {x: 300, y: 300}
+  m_CellSize: {x: 300, y: 250}
   m_Spacing: {x: 10, y: 10}
   m_Constraint: 1
   m_ConstraintCount: 3
@@ -1570,12 +1570,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   levels:
   - {fileID: 11400000, guid: 2786df780515df24eabaa4287bae2f97, type: 2}
-  - {fileID: 11400000, guid: 82fe53fe65606d044aa286a571ee9eaa, type: 2}
-  - {fileID: 11400000, guid: e28b1bf40669ab246973c21ead60f590, type: 2}
+  - {fileID: 11400000, guid: d819db734c68ff34b86d7fdd5fb2f57f, type: 2}
+  - {fileID: 11400000, guid: bff9cf41ec3f88c4689fa8644358b05b, type: 2}
+  - {fileID: 11400000, guid: f36c4a1321ada1749b059bbd99533f31, type: 2}
+  - {fileID: 11400000, guid: 27cde44bc3a16a64f814f76bd53787c5, type: 2}
+  - {fileID: 11400000, guid: a29d426c31b6ca845961119f0b5d4876, type: 2}
+  - {fileID: 11400000, guid: 29b8d10e1bf3e9d4c9fd28069c8cec25, type: 2}
   difficulties:
-  - {fileID: 11400000, guid: ae7f80ad59145bc42bcd9ef1c2df837b, type: 2}
+  - {fileID: 11400000, guid: 32ff107f54fddb34ea62bc902f672c98, type: 2}
   - {fileID: 11400000, guid: 4690bda751e946d4ea5a2897cb990236, type: 2}
-  defaultDifficulty: {fileID: 11400000, guid: ae7f80ad59145bc42bcd9ef1c2df837b, type: 2}
+  - {fileID: 11400000, guid: 3277eddc943a69a42aabd27981ad38dc, type: 2}
+  - {fileID: 11400000, guid: 570b42f5353b195478de223774431d20, type: 2}
+  defaultDifficulty: {fileID: 11400000, guid: 3277eddc943a69a42aabd27981ad38dc, type: 2}
   levelListView: {fileID: 1320105265}
   difficultyListView: {fileID: 1680706853}
   infoPanel: {fileID: 568550325}
@@ -1704,8 +1710,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -200.66, y: -15.0235}
-  m_SizeDelta: {x: -401.32, y: -732.6862}
+  m_AnchoredPosition: {x: -102.42, y: -15.0235}
+  m_SizeDelta: {x: -204.83, y: -732.686}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1680706850
 MonoBehaviour:
@@ -1724,7 +1730,7 @@ MonoBehaviour:
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 0
+  m_ChildAlignment: 4
   m_Spacing: 0
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
@@ -2287,8 +2293,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 272, y: -15.02301}
-  m_SizeDelta: {x: -553.1855, y: -732.69}
+  m_AnchoredPosition: {x: 370.36395, y: -15.02301}
+  m_SizeDelta: {x: -749.913, y: -732.69}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2009718399
 CanvasRenderer:

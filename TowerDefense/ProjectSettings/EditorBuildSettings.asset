@@ -26,6 +26,21 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Presentation/Scenes/Levels/Tutorial.unity
     guid: 4c8108f0cc951c248be92d2057e918e0
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/Level 2.unity
+    guid: 9b02ed28dc756984fb5be2fd0d049c85
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/Level 3.unity
+    guid: 208b740d5d5a39d449ac4ef16fbd739a
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/Level 4.unity
+    guid: 676aafb8d22c42040acdd09d43f49807
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/Level 5.unity
+    guid: 192b0556e5752954b8d71d979fc6476b
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/Level 6.unity
+    guid: 4374134033ce847498c90ca710ba93d7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
