@@ -146,5 +146,7 @@ namespace EnemySystem.Auras
 
             ClearAll();
         }
+        
+        public abstract string GetDisplayText();
     }
 }

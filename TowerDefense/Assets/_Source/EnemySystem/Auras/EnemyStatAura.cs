@@ -43,19 +43,18 @@ namespace EnemySystem.Auras
             );
         }
         
-        public string Type()
+        public override string GetDisplayText()
         {
-            switch ()
+            string stat = targetStat switch
             {
-                case EnemyStat.MoveSpeed:
-                    return "Скорость+";
-                break;
-                case EnemyStat.OutgoingDamage:
-                    return "Урон+"; 
-                    break;
-            }
+                EnemyStat.MoveSpeed      => "скорость",
+                EnemyStat.OutgoingDamage => "урон",
+                _                        => targetStat.ToString()
+            };
 
-            return "";
+            float percent = (multiplier - 1f) * 100f;
+            string sign = percent >= 0f ? "+" : "";
+            return $"Аура: {stat} {sign}{percent:F0}%";
         }
     }
 }

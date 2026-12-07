@@ -39,5 +39,19 @@ namespace EnemySystem.Auras
                 _ => null
             };
         }
+        
+        public override string GetDisplayText()
+        {
+            string stat = targetStat switch
+            {
+                TowerStat.OutgoingDamage => "урон башен",
+                TowerStat.AttackSpeed    => "скорость атаки башен",
+                _                        => targetStat.ToString()
+            };
+
+            float percent = (multiplier - 1f) * 100f;
+            string sign = percent >= 0f ? "+" : "";
+            return $"Дебафф: {stat} {sign}{percent:F0}%";
+        }
     }
 }

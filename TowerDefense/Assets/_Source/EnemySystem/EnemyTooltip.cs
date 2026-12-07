@@ -1,7 +1,7 @@
+using System.Text;
 using EnemySystem.Auras;
 using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
 
 namespace EnemySystem
 {
@@ -21,6 +21,7 @@ namespace EnemySystem
 
         private EnemyRuntime _current;
         private float _lastHp = -1f;
+        private string _effectsBlock = "";
 
         private void Awake()
         {
@@ -46,8 +47,9 @@ namespace EnemySystem
         public void Show(EnemyRuntime enemy)
         {
             if (enemy == null || !enemy.IsAlive) return;
-            _current = enemy;
-            _lastHp = -1f;
+            _current    = enemy;
+            _lastHp     = -1f;
+            _effectsBlock = BuildEffectsBlock(enemy);
             if (panel != null) panel.SetActive(true);
             Refresh();
         }
@@ -55,6 +57,7 @@ namespace EnemySystem
         public void Hide()
         {
             _current = null;
+            _effectsBlock = "";
             if (panel != null) panel.SetActive(false);
         }
 
@@ -73,21 +76,40 @@ namespace EnemySystem
             _lastHp = _current.CurrentHealth;
 
             if (nameText != null) nameText.text = _current.DisplayName;
-            
-            if(_current.gameObject.TryGetComponent( out EnemyStatAura emitter)){}
-            if(_current.gameObject.TryGetComponent( out TowerStatDebuffAura emitter2)){}
-            
+
             if (statsText != null)
-                statsText.text =
-                    $"ХП: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}\n" +
-                    $"Урон: {_current.Damage:F1}\n" +
-                    $"Скорость: {_current.Speed:F1}\n" +
-                    $"Награда: {_current.Reward}\n";
-            if(emitter != null)
-                statsText.text += $"{emitter.Multiplier} on {emitter.TargetStat}";
-            if(emitter2 != null)
-                statsText.text += $"{emitter2.Multiplier} on {emitter2.TargetStat}";
-            
+            {
+                var sb = new StringBuilder(128);
+                sb.AppendLine($"ХП: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}");
+                sb.AppendLine($"Урон: {_current.Damage:F1}");
+                sb.AppendLine($"Скорость: {_current.Speed:F1}");
+                sb.Append($"Награда: {_current.Reward}");
+
+                if (!string.IsNullOrEmpty(_effectsBlock))
+                    sb.Append(_effectsBlock);
+
+                statsText.text = sb.ToString();
+            }
+        }
+
+        private static string BuildEffectsBlock(EnemyRuntime enemy)
+        {
+            if (enemy == null) return "";
+
+            var auras = enemy.GetComponentsInChildren<EnemyAuraEmitter>(includeInactive: false);
+            if (auras == null || auras.Length == 0) return "";
+
+            var sb = new StringBuilder();
+            foreach (var aura in auras)
+            {
+                if (aura == null) continue;
+                string text = aura.GetDisplayText();
+                if (string.IsNullOrEmpty(text)) continue;
+
+                if (sb.Length == 0) sb.AppendLine().AppendLine("<b>Эффекты:</b>");
+                sb.AppendLine($"• {text}");
+            }
+            return sb.ToString();
         }
 
         private void Position()
