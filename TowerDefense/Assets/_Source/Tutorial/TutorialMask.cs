@@ -155,7 +155,7 @@ public void ShowWorld(Transform target, float padding, float fixedSize = 0f)
             minX -= padding; maxX += padding; minY -= padding; maxY += padding;
 
             var center = new Vector2((minX + maxX) * 0.5f, (minY + maxY) * 0.5f);
-            var size   = new Vector2(maxX - minX, maxY - minY);
+            var size   = new Vector2(maxX - minX, maxY - minY) * 1.2f;
 
             maskArea.sizeDelta = size;
             maskArea.anchoredPosition = center;

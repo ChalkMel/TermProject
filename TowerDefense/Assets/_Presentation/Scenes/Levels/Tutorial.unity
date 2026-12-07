@@ -2032,6 +2032,38 @@ RectTransform:
   m_AnchoredPosition: {x: -0.94, y: 0}
   m_SizeDelta: {x: -3.3195, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &303783405
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 303783406}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &303783406
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 303783405}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 12.44, y: 4.6, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1178285882}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &309667856
 GameObject:
   m_ObjectHideFlags: 0
@@ -5330,8 +5362,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1051389873}
   m_HandleRect: {fileID: 1051389872}
   m_Direction: 0
-  m_Value: 1.0000006
-  m_Size: 0
+  m_Value: 0
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -10819,13 +10851,13 @@ Transform:
   m_GameObject: {fileID: 1178285881}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.44, y: 4.6, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.8, y: 0.8, z: 0.8}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 718600672}
   - {fileID: 14260765}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 303783406}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &1178285883
 SpriteRenderer:
@@ -12739,6 +12771,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   steps:
+  - Message: "\u041F\u0440\u0438\u0432\u0435\u0442!"
+    TargetType: 0
+    UiTarget: {fileID: 0}
+    WorldTarget: {fileID: 0}
+    Padding: 0
+    PauseTime: 0
+    Condition: 0
+    Delay: 0
+    OnEnter: 0
+    ActionParam: 0
   - Message: "\u0423\u0432\u0430\u0436\u0430\u0435\u043C\u044B\u0435 \u0447\u0430\u0439\u043D\u044B\u0435
       \u0445\u0440\u0430\u043D\u0438\u0442\u0435\u043B\u0438! \u0421\u0442\u0430\u043B\u0430
       \u044F \u0441\u043E\u0432\u0441\u0435\u043C \u0441\u0442\u0430\u0440\u0430
@@ -12775,7 +12817,7 @@ MonoBehaviour:
     TargetType: 2
     UiTarget: {fileID: 1304524599}
     WorldTarget: {fileID: 0}
-    Padding: 10
+    Padding: 0
     PauseTime: 1
     Condition: 3
     Delay: 0
@@ -12791,7 +12833,7 @@ MonoBehaviour:
     TargetType: 2
     UiTarget: {fileID: 53150375}
     WorldTarget: {fileID: 0}
-    Padding: 50
+    Padding: 0
     PauseTime: 1
     Condition: 0
     Delay: 1
@@ -12803,10 +12845,10 @@ MonoBehaviour:
     TargetType: 3
     UiTarget: {fileID: 0}
     WorldTarget: {fileID: 668138015}
-    Padding: 50
+    Padding: 0
     PauseTime: 0
     Condition: 5
-    Delay: 0
+    Delay: 20
     OnEnter: 1
     ActionParam: 1
   - Message: "\u0412\u043E\u0442 \u0442\u0430\u043A! \u0422\u0435\u043F\u0435\u0440\u044C
@@ -12815,7 +12857,7 @@ MonoBehaviour:
     TargetType: 2
     UiTarget: {fileID: 53150375}
     WorldTarget: {fileID: 0}
-    Padding: 20
+    Padding: 0
     PauseTime: 1
     Condition: 0
     Delay: 3
@@ -12825,15 +12867,15 @@ MonoBehaviour:
       \u0431\u0443\u0434\u0443\u0442 \u0440\u0430\u0441\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0442\u044C\u0441\u044F
       \u0433\u043E\u0431\u043B\u0438\u043D\u044B, \u043A\u043E\u0442\u043E\u0440\u044B\u0445
       \u0432\u044B \u043D\u0430\u043F\u043E\u0438\u0442\u0435 \u0447\u0430\u0435\u043C."
-    TargetType: 1
+    TargetType: 4
     UiTarget: {fileID: 0}
     WorldTarget: {fileID: 0}
-    Padding: 10
+    Padding: 0
     PauseTime: 0
     Condition: 6
     Delay: 0
     OnEnter: 2
-    ActionParam: 0
+    ActionParam: 1
   - Message: "\u0417\u0430\u0449\u0438\u0442\u043D\u0438\u043A\u0438 \u043C\u043E\u0433\u0443\u0442
       \u0441\u0442\u0430\u043D\u043E\u0432\u0438\u0442\u044C\u0441\u044F \u0441\u0438\u043B\u044C\u043D\u0435\u0435!
       \u0414\u043B\u044F \u044D\u0442\u043E\u0433\u043E \u043D\u0443\u0436\u043D\u043E
@@ -12862,11 +12904,12 @@ MonoBehaviour:
       \u043E\u0433\u043E\u043D\u044C \u0441 \u043F\u043E\u043C\u043E\u0449\u044C\u044E
       \u043A\u043D\u043E\u043F\u043A\u0438. \u041D\u043E \u043D\u0435 \u043F\u0435\u0440\u0435\u0433\u0440\u0435\u0432\u0430\u0439\u0442\u0435,
       \u0441\u043B\u0438\u0448\u043A\u043E\u043C \u0433\u043E\u0440\u044F\u0447\u0438\u0439
-      \u0447\u0430\u0439 \u043F\u043E\u0432\u0440\u0435\u0434\u0438\u0442 \u0447\u0430\u0439\u043D\u0438\u043A!"
+      \u0447\u0430\u0439 \u043F\u043E\u0432\u0440\u0435\u0434\u0438\u0442 \u0447\u0430\u0439\u043D\u0438\u043A!
+      \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439 \u041F\u0415\u0420\u0415\u0413\u0420\u0415\u0422\u042C!"
     TargetType: 3
     UiTarget: {fileID: 0}
-    WorldTarget: {fileID: 1178285882}
-    Padding: 50
+    WorldTarget: {fileID: 303783406}
+    Padding: 400
     PauseTime: 0
     Condition: 7
     Delay: 0
@@ -12883,7 +12926,7 @@ MonoBehaviour:
     TargetType: 2
     UiTarget: {fileID: 1397730216}
     WorldTarget: {fileID: 0}
-    Padding: 50
+    Padding: 100
     PauseTime: 0
     Condition: 8
     Delay: 2
@@ -14836,8 +14879,8 @@ Transform:
   m_GameObject: {fileID: 1783059524}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.545, y: -4.7624, z: 0}
-  m_LocalScale: {x: 2.5698314, y: 2.1950638, z: 1.8204}
+  m_LocalPosition: {x: -8.44, y: -0.95, z: 0}
+  m_LocalScale: {x: 1.8842005, y: 1.8736348, z: 1.8204}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 751583166}
@@ -16188,8 +16231,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -202.4331, y: 0}
-  m_SizeDelta: {x: 202.433, y: 112.36}
+  m_AnchoredPosition: {x: -0.000015259, y: 0}
+  m_SizeDelta: {x: -0.000061035, y: 112.36}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &2116301997
 MonoBehaviour:
@@ -16344,7 +16387,7 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 661401635}
-  - {fileID: 1178285882}
+  - {fileID: 303783406}
   - {fileID: 469093191}
   - {fileID: 1942780308}
   - {fileID: 51781511}
