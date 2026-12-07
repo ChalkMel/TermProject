@@ -1,9 +1,11 @@
+using System;
 using Core.Core;
 using Resources;
 using SoundSystem;
 using TowersSystem.Config;
 using TowersSystem.Menu;
 using TowersSystem.Runtimes;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
@@ -29,6 +31,11 @@ namespace TowersSystem.BuildSystem
         private IAudioService _audio;
         
         private TowerConfig _selectedConfig;
+        
+        public event Action<TowerRuntimeBase> OnTowerPlaced;
+        public event Action<TowerRuntimeBase> OnTowerUpgraded;
+        public event Action<TowerRuntimeBase> OnTowerSold;
+        public event Action<TowerConfig> OnTowerChosenFromMenu;
 
         public void Initialize(
             PlacedTowerRegistry registry,
@@ -126,6 +133,7 @@ namespace TowersSystem.BuildSystem
             if (tower == null) return;
             _registry.TryAdd(cell, tower);
             _audio?.Play(config.PlaceSound);
+            OnTowerPlaced?.Invoke(tower);
         }
 
         private void OnTowerChosen(TowerConfig config)
@@ -134,6 +142,7 @@ namespace TowersSystem.BuildSystem
 
             _selectedConfig = config;
             if (tooltip != null && tooltip.gameObject.activeSelf) _interaction.Hide();
+            OnTowerChosenFromMenu?.Invoke(config);
         }
 
         private void CancelPlacement()
@@ -152,7 +161,12 @@ namespace TowersSystem.BuildSystem
             return tilemap.WorldToCell(worldPos);
         }
 
-        public void UpgradeTower(TowerRuntimeBase tower) => _interaction.TryUpgrade(tower);
+        public bool UpgradeTower(TowerRuntimeBase tower)
+        {
+            if (!_interaction.TryUpgrade(tower)) return false;
+            OnTowerUpgraded?.Invoke(tower);
+            return true;
+        }
 
         public void SellTower(TowerRuntimeBase tower)
         {
@@ -162,6 +176,7 @@ namespace TowersSystem.BuildSystem
             _audio?.Play(tower.Config.SellSound);
             _registry.Remove(tower.CellPosition);
             _factory.Remove(tower);
+            OnTowerSold?.Invoke(tower);
         }
 
         private Vector3 GetTooltipScreenPos(Vector3Int cell)
@@ -180,6 +195,11 @@ namespace TowersSystem.BuildSystem
         {
             enabled = true;
             foreach (var tower in _registry.All) tower.ResumeGameplay();
+        }
+        
+        public void OpenTooltipFor(TowerRuntimeBase tower, Vector3 screenPos)
+        {
+            _interaction.Show(tower, screenPos);
         }
     }
 }

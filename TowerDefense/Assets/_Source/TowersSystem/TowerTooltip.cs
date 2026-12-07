@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using TowersSystem.BuildSystem;
 using TowersSystem.Runtimes;
@@ -29,7 +30,8 @@ namespace TowersSystem
     private TowerRuntimeBase _currentTower;
     private TowerPlacementController _builder;
 
-    public System.Action OnHidden;
+    public Action OnHidden;
+    public event Action<TowerRuntimeBase> OnShown;
 
     private void Awake()
     {
@@ -69,6 +71,7 @@ public void Show(TowerRuntimeBase tower, Vector2 screenPosOfTower)
 
     LayoutRebuilder.ForceRebuildLayoutImmediate(_rect);
     PositionNearScreenPoint(screenPosOfTower);
+    OnShown?.Invoke(tower); 
 }
 
 public void ShowUpgradePreview()

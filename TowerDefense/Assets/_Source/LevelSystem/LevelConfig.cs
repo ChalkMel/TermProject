@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Abilities;
 using EnemySystem.WavesSystem.Config;
 using SoundSystem;
+using TowersSystem.Config;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -16,6 +17,7 @@ namespace LevelSystem
 
         [Header("Economy")]
         [field: SerializeField] public int StartingCredits { get; private set; } = 120;
+        [field: SerializeField] public List<TowerConfig> Towers { get; private set; }
 
         [Header("Defense")]
         [field: SerializeField] public float BaseHealth { get; private set; } = 100f;
@@ -31,6 +33,7 @@ namespace LevelSystem
         
         [Header("Audio")]
         [field: SerializeField] public SoundType BackgroundMusic { get; private set; } = SoundType.MusicDay;
+        [field: SerializeField] public bool IsTutorial { get; private set; }
 
     }
 }

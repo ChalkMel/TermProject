@@ -105,7 +105,7 @@ namespace EnemySystem
           return;
         }
 
-        if (_lastWaveSpawned) return; // ← защита от второго спавна
+        if (_lastWaveSpawned) return;
         _lastWaveSpawned = true;
       }
 
@@ -244,6 +244,29 @@ namespace EnemySystem
     public void ResumeGameplay()
     {
       foreach (var e in _aliveEnemies) e?.Resume();
+    }
+    
+    public void InitForTutorial(Credits credits, DifficultyConfig difficulty, Mana mana)
+    {
+      _credits = credits; _difficulty = difficulty; _mana = mana;
+    }
+
+    public void StartWithWaves(WaveGroups waves)
+    {
+      if (waves == null) return;
+      waveGroups = waves;
+      _isSpawning = false;
+      StartSpawning();
+    }
+
+    public EnemyRuntime SpawnTutorialEnemy(EnemyConfig config, Vector3 position)
+    {
+      if (config == null || config.Prefab == null) return null;
+      var go = Instantiate(config.Prefab, position, Quaternion.identity);
+      var e = go.GetComponent<EnemyRuntime>();
+      if (e == null) { Destroy(go); return null; }
+      e.Initialize(config, path, _credits, baseRef, _difficulty, _mana);
+      return e;
     }
   }
 }

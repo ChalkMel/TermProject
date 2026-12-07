@@ -20,8 +20,9 @@ namespace TowersSystem.Menu
 
     private readonly List<TowerMenuButton> _buttons = new();
 
-    private void Awake()
+    public void Init( List<TowerConfig> towerConfigs)
     {
+      towers = towerConfigs;
       DrawButtons();
       if (menu != null) menu.SetActive(true);
     }

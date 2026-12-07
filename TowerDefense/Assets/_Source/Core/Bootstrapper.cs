@@ -10,6 +10,7 @@ using ResourceSystem;
 using SoundSystem;
 using TowersSystem;
 using TowersSystem.BuildSystem;
+using TowersSystem.Menu;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 using Utils;
@@ -28,6 +29,8 @@ namespace Core
     [SerializeField] private GameFlowController gameFlow;
     [SerializeField] private MinigameHost minigameHost;
     [SerializeField] private EnemyPath enemyPath;
+    [SerializeField] private Tutorial.TutorialController tutorial;
+    [SerializeField] private TowerMenu towerMenu;
 
     [Header("Level / Difficulty")]
     [SerializeField] private Base baseRef;
@@ -56,23 +59,40 @@ namespace Core
       DifficultyConfig difficulty = GameSession.CurrentDifficulty;
 
       SetupCredits(level, difficulty);
-      SetupMana(difficulty); 
-      SetupEnemySystem(difficulty, level);
-      SetupTowerSystem();
-      SetupBase(level, difficulty);
-      SetupHeat(difficulty);
-      SetupAbilities(level);
       SetupMusic(level);
-      timeManager.Init(_credits, _mana);
-      acornSpawner.Init(_credits, audioService, difficulty: difficulty);
+      SetupMana(difficulty);
       
-      if (gameFlow != null)
+      if (level != null && level.IsTutorial)
       {
-        gameFlow.RegisterPausable(heatSystem);
-        gameFlow.RegisterPausable(abilityController);
-        gameFlow.RegisterPausable(acornSpawner);
-        gameFlow.RegisterPausable(placementController);
-        gameFlow.RegisterPausable(enemySpawner);
+        enemySpawner.InitForTutorial(_credits, difficulty, _mana);
+        _mana.Add(30);
+        SetupTowerSystem(level);
+        SetupBase(level, difficulty);
+        SetupHeat(difficulty);
+        SetupAbilities(level);
+
+        tutorial.Init(_credits, enemySpawner, placementController,
+          heatSystem, abilityController, Camera.main);
+        tutorial.StartTutorial();
+      }
+      else
+      {
+        SetupEnemySystem(difficulty, level);
+        SetupTowerSystem(level);
+        SetupBase(level, difficulty);
+        SetupHeat(difficulty);
+        SetupAbilities(level);
+        timeManager.Init(_credits, _mana);
+        acornSpawner.Init(_credits, audioService, difficulty: difficulty);
+
+        if (gameFlow != null)
+        {
+          gameFlow.RegisterPausable(heatSystem);
+          gameFlow.RegisterPausable(abilityController);
+          gameFlow.RegisterPausable(acornSpawner);
+          gameFlow.RegisterPausable(placementController);
+          gameFlow.RegisterPausable(enemySpawner);
+        }
       }
     }
 
@@ -126,9 +146,14 @@ namespace Core
       abilityController.Configure(_mana, baseRef, heatSystem, levelAbilities);
 
       abilityBar?.Init(abilityController, levelAbilities);
+      if (levelAbilities.Count == 0)
+      {
+        abilityBar.gameObject.SetActive(false);
+        manaView.gameObject.SetActive(false);
+      }
     }
 
-    private void SetupTowerSystem()
+    private void SetupTowerSystem(LevelConfig level)
     {
       _placementRange = new GameObject("PlacedRangeIndicator").AddComponent<RangeIndicator>();
       _placementRange.SetColor(new Color(1f, 1f, 0f, 0.6f));
@@ -139,6 +164,8 @@ namespace Core
       _interaction = new TowerInteractionController(_credits, tooltip, _placementRange, audioService);
 
       placementController.Initialize(_registry, _factory, _preview, _interaction, _credits, audioService);
+      
+      towerMenu.Init(level.Towers);
     }
 
     private void OnDestroy() => _interaction?.Dispose();

@@ -1569,8 +1569,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levels:
-  - {fileID: 11400000, guid: 82fe53fe65606d044aa286a571ee9eaa, type: 2}
   - {fileID: 11400000, guid: 2786df780515df24eabaa4287bae2f97, type: 2}
+  - {fileID: 11400000, guid: 82fe53fe65606d044aa286a571ee9eaa, type: 2}
   - {fileID: 11400000, guid: e28b1bf40669ab246973c21ead60f590, type: 2}
   difficulties:
   - {fileID: 11400000, guid: ae7f80ad59145bc42bcd9ef1c2df837b, type: 2}
