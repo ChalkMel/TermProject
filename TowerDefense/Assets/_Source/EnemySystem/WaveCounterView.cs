@@ -31,13 +31,13 @@ namespace EnemySystem
     private void HandleWaveStarted(int waveIndex)
     {
       if (waveIndexText != null)
-        waveIndexText.text = $"Wave {waveIndex + 1}";
+        waveIndexText.text = $"Волна {waveIndex + 1}";
     }
 
     private void Draw(int killed, int total, int waveIndex)
     {
       if (counterText != null)
-        counterText.text = $"Wave {waveIndex}: {killed} / {total}";
+        counterText.text = $"Волна {waveIndex}: {killed} / {total}";
     }
   }
 }

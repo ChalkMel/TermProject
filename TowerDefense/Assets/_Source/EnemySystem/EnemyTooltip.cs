@@ -79,10 +79,10 @@ namespace EnemySystem
             
             if (statsText != null)
                 statsText.text =
-                    $"HP: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}\n" +
-                    $"Damage: {_current.Damage:F1}\n" +
-                    $"Speed: {_current.Speed:F1}\n" +
-                    $"Reward: {_current.Reward}\n";
+                    $"ХП: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}\n" +
+                    $"Урон: {_current.Damage:F1}\n" +
+                    $"Скорость: {_current.Speed:F1}\n" +
+                    $"Награда: {_current.Reward}\n";
             if(emitter != null)
                 statsText.text += $"{emitter.Multiplier} on {emitter.TargetStat}";
             if(emitter2 != null)

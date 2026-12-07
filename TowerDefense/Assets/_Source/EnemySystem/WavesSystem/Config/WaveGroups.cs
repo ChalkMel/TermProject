@@ -8,7 +8,7 @@ namespace EnemySystem.WavesSystem.Config
   public class WaveGroups : ScriptableObject
   {
     [field:SerializeField]public List<WaveConfig> Waves {get; private set;} = new List<WaveConfig>();
-    public int WaveCount  => Waves.Count; //Разберись
+    public int WaveCount  => Waves.Count;
         
     public WaveConfig GetWave(int index)
     {

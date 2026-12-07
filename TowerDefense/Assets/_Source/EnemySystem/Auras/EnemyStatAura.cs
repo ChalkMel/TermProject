@@ -42,5 +42,20 @@ namespace EnemySystem.Auras
                 multiplier
             );
         }
+        
+        public string Type()
+        {
+            switch ()
+            {
+                case EnemyStat.MoveSpeed:
+                    return "Скорость+";
+                break;
+                case EnemyStat.OutgoingDamage:
+                    return "Урон+"; 
+                    break;
+            }
+
+            return "";
+        }
     }
 }
