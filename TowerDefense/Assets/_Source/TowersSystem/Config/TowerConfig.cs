@@ -10,6 +10,7 @@ namespace TowersSystem.Config
     Buffer   = 1,
     Slowdown = 2,
     Stun     = 3,
+    Blocker  = 4,
   }
 
   [CreateAssetMenu(fileName = "NewTowerConfig", menuName = "Towers/Tower Config")]
@@ -28,6 +29,9 @@ namespace TowersSystem.Config
     
     [Header("Stun")]
     [field: SerializeField] public float StunDuration { get; private set; } = 0.5f;
+    
+    [Header("Blocker (Type = Blocker)")]
+    [field: SerializeField] public float BlockerHealth { get; private set; } = 50f;
 
     [Header("Common")]
     [field: SerializeField] public int Cost { get; private set; }

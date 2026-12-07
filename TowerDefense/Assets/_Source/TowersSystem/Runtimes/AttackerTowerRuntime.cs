@@ -108,13 +108,13 @@ namespace TowersSystem.Runtimes
         {
             float buffPercent = (Status.GetMultiplier(TowerStat.OutgoingDamage) - 1f) * 100f;
             string buffLine = Mathf.Abs(buffPercent) > 0.01f
-                ? $"\nBuff: {(buffPercent >= 0 ? "+" : "")}{buffPercent:F0}%"
+                ? $"\n<Бафф: {(buffPercent >= 0 ? "+" : "")}{buffPercent:F0}%"
                 : "";
 
-            return $"<b>{Config.Name}</b> (Lv. {Level})\n" +
-                   $"Damage: {Damage}\n" +
-                   $"Range: {Range:F1}\n" +
-                   $"Cooldown: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
+            return $"<b>{Config.Name}</b> (Ур. {Level})\n" +
+                   $"Урон: {Damage}\n" +
+                   $"Радиус: {Range:F1}\n" +
+                   $"Кулдаун: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
         }
         public override string GetUpgradePreviewText()
         {
@@ -122,8 +122,8 @@ namespace TowersSystem.Runtimes
             float nextDamage = (Config.Damage + nextBonus) * Status.GetMultiplier(TowerStat.OutgoingDamage);
             float nextRange  = Range + level_range_bonus;
 
-            return $"Damage:\n {Damage:F1} → <color={color}>{nextDamage:F1}\n</color={color}>" +
-                   $"Range:\n {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
+            return $"Урон:\n {Damage:F1} → <color={color}>{nextDamage:F1}\n</color={color}>" +
+                   $"Радиус:\n {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
         }
     }
 }

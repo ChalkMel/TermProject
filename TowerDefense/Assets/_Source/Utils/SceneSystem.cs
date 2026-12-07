@@ -7,7 +7,7 @@ namespace Utils
   {
     public void ReturnToMainMenu()
     {
-      SceneManager.LoadScene("Menu");
+      SceneManager.LoadScene("LevelSelector");
     }
   }
 }

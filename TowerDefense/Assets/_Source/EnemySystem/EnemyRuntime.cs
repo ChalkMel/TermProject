@@ -7,6 +7,7 @@ using EnemySystem.Status;
 using LevelSystem;
 using ResourceSystem;
 using SoundSystem;
+using TowersSystem.Runtimes;
 using UnityEngine.EventSystems;
 
 namespace EnemySystem
@@ -73,6 +74,12 @@ namespace EnemySystem
 
     public System.Action<EnemyRuntime> OnEnemyDied;
     public System.Action<EnemyRuntime> OnEnemyReachedBase;
+    
+    [Header("Blocking")]
+    [SerializeField] private float attackInterval = 1f;
+
+    private BlockerTowerRuntime _blockingTower;
+    private float _attackCooldown;
 
     private void Awake()
     {
@@ -124,7 +131,42 @@ namespace EnemySystem
       if (_paused) return;
       if (_isDying || !IsAlive) return;
       if (Status != null && Status.IsStunned) return;
+      if (_blockingTower != null) { UpdateBlocking(); return; }
       Move();
+    }
+    
+    private void UpdateBlocking()
+    {
+      if (_blockingTower == null || !_blockingTower.IsAlive)
+      {
+        _blockingTower = null;
+        return;
+      }
+
+      _attackCooldown -= Time.deltaTime;
+      if (_attackCooldown <= 0f)
+      {
+        _blockingTower.TakeDamage(_damage * Status.DamageMultiplier);
+        _attackCooldown = attackInterval;
+      }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+      if (_blockingTower != null) return;
+      var blocker = other.GetComponentInParent<BlockerTowerRuntime>();
+      if (blocker != null && blocker.IsAlive)
+      {
+        _blockingTower  = blocker;
+        _attackCooldown = 0f;
+      }
+    }
+
+    private void OnTriggerExit2D(Collider2D other)
+    {
+      if (_blockingTower == null) return;
+      var blocker = other.GetComponentInParent<BlockerTowerRuntime>();
+      if (blocker == _blockingTower) _blockingTower = null;
     }
 
     private void Move()

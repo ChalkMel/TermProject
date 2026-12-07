@@ -61,26 +61,5 @@ namespace LevelSystem.UI
     {
       if (!_selected && background != null) background.color = normalColor;
     }
-
-    private static string BuildAutoDescription(DifficultyConfig d)
-    {
-      var sb = new System.Text.StringBuilder();
-
-      void Add(string label, float v, bool percentIncrease)
-      {
-        if (Mathf.Approximately(v, 1f)) return;
-        float pct = percentIncrease ? (v - 1f) * 100f : -(v - 1f) * 100f;
-        string sign = pct >= 0f ? "+" : "";
-        sb.AppendLine($"{label}: {sign}{pct:F0}%");
-      }
-
-      Add("Enemy HP",   d.EnemyHealthMultiplier, true);
-      Add("Enemy DMG",  d.EnemyDamageMultiplier, true);
-      Add("Enemy SPD",  d.EnemySpeedMultiplier,  true);
-      Add("Rewards",    d.EnemyRewardMultiplier, true);
-      Add("Base HP",    d.BaseHealthMultiplier,  true);
-
-      return sb.ToString().TrimEnd();
-    }
   }
 }

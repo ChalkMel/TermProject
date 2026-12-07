@@ -18,6 +18,7 @@ namespace TowersSystem.BuildSystem
         [SerializeField] private TowerMenu menu;
         [SerializeField] private Camera cam;
         [SerializeField] private Tilemap tilemap;
+        [SerializeField] private Tilemap roadTilemap; 
         private Credits _credits;
 
         [Header("Tooltip")]
@@ -119,9 +120,16 @@ namespace TowersSystem.BuildSystem
         private bool CanPlace(Vector3Int cell)
         {
             if (_registry.Contains(cell)) return false;
-            if (tilemap.GetTile(cell) != null) return false;
             if (_credits.GetMoney() < _selectedConfig.Cost) return false;
-            return true;
+
+            bool onRoad     = roadTilemap != null && roadTilemap.HasTile(cell);
+            bool onObstacle = tilemap     != null && tilemap.HasTile(cell);
+
+            bool isBlocker = _selectedConfig.Type == TowerType.Blocker;
+
+            return isBlocker
+                ? onRoad
+                : (!onRoad && !onObstacle);
         }
 
         private void PlaceTower(TowerConfig config, Vector3Int cell)

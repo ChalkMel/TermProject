@@ -22,8 +22,6 @@ namespace TowersSystem.BuildSystem
 
     public TowerRuntimeBase Create(TowerConfig config, Vector3Int cell)
     {
-      _tilemap.SetTile(cell, config.Tile);
-
       var go = new GameObject($"Tower_{config.Name}");
       go.transform.position = _tilemap.GetCellCenterWorld(cell);
 
@@ -31,30 +29,45 @@ namespace TowersSystem.BuildSystem
       rb.bodyType = RigidbodyType2D.Kinematic;
 
       var runtime = AddTowerComponent(go, config.Type);
+      
+      if (config.Type == TowerType.Blocker)
+        AddBlockerVisual(go, config);
+      else
+        _tilemap.SetTile(cell, config.Tile);
+
       runtime.Initialize(config, cell, _audio, _path);
-      
-      var facing = go.AddComponent<TowerFacing>();
-      facing.Initialize(_path, _tilemap, cell);
-      
+
+      if (!(runtime is BlockerTowerRuntime))
+      {
+        var facing = go.AddComponent<TowerFacing>();
+        facing.Initialize(_path, _tilemap, cell);
+      }
+
       SetupRangeDetection(runtime);
-      
       return runtime;
     }
 
-    private static TowerRuntimeBase AddTowerComponent(GameObject go, TowerType type) =>
-      type switch
-      {
-        TowerType.Attacker => go.AddComponent<AttackerTowerRuntime>(),
-        TowerType.Buffer   => go.AddComponent<BufferTowerRuntime>(),
-        TowerType.Slowdown => go.AddComponent<SlowdownTowerRuntime>(),
-        TowerType.Stun     => go.AddComponent<StunTowerRuntime>(),
-        _                  => go.AddComponent<AttackerTowerRuntime>()
-      };
+    private void AddBlockerVisual(GameObject go, TowerConfig config)
+    {
+      if (config.Tile == null || config.Tile.sprite == null) return;
+
+      var sr = go.AddComponent<SpriteRenderer>();
+      sr.sprite        = config.Tile.sprite;
+      sr.sortingOrder  = 5;
+
+      var s = config.Tile.sprite.bounds.size;
+      sr.transform.localScale = new Vector3(
+        s.x > 0 ? _tilemap.cellSize.x / s.x : 1f,
+        s.y > 0 ? _tilemap.cellSize.y / s.y : 1f,
+        1f);
+    }
 
     private static void SetupRangeDetection(TowerRuntimeBase tower)
     {
+      if (tower is BlockerTowerRuntime) return;
+
       var trigger = tower.gameObject.AddComponent<CircleCollider2D>();
-      trigger.radius = tower.Range;
+      trigger.radius    = tower.Range;
       trigger.isTrigger = true;
       tower.gameObject.AddComponent<TowerRangeDetector>().Initialize(tower);
     }
@@ -63,10 +76,25 @@ namespace TowersSystem.BuildSystem
     {
       if (tower == null) return;
 
-      _tilemap.SetTransformMatrix(tower.CellPosition, Matrix4x4.identity);
-      _tilemap.SetTile(tower.CellPosition, null);
+      if (!(tower is BlockerTowerRuntime))
+      {
+        _tilemap.SetTransformMatrix(tower.CellPosition, Matrix4x4.identity);
+        _tilemap.SetTile(tower.CellPosition, null);
+      }
+
       tower.OnBeforeDestroy();
       Object.Destroy(tower.gameObject);
     }
+
+    private static TowerRuntimeBase AddTowerComponent(GameObject go, TowerType type) =>
+      type switch
+      {
+        TowerType.Attacker => go.AddComponent<AttackerTowerRuntime>(),
+        TowerType.Buffer => go.AddComponent<BufferTowerRuntime>(),
+        TowerType.Slowdown => go.AddComponent<SlowdownTowerRuntime>(),
+        TowerType.Stun => go.AddComponent<StunTowerRuntime>(),
+        TowerType.Blocker => go.AddComponent<BlockerTowerRuntime>(),
+        _ => go.AddComponent<AttackerTowerRuntime>()
+      };
   }
 }

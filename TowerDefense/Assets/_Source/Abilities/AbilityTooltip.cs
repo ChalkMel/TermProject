@@ -88,9 +88,9 @@ namespace Abilities
             switch (cfg.Type)
             {
                 case AbilityType.DamageOverTime:
-                    return $"Deals <b>{cfg.DotDamagePerSecond}</b> dmg/sec to all enemies\nfor <b>{cfg.DotDuration}s</b>.";
+                    return $"наносит <b>{cfg.DotDamagePerSecond}</b> урона в секунду всем врагам \n <b>{cfg.DotDuration}s</b>.";
                 case AbilityType.Heal:
-                    return $"Heals base for <b>{cfg.HealAmount}</b> HP.";
+                    return $"Лечит чайнику <b>{cfg.HealAmount}</b> ОЗ.";
                 default:
                     return "";
             }

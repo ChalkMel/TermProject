@@ -88,7 +88,7 @@ namespace TowersSystem.Runtimes
 
         public override string GetTooltipText()
         {
-            return $"<b>{Config.Name}</b> (Lv. {Level})\n" +
+            return $"<b>{Config.Name}</b> (Ур. {Level})\n" +
                    $"Type: Slowdown\n" +
                    $"Slow: -{EffectiveSlowPercent}%\n" +
                    $"Range: {Range:F1}";

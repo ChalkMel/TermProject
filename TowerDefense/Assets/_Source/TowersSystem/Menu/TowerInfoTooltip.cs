@@ -82,26 +82,28 @@ namespace TowersSystem.Menu
         }
         private static string BuildText(TowerConfig c)
         {
-            switch (c.Type) // отдельный мметод подумать
+            switch (c.Type)
             {
                 case TowerType.Attacker:
-                    return "Type: Attacker\n" 
-                           + $"Damage: {c.Damage}\n" 
-                           + $"Cooldown: {c.Cooldown}s\n";
+                    return "Тип: Атакующий\n" 
+                           + $"Урон: {c.Damage}\n" 
+                           + $"Кулдаун: {c.Cooldown}s\n";
 
                 case TowerType.Buffer:
-                    return "Type: Buffer\n" 
-                           + $"Damage Buff: +{c.Buff}%\n" ;
+                    return "Тип: Поддерживающий\n" 
+                           + $"Бафф: +{c.Buff}%\n" ;
 
                 case TowerType.Slowdown:
-                    return "Type: Slowdown\n" 
-                           + $"Slow: -{c.Buff}%\n";
+                    return "Тип: Замедляющий\n" 
+                           + $"Замедление: -{c.Buff}%\n";
 
                 case TowerType.Stun:
-                    return "Type: Stun\n"
-                           + $"Damage: {c.Damage}\n"
-                           + $"Stun: {c.StunDuration}s\n"
-                           + $"Cooldown: {c.Cooldown}s\n";
+                    return "Тип: Станящий\n"
+                           + $"Стан: {c.StunDuration}s\n"
+                           + $"Кулдаун: {c.Cooldown}s\n";
+                case TowerType.Blocker:
+                    return "Тип: Блокирующий\n"
+                           + $"Здоровье: {c.Damage}\n";
                 default:
                     return "Error";
             }

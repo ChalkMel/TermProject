@@ -24,14 +24,14 @@ namespace TowersSystem.Runtimes
     {
       float buffPercent = (Status.GetMultiplier(TowerStat.OutgoingDamage) - 1f) * 100f;
       string buffLine = Mathf.Abs(buffPercent) > 0.01f
-        ? $"\nBuff: {(buffPercent >= 0 ? "+" : "")}{buffPercent:F0}%"
+        ? $"\nБафф: {(buffPercent >= 0 ? "+" : "")}{buffPercent:F0}%"
         : "";
 
       return $"<b>{Config.Name}</b> (Lv. {Level})\n" +
-             $"Type: Stun\n" +
-             $"Stun: {StunOnHit:F2}s\n" +
-             $"Range: {Range:F1}\n" +
-             $"Cooldown: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
+             $"Тип: Станящий\n" +
+             $"Стан: {StunOnHit:F2}s\n" +
+             $"Радиус: {Range:F1}\n" +
+             $"Кулдаун: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
     }
     
     public override string GetUpgradePreviewText()
@@ -39,8 +39,8 @@ namespace TowersSystem.Runtimes
       float nextStun  = StunOnHit + stunBonusPerLevel;
       float nextRange = Range + level_range_bonus;
 
-      return $"Stun:\n {StunOnHit:F2}s → <color={color}>{nextStun:F2}s</color={color}>\n" +
-             $"Range:\n {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
+      return $"Стан:\n {StunOnHit:F2}s → <color={color}>{nextStun:F2}s</color={color}>\n" +
+             $"Урон:\n {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
     }
   }
 }

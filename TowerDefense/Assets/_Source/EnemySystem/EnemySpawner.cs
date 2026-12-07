@@ -34,7 +34,7 @@ namespace EnemySystem
         [Header("Spawn Locations")]
         [SerializeField] private List<SpawnLocation> spawnLocations = new();
 
-        [Header("Legacy (fallback, если список пуст)")]
+        [Header("Base")]
         [SerializeField] private Transform spawnPoint;
         [SerializeField] private EnemyPath path;
 

@@ -124,12 +124,12 @@ namespace LevelSystem.UI
             bool completed =  LevelProgress.IsCompleted(level);
 
             string title = string.IsNullOrEmpty(level.DisplayName)
-                ? $"Level {level.LevelNumber}"
+                ? $"Уровень {level.LevelNumber}"
                 : level.DisplayName;
 
             string subtitle = locked
                 ? "Locked"
-                : (completed ? "Completed" : $"Level {level.LevelNumber}");
+                : (completed ? "Завершен" : $"Уровень {level.LevelNumber}");
 
             return new LevelCardViewModel(
                 config:    level,
@@ -162,20 +162,20 @@ namespace LevelSystem.UI
         private static LevelInfoViewModel BuildInfo(LevelConfig level, DifficultyConfig diff)
         {
             if (level == null)
-                return new LevelInfoViewModel("—", string.Empty, "Difficulty: —", null);
+                return new LevelInfoViewModel("—", string.Empty, "Сложность: —", null);
 
             string title = string.IsNullOrEmpty(level.DisplayName)
-                ? $"Level {level.LevelNumber}"
+                ? $"Уровень {level.LevelNumber}"
                 : level.DisplayName;
 
             string subtitle = diff == null
                 ? string.Empty
-                : $"Starting credits: {level.StartingCredits * diff.StartingCreditsMultiplier}    " +
-                  $"•    Base HP: {level.BaseHealth * diff.BaseHealthMultiplier}";
+                : $"Капитал: {level.StartingCredits * diff.StartingCreditsMultiplier}    " +
+                  $"ОЗ чайника: {level.BaseHealth * diff.BaseHealthMultiplier}";
 
             string diffText = diff != null
-                ? $"Difficulty: <b>{diff.DisplayName}</b>"
-                : "Difficulty: —";
+                ? $"Сложность: <b>{diff.DisplayName}</b>"
+                : "Сложность: —";
 
             return new LevelInfoViewModel(title, subtitle, diffText, level.LevelIcon);
         }
@@ -191,11 +191,11 @@ namespace LevelSystem.UI
                 sb.AppendLine($"{label}: {sign}{pct:F0}%");
             }
 
-            Add("Enemy HP",   d.EnemyHealthMultiplier, true);
-            Add("Enemy DMG",  d.EnemyDamageMultiplier, true);
-            Add("Enemy SPD",  d.EnemySpeedMultiplier,  true);
-            Add("Rewards",    d.EnemyRewardMultiplier, true);
-            Add("Base HP",    d.BaseHealthMultiplier,  true);
+            Add("ОЗ Врагов",   d.EnemyHealthMultiplier, true);
+            Add("Урон Врагов",  d.EnemyDamageMultiplier, true);
+            Add("Скорость Врагов",  d.EnemySpeedMultiplier,  true);
+            Add("Награды",    d.EnemyRewardMultiplier, true);
+            Add("ОЗ чайника",    d.BaseHealthMultiplier,  true);
 
             return sb.ToString().TrimEnd();
         }

@@ -80,7 +80,7 @@ namespace EnemySystem
             if (statsText != null)
             {
                 var sb = new StringBuilder(128);
-                sb.AppendLine($"ХП: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}");
+                sb.AppendLine($"ОЗ: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}");
                 sb.AppendLine($"Урон: {_current.Damage:F1}");
                 sb.AppendLine($"Скорость: {_current.Speed:F1}");
                 sb.Append($"Награда: {_current.Reward}");
