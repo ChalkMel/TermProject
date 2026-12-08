@@ -1,5 +1,7 @@
+using Core.Effects.Visuals;
 using SoundSystem;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.Tilemaps;
 
 namespace TowersSystem.Config
@@ -26,6 +28,7 @@ namespace TowersSystem.Config
 
     [Header("Buffer / Slowdown")]
     [field: SerializeField] public float Buff { get; private set; }
+    [field: SerializeField] public StatusEffectVisualConfig BuffVisual { get; private set; }
     
     [Header("Stun")]
     [field: SerializeField] public float StunDuration { get; private set; } = 0.5f;

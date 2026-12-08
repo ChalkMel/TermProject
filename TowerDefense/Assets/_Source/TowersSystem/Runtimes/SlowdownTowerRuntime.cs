@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Core.Effects;
+using Core.Effects.Visuals;
 using UnityEngine;
 using EnemySystem;
 using EnemySystem.StatusEffects;
@@ -10,8 +12,13 @@ namespace TowersSystem.Runtimes
         private const int SlowBonusPerLevel = 5;
         private const float RangeBonusPerLevel = 0.2f;
 
-        private readonly Dictionary<EnemyRuntime, SlowEffect>
-            _affectedEnemies = new();
+        private sealed class EffectEntry
+        {
+            public SlowEffect      Modifier;
+            public IStatusEffect   Applied;
+        }
+        
+        private readonly Dictionary<EnemyRuntime, EffectEntry> _affectedEnemies = new();
 
         private int _levelBuffBonus;
 
@@ -23,39 +30,40 @@ namespace TowersSystem.Runtimes
 
         public override void OnEnemyEnteredRange(EnemyRuntime enemy)
         {
-            if (enemy == null || !enemy.IsAlive)
-                return;
+            if (enemy == null || !enemy.IsAlive) return;
+            if (_affectedEnemies.ContainsKey(enemy)) return;
 
-            if (_affectedEnemies.ContainsKey(enemy))
-                return;
-
-            var effect = new SlowEffect(
+            var modifier = new SlowEffect(
                 enemy.Status,
                 EffectiveSlowPercent / 100f
             );
 
-            _affectedEnemies.Add(enemy, effect);
+            IStatusEffect applied = modifier;
+            if (Config.BuffVisual != null)
+                applied = new VisualStatusEffect(modifier, enemy.Status, Config.BuffVisual);
 
-            enemy.Status.Apply(this, effect);
+            _affectedEnemies[enemy] = new EffectEntry
+            {
+                Modifier = modifier,
+                Applied  = applied,
+            };
+
+            enemy.Status.Apply(this, applied);
         }
 
         public override void OnEnemyExitedRange(EnemyRuntime enemy)
         {
-            if (enemy == null)
-                return;
-
-            if (!_affectedEnemies.TryGetValue(enemy, out var effect))
-                return;
+            if (enemy == null) return;
+            if (!_affectedEnemies.TryGetValue(enemy, out var entry)) return;
 
             _affectedEnemies.Remove(enemy);
 
-            enemy.Status.Remove(this, effect);
+            enemy.Status.Remove(this, entry.Applied);
         }
 
         public override bool UpgradeTower()
         {
-            if (!base.UpgradeTower())
-                return false;
+            if (!base.UpgradeTower()) return false;
 
             _levelBuffBonus += SlowBonusPerLevel;
             _levelRangeBonus += RangeBonusPerLevel;
@@ -67,12 +75,9 @@ namespace TowersSystem.Runtimes
 
         private void RefreshEffects()
         {
-            foreach (var pair in _affectedEnemies)
-            {
-                pair.Value.SetValue(
-                    EffectiveSlowPercent / 100f
-                );
-            }
+            float value = EffectiveSlowPercent / 100f;
+            foreach (var entry in _affectedEnemies.Values)
+                entry.Modifier.SetValue(value);
         }
 
         public override void OnBeforeDestroy()
@@ -80,9 +85,8 @@ namespace TowersSystem.Runtimes
             foreach (var pair in _affectedEnemies)
             {
                 if (pair.Key != null)
-                    pair.Key.Status.Remove(this, pair.Value);
+                    pair.Key.Status.Remove(this, pair.Value.Applied);
             }
-
             _affectedEnemies.Clear();
         }
 

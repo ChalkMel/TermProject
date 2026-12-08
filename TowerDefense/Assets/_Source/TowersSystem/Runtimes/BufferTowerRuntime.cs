@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using Core.Effects;
+using Core.Effects.Visuals;
 using UnityEngine;
 using TowersSystem.Stats;
 using TowersSystem.StatusEffects;
@@ -10,8 +12,13 @@ namespace TowersSystem.Runtimes
         private const int BuffBonusPerLevel = 5;
         private const float RangeBonusPerLevel = 0.2f;
 
-        private readonly Dictionary<AttackerTowerRuntime, TowerDamageMultiplierEffect>
-            _buffedAttackers = new();
+        private readonly Dictionary<AttackerTowerRuntime, BuffEntry> _buffedAttackers = new();
+        
+        private sealed class BuffEntry
+        {
+            public ModifierStatusEffect Modifier;
+            public IStatusEffect Applied;
+        }
 
         private int _levelBuffBonus;
 
@@ -35,53 +42,41 @@ namespace TowersSystem.Runtimes
 
         public override void OnTowerEnteredRange(TowerRuntimeBase other)
         {
-            if (other is not AttackerTowerRuntime attacker)
-                return;
+            if (other is not AttackerTowerRuntime attacker) return;
+            if (_buffedAttackers.ContainsKey(attacker)) return;
 
-            if (_buffedAttackers.ContainsKey(attacker))
-                return;
+            var modifier = new TowerDamageMultiplierEffect(
+                attacker.Status, 1f + EffectiveBuff / 100f);
 
-            var effect = new TowerDamageMultiplierEffect(
-                attacker.Status,
-                1f + EffectiveBuff / 100f
-            );
+            IStatusEffect applied = modifier;
+            if (Config.BuffVisual != null)
+                applied = new VisualStatusEffect(modifier, attacker.Status, Config.BuffVisual);
 
-            _buffedAttackers.Add(attacker, effect);
-
-            attacker.Status.Apply(this, effect);
+            _buffedAttackers[attacker] = new BuffEntry { Modifier = modifier, Applied = applied };
+            attacker.Status.Apply(this, applied);
         }
 
         public override void OnTowerExitedRange(TowerRuntimeBase other)
         {
-            if (other is not AttackerTowerRuntime attacker)
-                return;
-
-            if (!_buffedAttackers.TryGetValue(attacker, out var effect))
-                return;
+            if (other is not AttackerTowerRuntime attacker) return;
+            if (!_buffedAttackers.TryGetValue(attacker, out var entry)) return;
 
             _buffedAttackers.Remove(attacker);
-
-            attacker.Status.Remove(this, effect);
+            attacker.Status.Remove(this, entry.Applied);
         }
 
         private void RefreshBuffs()
         {
-            foreach (var pair in _buffedAttackers)
-            {
-                pair.Value.SetValue(
-                    1f + EffectiveBuff / 100f
-                );
-            }
+            float value = 1f + EffectiveBuff / 100f;
+            foreach (var entry in _buffedAttackers.Values)
+                entry.Modifier.SetValue(value);
         }
 
         public override void OnBeforeDestroy()
         {
             foreach (var pair in _buffedAttackers)
-            {
                 if (pair.Key != null)
-                    pair.Key.Status.Remove(this, pair.Value);
-            }
-
+                    pair.Key.Status.Remove(this, pair.Value.Applied);
             _buffedAttackers.Clear();
         }
 

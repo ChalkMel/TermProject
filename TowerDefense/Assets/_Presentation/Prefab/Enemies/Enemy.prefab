@@ -102,6 +102,7 @@ GameObject:
   - component: {fileID: 3770823501801968437}
   - component: {fileID: 7241128973900138494}
   - component: {fileID: 1989198146692132016}
+  - component: {fileID: 3653164809828507950}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Untagged
@@ -201,6 +202,7 @@ MonoBehaviour:
   autoDelayFromParticles: 0
   bodyCollider: {fileID: 3770823501801968437}
   bodyRenderer: {fileID: 8057139629700320284}
+  attackInterval: 1
 --- !u!50 &-4443554735461099008
 Rigidbody2D:
   serializedVersion: 5
@@ -356,6 +358,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e6657c3cd673478bb76f551fd2e91f2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &3653164809828507950
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6247233371714193356}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95da0e4de9cf478c81b38cb41fbbad77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  stunVisual: {fileID: 11400000, guid: 672091bfeacb0d24b81d48e1eaacf820, type: 2}
 --- !u!1 &6654871482453088871
 GameObject:
   m_ObjectHideFlags: 0

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using EnemySystem;
 using Core.Effects;
+using Core.Effects.Visuals;
 
 namespace EnemySystem.Auras
 {
@@ -9,6 +10,7 @@ namespace EnemySystem.Auras
     public abstract class EnemyAuraEmitter: MonoBehaviour
     {
         [SerializeField] private float radius = 3f;
+        [SerializeField] private StatusEffectVisualConfig effectVisual;
 
         private sealed class TargetEntry
         {
@@ -68,6 +70,9 @@ namespace EnemySystem.Auras
 
                 if (effect == null)
                     return;
+                
+                if (effectVisual != null)
+                    effect = new VisualStatusEffect(effect, host, effectVisual);
 
                 entry = new TargetEntry
                 {
