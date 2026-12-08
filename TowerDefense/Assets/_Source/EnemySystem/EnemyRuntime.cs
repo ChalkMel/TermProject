@@ -54,18 +54,6 @@ namespace EnemySystem
     public float Damage    => _damage;
     public int   Reward    => _reward;
 
-    private void OnMouseEnter()
-    {
-      if (!IsAlive) return;
-      if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
-      EnemyTooltip.Instance?.Show(this);
-    }
-
-    private void OnMouseExit()
-    {
-      EnemyTooltip.Instance?.Hide();
-    }
-
     public EnemyStatusController Status { get; private set; }
     public EnemyConfig Config => enemyType;
     public float CurrentHealth => _currentHealth;
@@ -81,6 +69,14 @@ namespace EnemySystem
     private BlockerTowerRuntime _blockingTower;
     private float _attackCooldown;
 
+    
+    private void OnMouseDown()
+    {
+      if (!IsAlive) return;
+      if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+      EnemyTooltip.Instance?.Toggle(this);
+    }
+    
     private void Awake()
     {
       Status = GetComponent<EnemyStatusController>();

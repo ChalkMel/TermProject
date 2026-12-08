@@ -3,6 +3,7 @@ using Core.Effects;
 using EnemySystem.Auras;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace EnemySystem
 {
@@ -14,6 +15,7 @@ namespace EnemySystem
         [SerializeField] private TextMeshProUGUI nameText;
         [SerializeField] private TextMeshProUGUI statsText;
         [SerializeField] private Vector2 screenOffset = new Vector2(0f, 80f);
+        [SerializeField] private float edgePadding = 8f;
 
         private RectTransform _panelRect;
         private RectTransform _canvasRect;
@@ -21,8 +23,7 @@ namespace EnemySystem
         private Camera _uiCamera;
 
         private EnemyRuntime _current;
-        private float _lastHp = -1f;
-        private string _effectsBlock = "";
+        private string _lastFullText = "";
 
         private void Awake()
         {
@@ -45,20 +46,27 @@ namespace EnemySystem
             if (Instance == this) Instance = null;
         }
 
+        public void Toggle(EnemyRuntime enemy)
+        {
+            if (enemy == null) return;
+            if (_current == enemy) { Hide(); return; }
+            Show(enemy);
+        }
+
         public void Show(EnemyRuntime enemy)
         {
             if (enemy == null || !enemy.IsAlive) return;
-            _current    = enemy;
-            _lastHp     = -1f;
-            _effectsBlock = BuildEffectsBlock(enemy);
+            _current = enemy;
+            _lastFullText = "";
             if (panel != null) panel.SetActive(true);
             Refresh();
+            PositionOnce(enemy);
         }
 
         public void Hide()
         {
             _current = null;
-            _effectsBlock = "";
+            _lastFullText = "";
             if (panel != null) panel.SetActive(false);
         }
 
@@ -67,104 +75,129 @@ namespace EnemySystem
             if (_current == null) return;
             if (!_current.IsAlive) { Hide(); return; }
             Refresh();
-            Position();
+        }
+
+        private void Refresh()
+        {
+            if (_current == null) return;
+            if (nameText != null) nameText.text = _current.DisplayName;
+            if (statsText == null) return;
+
+            string full = BuildFullText(_current);
+            if (full == _lastFullText) return;
+            _lastFullText = full;
+            statsText.text = full;
         }
         
-        private void Refresh() 
-        { 
-            if (_current == null) return;
-            
-            if (nameText != null) nameText.text = _current.DisplayName;
-            
-            if (statsText == null) return;
-            var sb = new StringBuilder(256); 
-            sb.AppendLine($"ОЗ: {Mathf.CeilToInt(_current.CurrentHealth)} / {Mathf.CeilToInt(_current.MaxHealth)}"); 
-            sb.AppendLine($"Урон: {_current.Damage:F1}"); 
-            sb.AppendLine($"Скорость: {_current.Speed:F1}"); 
-            sb.Append($"Награда: {_current.Reward}");
-            
-            AppendAuraEmitters(sb, _current); 
-            AppendAppliedEffects(sb, _current);
-            
-            statsText.text = sb.ToString();
-        }
-        private static void AppendAuraEmitters(StringBuilder sb, EnemyRuntime enemy) 
-        { 
-            var auras = enemy.GetComponentsInChildren<EnemyAuraEmitter>(includeInactive: false); 
-            if (auras == null || auras.Length == 0) return; 
-            var header = false; 
-            foreach (var aura in auras)
-            {
-                if (aura == null) continue;
-                string text = aura.GetDisplayText();
-                if (string.IsNullOrEmpty(text)) continue;
-
-                if (!header) { sb.AppendLine().AppendLine("<b>Ауры (эмитит):</b>"); header = true; }
-                sb.AppendLine($"• {text}"); 
-            }
-        } 
-        private static void AppendAppliedEffects(StringBuilder sb, EnemyRuntime enemy)
+        private void Update()
         {
-            if (enemy.Status == null) return;
-
-            bool stunned = enemy.Status.IsStunned;
-
-    
-            bool hasDescribable = false;
-            foreach (var effect in enemy.Status.GetActiveEffects())
+            if (_current != null && Input.GetMouseButtonDown(1))
             {
-                if (effect is IDescribableEffect d && !string.IsNullOrEmpty(d.GetDisplayText()))
+                Hide();
+                return;
+            }
+
+            if (_current == null) return;
+            if (!Input.GetMouseButtonDown(0)) return;
+
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+                return;
+
+            var cam = Camera.main;
+            if (cam == null) return;
+
+            Vector2 world = cam.ScreenToWorldPoint(Input.mousePosition);
+            if (IsEnemyAt(world)) return;
+
+            Hide();
+        }
+
+        private static string BuildFullText(EnemyRuntime enemy)
+        {
+            var sb = new StringBuilder(256);
+
+            sb.AppendLine($"ОЗ: {Mathf.CeilToInt(enemy.CurrentHealth)} / {Mathf.CeilToInt(enemy.MaxHealth)}");
+            sb.AppendLine($"Урон: {enemy.Damage:F1}");
+            sb.AppendLine($"Скорость: {enemy.Speed:F1}");
+            sb.Append($"Награда: {enemy.Reward}");
+
+            if (enemy.Status != null)
+            {
+                bool header = false;
+
+                if (enemy.Status.IsStunned)
                 {
-                    hasDescribable = true;
-                    break;
+                    sb.AppendLine().AppendLine("<b>Эффекты:</b>");
+                    sb.AppendLine($"• Стан: {enemy.Status.StunRemaining:F1}с");
+                    header = true;
+                }
+
+                foreach (var effect in enemy.Status.GetActiveEffects())
+                {
+                    if (effect is not IDescribableEffect d) continue;
+                    string text = d.GetDisplayText();
+                    if (string.IsNullOrEmpty(text)) continue;
+
+                    if (!header) { sb.AppendLine().AppendLine("<b>Эффекты:</b>"); header = true; }
+                    sb.AppendLine($"• {text}");
                 }
             }
 
-            if (!stunned && !hasDescribable) return;
-
-            sb.AppendLine().AppendLine("<b>Эффекты (наложены):</b>");
-
-            if (stunned)
-                sb.AppendLine($"• Стан: {enemy.Status.StunRemaining:F1}с");
-
-            foreach (var effect in enemy.Status.GetActiveEffects())
-            {
-                if (effect is not IDescribableEffect d) continue;
-                string text = d.GetDisplayText();
-                if (string.IsNullOrEmpty(text)) continue;
-                sb.AppendLine($"• {text}");
-            }
-        }
-
-        private static string BuildEffectsBlock(EnemyRuntime enemy)
-        {
-            if (enemy == null) return "";
-
             var auras = enemy.GetComponentsInChildren<EnemyAuraEmitter>(includeInactive: false);
-            if (auras == null || auras.Length == 0) return "";
-
-            var sb = new StringBuilder();
-            foreach (var aura in auras)
+            if (auras != null && auras.Length > 0)
             {
-                if (aura == null) continue;
-                string text = aura.GetDisplayText();
-                if (string.IsNullOrEmpty(text)) continue;
+                bool header = false;
+                foreach (var aura in auras)
+                {
+                    if (aura == null) continue;
+                    string t = aura.GetDisplayText();
+                    if (string.IsNullOrEmpty(t)) continue;
 
-                if (sb.Length == 0) sb.AppendLine().AppendLine("<b>Эффекты:</b>");
-                sb.AppendLine($"• {text}");
+                    if (!header) { sb.AppendLine().AppendLine("<b>Ауры:</b>"); header = true; }
+                    sb.AppendLine($"• {t}");
+                }
             }
-            return sb.ToString();
+
+            return sb.ToString().TrimEnd();
         }
 
-        private void Position()
+        private static bool IsEnemyAt(Vector2 world)
         {
-            if (_panelRect == null || _canvasRect == null || _current == null) return;
-            if (Camera.main == null) return;
+            var hits = Physics2D.OverlapPointAll(world);
+            foreach (var h in hits)
+                if (h != null && h.GetComponentInParent<EnemyRuntime>() != null) return true;
+            return false;
+        }
 
-            Vector3 screenPos = Camera.main.WorldToScreenPoint(_current.transform.position);
+        private void PositionOnce(EnemyRuntime enemy)
+        {
+            if (_panelRect == null || _canvasRect == null || enemy == null) return;
+            var cam = Camera.main;
+            if (cam == null) return;
+
+            Vector3 screenPos = cam.WorldToScreenPoint(enemy.transform.position);
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 _canvasRect, screenPos, _uiCamera, out Vector2 localPoint);
-            _panelRect.anchoredPosition = localPoint + screenOffset;
+            Vector2 desired = localPoint + screenOffset;
+
+            Vector2 canvasSize = _canvasRect.rect.size;
+            Vector2 canvasPivot = _canvasRect.pivot;
+            float minX = -canvasSize.x * canvasPivot.x + edgePadding;
+            float maxX = canvasSize.x * (1f - canvasPivot.x) - edgePadding;
+            float minY = -canvasSize.y * canvasPivot.y + edgePadding;
+            float maxY = canvasSize.y * (1f - canvasPivot.y) - edgePadding;
+
+            Vector2 panelSize = _panelRect.rect.size;
+            Vector2 pivot = _panelRect.pivot;
+
+            float px = Mathf.Clamp(desired.x,
+                minX + panelSize.x * pivot.x,
+                maxX - panelSize.x * (1f - pivot.x));
+            float py = Mathf.Clamp(desired.y,
+                minY + panelSize.y * pivot.y,
+                maxY - panelSize.y * (1f - pivot.y));
+
+            _panelRect.anchoredPosition = new Vector2(px, py);
         }
     }
 }
