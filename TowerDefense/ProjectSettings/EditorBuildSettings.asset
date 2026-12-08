@@ -44,6 +44,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Presentation/Scenes/Levels/Test.unity
     guid: 0d92ad30fd3b0d241ba8132f9450cbce
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/Tutorialv2.unity
+    guid: 376c36fc66388d34a8b6a03716621bdb
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

@@ -10,9 +10,9 @@ namespace EnemySystem
         [SerializeField] private bool hideWhenEmpty;
         [SerializeField] private GameObject healthBar;
 
-        private float _spriteLocalWidth;         // ширина спрайта в локальных единицах (pivot assumed center)
-        private Vector3 _fillInitialLocalScale;  // стартовый масштаб fill
-        private Vector3 _fillInitialLocalPos;    // стартовая позиция fill
+        private float _spriteLocalWidth;
+        private Vector3 _fillInitialLocalScale;
+        private Vector3 _fillInitialLocalPos;
         private Transform _fillParent;
         private float _currentNormalized = 1f;
 
@@ -47,8 +47,7 @@ namespace EnemySystem
 
             if (fillRenderer != null)
             {
-                bool visible = true;
-                if (hideWhenFull  && normalized >= 0.999f) visible = false;
+                bool visible = !(hideWhenFull  && normalized >= 0.999f);
                 if (hideWhenEmpty && normalized <= 0.001f) visible = false;
                 fillRenderer.enabled = visible;
             }

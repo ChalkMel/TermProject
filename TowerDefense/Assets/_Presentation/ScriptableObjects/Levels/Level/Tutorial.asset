@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <DisplayName>k__BackingField: Tutorial
   <LevelNumber>k__BackingField: 0
-  <SceneName>k__BackingField: Tutorial
+  <SceneName>k__BackingField: Tutorialv2
   <StartingCredits>k__BackingField: 200
   <Towers>k__BackingField:
   - {fileID: 11400000, guid: 4176c5527ee1fab4fb3e048eba2b94e6, type: 2}

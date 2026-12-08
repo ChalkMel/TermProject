@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: NewWaveConfig
   m_EditorClassIdentifier: 
   groups:
-  - <Enemy>k__BackingField: {fileID: 11400000, guid: 12494e8e4ce739042811614cbf7fdd6b, type: 2}
+  - <Enemy>k__BackingField: {fileID: 11400000, guid: ce4ca45af9fc0d94cb18611ac4396fe6, type: 2}
     <Count>k__BackingField: 5
     <Interval>k__BackingField: 2
   delayBeforeWave: 2

@@ -14,6 +14,7 @@ namespace AcornSystem
     [Header("Refs")]
     [SerializeField] private Tilemap spawnTilemap;
     [SerializeField] private Acorn acornPrefab;
+    [SerializeField] private TileBase spawnMarkerTile;
     private Credits _credits;
     private DifficultyConfig _difficulty;
 
@@ -46,9 +47,18 @@ namespace AcornSystem
       _spawnCells.Clear();
       if (spawnTilemap == null) return;
 
+      spawnTilemap.CompressBounds();
+
       foreach (var pos in spawnTilemap.cellBounds.allPositionsWithin)
-        if (spawnTilemap.HasTile(pos))
-          _spawnCells.Add(pos);
+      {
+        var tile = spawnTilemap.GetTile(pos);
+        if (tile == null) continue;
+        if (spawnMarkerTile != null && tile != spawnMarkerTile) continue;
+
+        _spawnCells.Add(pos);
+      }
+
+      Debug.Log($"[AcornSpawner] Маркерных клеток: {_spawnCells.Count}");
     }
 
     private IEnumerator SpawnLoop()
@@ -71,8 +81,16 @@ namespace AcornSystem
     {
       if (_spawnCells.Count == 0 || acornPrefab == null) return;
 
-      Vector3Int cell   = PickFreeCell();
-      Vector3 worldPos  = spawnTilemap.GetCellCenterWorld(cell);
+      Vector3Int cell = PickFreeCell();
+      Vector3 worldPos = spawnTilemap.GetCellCenterWorld(cell);
+
+      bool hasTile = spawnTilemap.HasTile(cell);
+      var tile = spawnTilemap.GetTile(cell);
+      Debug.Log($"[Acorn] cell={cell} hasTile={hasTile} tile={tile} world={worldPos}");
+
+      if (!hasTile || tile == null)
+        Debug.LogError("[Acorn] Спавн в клетке без видимого тайла! Чистить spawnTilemap или менять кэш.");
+      
 
       var acorn = Instantiate(acornPrefab, worldPos, Quaternion.identity);
 

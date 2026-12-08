@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,6 +11,7 @@ namespace BaseSystem
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Sprite normalSprite;
         [SerializeField] private Sprite brokenSprite;
+        [SerializeField] private TextMeshProUGUI textHP;
         [Tooltip("Порог, ниже которого показывается brokenSprite (доля от максимума)")]
         [SerializeField, Range(0f, 1f)] private float brokenThreshold = 0.5f;
 
@@ -39,6 +41,8 @@ namespace BaseSystem
         {
             if (healthBar != null)
                 healthBar.fillAmount = max > 0f ? current / max : 0f;
+            if (textHP != null)
+                textHP.text = $"ОЗ:{current}/{max}";
 
             if (spriteRenderer == null || normalSprite == null || brokenSprite == null)
                 return;
