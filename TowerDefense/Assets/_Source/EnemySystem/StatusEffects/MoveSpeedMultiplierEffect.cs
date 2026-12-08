@@ -3,22 +3,16 @@ using EnemySystem.Status;
 
 namespace EnemySystem.StatusEffects
 {
-    public sealed class MoveSpeedMultiplierEffect : IStatusEffect
+    public sealed class MoveSpeedMultiplierEffect : ModifierStatusEffect
     {
-        private readonly ModifierStatusEffect _modifier;
-
         public MoveSpeedMultiplierEffect(
             EnemyStatusController target,
             float multiplier)
-        {
-            _modifier = new ModifierStatusEffect(
+            : base(
                 target.GetMultiplierSet(EnemyStat.MoveSpeed),
-                multiplier
-            );
+                multiplier,
+                v => $"Скорость: {(v >= 1f ? "+" : "")}{(v - 1f) * 100f:F0}%")
+        {
         }
-
-        public void Activate() => _modifier.Activate();
-
-        public void Deactivate() => _modifier.Deactivate();
     }
 }

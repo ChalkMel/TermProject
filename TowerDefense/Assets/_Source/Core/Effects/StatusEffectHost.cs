@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Core.Effects
@@ -30,5 +31,8 @@ namespace Core.Effects
         {
             ClearEffects();
         }
+        
+        public IEnumerable<IStatusEffect> GetActiveEffects()
+            => _effects.GetAllEffects();
     }
 }

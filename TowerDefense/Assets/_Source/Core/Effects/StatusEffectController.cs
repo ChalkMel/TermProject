@@ -31,7 +31,6 @@ namespace Core.Effects
                 _effects.Add(source, effects);
             }
 
-            // Один и тот же экземпляр нельзя активировать повторно.
             if (!effects.Add(effect))
                 return;
 
@@ -95,6 +94,13 @@ namespace Core.Effects
             }
 
             _effects.Clear();
+        }
+
+        public IEnumerable<IStatusEffect> GetAllEffects()
+        {
+            foreach (var effects in _effects.Values)
+            foreach (var effect in effects)
+                yield return effect;
         }
     }
 }

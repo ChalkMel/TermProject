@@ -37,10 +37,17 @@ namespace EnemySystem.Auras
         {
             var enemy = (EnemyStatusController)host;
 
+            string statLabel = targetStat switch
+            {
+                EnemyStat.MoveSpeed      => "Скорость",
+                EnemyStat.OutgoingDamage => "Урон",
+                _                        => targetStat.ToString()
+            };
+
             return new ModifierStatusEffect(
                 enemy.GetMultiplierSet(targetStat),
-                multiplier
-            );
+                multiplier,
+                v => $"{statLabel}: {(v >= 1f ? "+" : "")}{(v - 1f) * 100f:F0}% (аура)");
         }
         
         public override string GetDisplayText()
