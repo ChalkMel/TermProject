@@ -53,7 +53,7 @@ namespace TowersSystem.BuildSystem
 
       var sr = go.AddComponent<SpriteRenderer>();
       sr.sprite        = config.Tile.sprite;
-      sr.sortingOrder  = 5;
+      sr.sortingOrder  = 1;
 
       var s = config.Tile.sprite.bounds.size;
       sr.transform.localScale = new Vector3(

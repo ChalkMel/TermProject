@@ -13,9 +13,10 @@ MonoBehaviour:
   m_Name: Heal
   m_EditorClassIdentifier: 
   <Type>k__BackingField: 1
-  <DisplayName>k__BackingField: Heal
+  <DisplayName>k__BackingField: "\u0420\u043E\u043C\u0430\u0448\u043A\u043E\u0432\u044B\u0439
+    \u0447\u0430\u0439"
   <ManaCost>k__BackingField: 50
   <Cooldown>k__BackingField: 5
-  <DotDamagePerSecond>k__BackingField: 3
-  <DotDuration>k__BackingField: 5
+  <DotDamagePerSecond>k__BackingField: 0
+  <DotDuration>k__BackingField: 0
   <HealAmount>k__BackingField: 20

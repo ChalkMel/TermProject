@@ -1,25 +1,59 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace MenuSystems
 {
-  public class PauseMenu : MonoBehaviour
-  {
-    [SerializeField] private GameObject PauseScreen;
-    private void Update()
+    public class PauseMenu : MonoBehaviour
     {
-      if (Input.GetKeyDown(KeyCode.Escape))
-      {
-        if (Mathf.Approximately(Time.timeScale, 1)) 
+        [SerializeField] private Button playButton;
+        [SerializeField] private Button menuButton;
+        [SerializeField] private Button settingsButton;
+        [SerializeField] private GameObject setingsMenu;
+        [SerializeField] private GameObject pauseMenu;
+        private bool _isPaused;
+    
+        private void Start()
         {
-          Time.timeScale = 0;
-          PauseScreen.SetActive(true);
+            menuButton.onClick.AddListener(Menu);
+            playButton.onClick.AddListener(Play);
+            settingsButton.onClick.AddListener(OpenSetting);
         }
-        else 
+
+        private void Update()
         {
-          Time.timeScale = 1;
-          PauseScreen.SetActive(false);
+            if (Input.GetKeyDown(KeyCode.Escape))
+            {
+                if (_isPaused)
+                    Play();
+                else
+                    Pause();
+            }
         }
-      }
+
+        private void Play()
+        {
+            pauseMenu.SetActive(false);
+            Time.timeScale = 1;
+            _isPaused = false;
+            setingsMenu.SetActive(false);
+        }
+
+        private void Pause()
+        {
+            pauseMenu.SetActive(true);
+            Time.timeScale = 0;
+            _isPaused = true;
+        }
+
+        private void Menu()
+        {
+            SceneManager.LoadScene("_Presentation/Scenes/Menus/LevelSelector");
+        }
+
+        private void OpenSetting()
+        {
+            setingsMenu.SetActive(true);
+        }
     }
-  }
 }

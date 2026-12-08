@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Damage
   m_EditorClassIdentifier: 
   <Type>k__BackingField: 0
-  <DisplayName>k__BackingField: Damage
+  <DisplayName>k__BackingField: "\u0413\u043E\u0440\u044F\u0447\u0438\u0439 \u0447\u0430\u0439"
   <ManaCost>k__BackingField: 30
   <Cooldown>k__BackingField: 5
   <DotDamagePerSecond>k__BackingField: 3
   <DotDuration>k__BackingField: 5
-  <HealAmount>k__BackingField: 20
+  <HealAmount>k__BackingField: 0

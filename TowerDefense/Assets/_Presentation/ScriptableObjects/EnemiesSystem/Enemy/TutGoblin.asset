@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2239f8ebb6bb604da0ec8e9cf7954bb, type: 3}
   m_Name: TutGoblin
   m_EditorClassIdentifier: 
-  <DisplayName>k__BackingField: "\u0413\u043E\u0431\u043B\u0438\u043D"
+  <DisplayName>k__BackingField: "\u0421\u043B\u0430\u0431\u0430\u0447\u043E\u043A"
   <DisplayDescription>k__BackingField: "\u0413\u043E\u0431\u043B\u0438\u043D \u0434\u043B\u044F
     \u0442\u0443\u0442\u043E\u0440\u0438\u0430\u043B\u0430"
   <Speed>k__BackingField: 1

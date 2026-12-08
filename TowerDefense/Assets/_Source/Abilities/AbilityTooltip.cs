@@ -46,8 +46,8 @@ namespace Abilities
 
             panel.SetActive(true);
             if (nameText        != null) nameText.text        = config.DisplayName;
-            if (costText        != null) costText.text        = $"Mana: {config.ManaCost}";
-            if (cooldownText    != null) cooldownText.text    = $"Cooldown: {config.Cooldown:0.#}s";
+            if (costText        != null) costText.text        = $"Мана: {config.ManaCost}";
+            if (cooldownText    != null) cooldownText.text    = $"Перезарядка: {config.Cooldown:0.#}s";
             if (descriptionText != null) descriptionText.text = BuildDescription(config);
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(_panelRect);
@@ -78,7 +78,7 @@ namespace Abilities
             Vector2 pivot     = _panelRect.pivot;
 
             float posX = localPoint.x + (pivot.x - 0.5f) * panelSize.x;
-            float posY = localPoint.y + pivot.y * panelSize.y + 10f;
+            float posY = localPoint.y + pivot.y * panelSize.y;
 
             _panelRect.anchoredPosition = new Vector2(posX, posY);
         }

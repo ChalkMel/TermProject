@@ -48,7 +48,7 @@ namespace TowersSystem.Menu
           
           nameText.text    = config.Name; 
           description.text = BuildText(config); 
-          cost.text        = $"Cost: {config.Cost}"; 
+          cost.text        = $"Цена: {config.Cost}"; 
           icon.sprite      = config.Tile != null ? config.Tile.sprite : null;
           PositionAbove(anchor); 
       }

@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace MiniGames.WolfAndEggs
 {
@@ -17,9 +18,21 @@ namespace MiniGames.WolfAndEggs
         [SerializeField] private int maxHealth = 5;
         [SerializeField] private bool scoreCanGoNegative = false;
 
+        [Tooltip("Цель по очкам. 0 или меньше — цель отключена, победа по завершении всех предметов.")]
+        [SerializeField] private int targetScore = 10;
+
         [Header("UI — In-Game")]
         [SerializeField] private TextMeshProUGUI scoreText;
-        [SerializeField] private TextMeshProUGUI healthText;
+        [Tooltip("Картинки здоровья. Порядок: 0 — первый хп. Длина должна быть >= maxHealth.")]
+        [SerializeField] private Image[] healthIcons;
+        [Tooltip("Спрайт для полного хп (если задан, применяется к активным иконкам).")]
+        [SerializeField] private Sprite healthFullSprite;
+        [Tooltip("Спрайт для пустого хп (если задан, применяется к неактивным иконкам).")]
+        [SerializeField] private Sprite healthEmptySprite;
+        [Tooltip("Если true — пустые иконки скрываются, а не заменяются на empty-спрайт.")]
+        [SerializeField] private bool hideEmptyHealthIcons = true;
+
+        [SerializeField] private TextMeshProUGUI targetText;
 
         [Header("UI — Lose")]
         [SerializeField] private GameObject gameOverPanel;
@@ -45,13 +58,15 @@ namespace MiniGames.WolfAndEggs
 
             if (spawner != null)
             {
-                spawner.OnItemCaught       += HandleCaught;
-                spawner.OnItemMissed       += HandleMissed;
+                spawner.OnItemCaught        += HandleCaught;
+                spawner.OnItemMissed        += HandleMissed;
                 spawner.OnSequenceCompleted += HandleSequenceCompleted;
             }
 
             if (gameOverPanel != null) gameOverPanel.SetActive(false);
             if (winPanel != null)      winPanel.SetActive(false);
+
+            PrewarmHealthIcons();
             UpdateUI();
         }
 
@@ -63,9 +78,22 @@ namespace MiniGames.WolfAndEggs
         private void OnDestroy()
         {
             if (spawner == null) return;
-            spawner.OnItemCaught       -= HandleCaught;
-            spawner.OnItemMissed       -= HandleMissed;
+            spawner.OnItemCaught        -= HandleCaught;
+            spawner.OnItemMissed        -= HandleMissed;
             spawner.OnSequenceCompleted -= HandleSequenceCompleted;
+        }
+        
+        private void PrewarmHealthIcons()
+        {
+            if (healthIcons == null) return;
+
+            for (int i = 0; i < healthIcons.Length; i++)
+            {
+                if (healthIcons[i] == null) continue;
+
+                bool withinMax = i < maxHealth;
+                healthIcons[i].gameObject.SetActive(withinMax);
+            }
         }
 
         private void HandleCaught(FallingItem item)
@@ -73,7 +101,6 @@ namespace MiniGames.WolfAndEggs
             if (_ended || item == null) return;
             var cfg = item.Config;
             if (cfg == null) return;
-
             Apply(cfg.CatchScore, cfg.CatchHealthDelta);
         }
 
@@ -82,7 +109,6 @@ namespace MiniGames.WolfAndEggs
             if (_ended || item == null) return;
             var cfg = item.Config;
             if (cfg == null) return;
-
             Apply(cfg.MissScore, cfg.MissHealthDelta);
         }
 
@@ -94,19 +120,73 @@ namespace MiniGames.WolfAndEggs
             _health = Mathf.Clamp(_health + healthDelta, 0, maxHealth);
             UpdateUI();
 
-            if (_health <= 0) Lose();
+            if (_health <= 0) { Lose(); return; }
+
+            if (targetScore > 0 && _score >= targetScore) Win();
         }
 
         private void HandleSequenceCompleted()
         {
             if (_ended) return;
-            if (_health > 0) Win();
+
+            if (targetScore > 0)
+            {
+                if (_score >= targetScore) Win();
+                else Lose();
+            }
+            else
+            {
+                if (_health > 0) Win();
+            }
         }
 
         private void UpdateUI()
         {
-            if (scoreText != null)  scoreText.text  = $"Score: {_score}";
-            if (healthText != null) healthText.text = $"HP: {_health}/{maxHealth}";
+            if (scoreText != null) scoreText.text = $"Очки: {_score}";
+            UpdateHealthIcons();
+
+            if (targetText != null)
+                targetText.text = $"Нужно: {targetScore}";
+        }
+
+        private void UpdateHealthIcons()
+        {
+            if (healthIcons == null) return;
+
+            for (int i = 0; i < healthIcons.Length; i++)
+            {
+                var icon = healthIcons[i];
+                if (icon == null) continue;
+
+                bool withinMax = i < maxHealth;
+                bool filled    = i < _health;
+
+                if (!withinMax)
+                {
+                    icon.gameObject.SetActive(false);
+                    continue;
+                }
+
+                if (filled)
+                {
+                    icon.gameObject.SetActive(true);
+                    if (healthFullSprite != null) icon.sprite = healthFullSprite;
+                    icon.color = Color.white;
+                }
+                else
+                {
+                    if (hideEmptyHealthIcons)
+                    {
+                        icon.gameObject.SetActive(false);
+                    }
+                    else
+                    {
+                        icon.gameObject.SetActive(true);
+                        if (healthEmptySprite != null) icon.sprite = healthEmptySprite;
+                        icon.color = Color.white;
+                    }
+                }
+            }
         }
 
         private void Lose()
@@ -119,7 +199,7 @@ namespace MiniGames.WolfAndEggs
 
             if (gameOverPanel != null) gameOverPanel.SetActive(true);
             if (gameOverText != null)
-                gameOverText.text = $"Score: {_score}\n";
+                gameOverText.text = $"Очки: {_score}\n";
             OnGameEnded?.Invoke(false);
         }
 
@@ -129,19 +209,12 @@ namespace MiniGames.WolfAndEggs
             _ended = true;
 
             wolf?.SetActive(false);
+            spawner?.StopSpawning();
 
             if (winPanel != null) winPanel.SetActive(true);
             if (winText != null)
-                winText.text = $"You Win!\nScore: {_score}\n";
+                winText.text = $"Победа!\nОчки: {_score}\n";
             OnGameEnded?.Invoke(true);
-        }
-
-        private void Restart()
-        {
-            string scene = string.IsNullOrEmpty(restartSceneName)
-                ? SceneManager.GetActiveScene().name
-                : restartSceneName;
-            SceneManager.LoadScene(scene);
         }
     }
 }

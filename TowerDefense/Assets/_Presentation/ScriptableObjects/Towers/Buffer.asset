@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746d2781e698e9f48be01ab5bddb35c9, type: 3}
   m_Name: Buffer
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: Buffer Fae
+  <Name>k__BackingField: "\u0424\u0435\u044F \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0449\u0430\u044F"
   <Type>k__BackingField: 1
   <Cooldown>k__BackingField: 0
   <Damage>k__BackingField: 0
@@ -27,6 +27,6 @@ MonoBehaviour:
   <Prefab>k__BackingField: {fileID: 979990956170083174, guid: 67863d7184256794b8833b3db1fb0b09, type: 3}
   <ProjectileSpeed>k__BackingField: 0
   <UpgradeFX>k__BackingField: {fileID: 4656526435807817617, guid: 5d5d8630152027d4b80ef620c22c8d5c, type: 3}
-  <PlaceSound>k__BackingField: 0
-  <SellSound>k__BackingField: 0
-  <UpgradeSound>k__BackingField: 0
+  <PlaceSound>k__BackingField: 100
+  <SellSound>k__BackingField: 102
+  <UpgradeSound>k__BackingField: 104

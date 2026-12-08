@@ -64,8 +64,8 @@ namespace TowersSystem
         gameObject.SetActive(true);
 
         infoText.text        = tower.GetTooltipText();
-        upgradeCostText.text = tower.IsMaxLevel ? "MAX" : $"Upgrade: {tower.GetUpgradeCost()}";
-        sellPriceText.text   = $"Sell: {tower.GetSellPrice()}";
+        upgradeCostText.text = tower.IsMaxLevel ? "МАКС" : $"Улучшить: {tower.GetUpgradeCost()}";
+        sellPriceText.text   = $"Продать: {tower.GetSellPrice()}";
 
         upgradeButton.interactable = !tower.IsMaxLevel;
 
@@ -94,7 +94,7 @@ public void ShowUpgradePreview()
     }
 
     upgradePreviewText.gameObject.SetActive(true);
-    upgradePreviewText.text = "<i>Next level:</i>\n" + preview;
+    upgradePreviewText.text = "<i>СЛЕДУЮЩИЙ УРОВЕНЬ:</i>\n" + preview;
     
     LayoutRebuilder.ForceRebuildLayoutImmediate(_rect);
     if (_hasLastScreenPos) PositionNearScreenPoint(_lastScreenPos);
@@ -174,7 +174,7 @@ public void Hide()
         if (tower.IsMaxLevel)
         {
           upgradePreviewText.gameObject.SetActive(true);
-          upgradePreviewText.text = "Max level";
+          upgradePreviewText.text = "Максимальный уровень";
           return;
         }
 
@@ -186,7 +186,7 @@ public void Hide()
         }
 
         upgradePreviewText.gameObject.SetActive(true);
-        upgradePreviewText.text = "Next level:\n" + preview;
+        upgradePreviewText.text = "Следующий уровень:\n" + preview;
       }
 
     private void OnUpgradeClicked()
@@ -247,7 +247,7 @@ public void Hide()
             if (string.IsNullOrEmpty(text)) continue;
 
             if (sb.Length == 0) sb.AppendLine().AppendLine("<b>Эффекты:</b>");
-            sb.AppendLine($"• {text}");
+            sb.AppendLine($"- {text}");
         }
         return sb.ToString().TrimEnd();
     }

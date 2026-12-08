@@ -62,11 +62,6 @@ namespace AcornSystem
 
             Vector2 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
 
-            Debug.Log($"[Acorn] myPos={(Vector2)transform.position} mouse={mouseWorld} " +
-                      $"bounds={_collider.bounds} " +
-                      $"overlapSelf={_collider.OverlapPoint(mouseWorld)} " +
-                      $"enabled={_collider.enabled} active={gameObject.activeInHierarchy}");
-
             if (_collider.OverlapPoint(mouseWorld))
                 PickUp();
         }

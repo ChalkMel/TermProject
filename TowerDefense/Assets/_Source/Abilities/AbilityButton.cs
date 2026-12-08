@@ -48,7 +48,7 @@ namespace Abilities
 
             if (label != null)
             {
-                label.text = _controller.IsOnCooldown(_config.Type) ? $"{_config.DisplayName} ({_controller.CooldownRemaining(_config.Type):0.0}s)" : $"{_config.DisplayName} ({_config.ManaCost})";
+                label.text = _controller.IsOnCooldown(_config.Type) ? $"{_config.DisplayName} ({_controller.CooldownRemaining(_config.Type):0.0}сек)" : $"{_config.DisplayName} ({_config.ManaCost})";
             }
         }
         

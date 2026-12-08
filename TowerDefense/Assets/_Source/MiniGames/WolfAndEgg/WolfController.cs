@@ -14,8 +14,11 @@ namespace MiniGames.WolfAndEggs
         [SerializeField] private bool useKeyboard = true;
         [SerializeField] private bool usePointer = true;
 
-        private bool _active = true;
+        [Header("Visuals")]
+        [SerializeField] private SpriteRenderer spriteRenderer;
+        [SerializeField] private bool spriteFacesLeftByDefault = false;
 
+        private bool _active = true;
         public bool IsActive => _active;
 
         private void Awake()
@@ -25,10 +28,10 @@ namespace MiniGames.WolfAndEggs
             rb.gravityScale = 0f;
 
             var col = GetComponent<Collider2D>();
-            if (col == null)
-                Debug.LogWarning("[WolfController] Нет Collider2D — волк не будет ловить предметы.");
-            else
-                col.isTrigger = true;
+            col.isTrigger = true;
+
+            if (spriteRenderer == null)
+                spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         }
 
         private void Update()
@@ -64,7 +67,15 @@ namespace MiniGames.WolfAndEggs
 
             Vector3 p = transform.position;
             p.x = Mathf.Clamp(targetX, minX, maxX);
+
+            float moveDelta = p.x - transform.position.x;
             transform.position = p;
+
+            if (spriteRenderer != null && Mathf.Abs(moveDelta) > 0.0001f)
+            {
+                bool movingRight = moveDelta > 0f;
+                spriteRenderer.flipX = spriteFacesLeftByDefault ? movingRight : !movingRight;
+            }
         }
 
         public void SetActive(bool value) => _active = value;
