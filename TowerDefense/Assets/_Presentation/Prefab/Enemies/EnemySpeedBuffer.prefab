@@ -175,7 +175,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 10
   m_Sprite: {fileID: 5695650620447664895, guid: 94f163f504b755a458e22dd448e9fda1, type: 3}
   m_Color: {r: 1, g: 0.979334, b: 0.6094339, a: 1}
   m_FlipX: 1
@@ -252,7 +252,7 @@ PolygonCollider2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_LayerOverridePriority: 0
+  m_LayerOverridePriority: 10
   m_ForceSendLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -400,7 +400,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   radius: 3
-  effectVisual: {fileID: 11400000, guid: 4cf3ae3953eaef4489c16a091b00d867, type: 2}
   targetStat: 0
   multiplier: 2
 --- !u!114 &1384097192960977665

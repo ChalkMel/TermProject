@@ -2,26 +2,23 @@ using System.Collections.Generic;
 using UnityEngine;
 using EnemySystem;
 using Core.Effects;
-using Core.Effects.Visuals;
 
 namespace EnemySystem.Auras
 {
     [RequireComponent(typeof(CircleCollider2D))]
-    public abstract class EnemyAuraEmitter: MonoBehaviour
+    public abstract class EnemyAuraEmitter : MonoBehaviour
     {
         [SerializeField] private float radius = 3f;
-        [SerializeField] private StatusEffectVisualConfig effectVisual;
 
         private sealed class TargetEntry
         {
             public StatusEffectHost Host;
             public IStatusEffect Effect;
-
-            public readonly HashSet<Collider2D> Colliders = new();
         }
 
         private readonly Dictionary<Component, TargetEntry> _targets = new();
-        private readonly Dictionary<Collider2D, Component> _colliderTargets = new();
+        private readonly List<Component> _tempTargets = new();
+        private readonly Collider2D[] _buffer = new Collider2D[32];
 
         private CircleCollider2D _collider;
         private EnemyRuntime _owner;
@@ -33,125 +30,110 @@ namespace EnemySystem.Auras
             _collider.radius = radius;
 
             _owner = GetComponentInParent<EnemyRuntime>();
-
-            if (_owner != null)
-                _owner.OnEnemyDied += HandleOwnerDied;
+            if (_owner != null) _owner.OnEnemyDied += HandleOwnerDied;
         }
 
         protected abstract Component FindTarget(Collider2D other);
-
         protected abstract StatusEffectHost GetStatusHost(Component target);
-
         protected abstract IStatusEffect CreateEffect(StatusEffectHost host);
+        protected virtual bool IsValidTarget(Component target) => target != null;
 
-        protected virtual bool IsValidTarget(Component target)
+        private void FixedUpdate()
         {
-            return target != null;
+            PollTargets();
         }
 
-        private void OnTriggerEnter2D(Collider2D other)
+        private void PollTargets()
         {
-            if (other == null || _colliderTargets.ContainsKey(other))
-                return;
+            _tempTargets.Clear();
+            float r = _collider.radius;
+            float rSqr = r * r;
+            Vector2 myPos = transform.position;
 
-            Component target = FindTarget(other);
-
-            if (!IsValidTarget(target))
-                return;
-
-            if (!_targets.TryGetValue(target, out var entry))
+            int count = Physics2D.OverlapCircleNonAlloc(transform.position, r, _buffer);
+            for (int i = 0; i < count; i++)
             {
-                StatusEffectHost host = GetStatusHost(target);
+                var hit = _buffer[i];
+                if (hit == null) continue;
 
-                if (host == null)
-                    return;
-
-                IStatusEffect effect = CreateEffect(host);
-
-                if (effect == null)
-                    return;
+                Component target = FindTarget(hit);
+                if (!IsValidTarget(target)) continue;
                 
-                if (effectVisual != null)
-                    effect = new VisualStatusEffect(effect, host, effectVisual);
+                if (((Vector2)target.transform.position - myPos).sqrMagnitude > rSqr)
+                    continue;
 
-                entry = new TargetEntry
-                {
-                    Host = host,
-                    Effect = effect
-                };
-
-                _targets.Add(target, entry);
-
-                host.Apply(this, effect);
+                if (!_tempTargets.Contains(target))
+                    _tempTargets.Add(target);
             }
-
-            entry.Colliders.Add(other);
-            _colliderTargets.Add(other, target);
-        }
-
-        private void OnTriggerExit2D(Collider2D other)
-        {
-            if (other == null)
-                return;
-
-            if (!_colliderTargets.TryGetValue(other, out var target))
-                return;
-
-            _colliderTargets.Remove(other);
-
-            if (!_targets.TryGetValue(target, out var entry))
-                return;
-
-            entry.Colliders.Remove(other);
             
-            if (entry.Colliders.Count > 0)
-                return;
-
-            RemoveTarget(target, entry);
+            List<Component> toRemove = null;
+            foreach (var kv in _targets)
+            {
+                if (kv.Key == null || !_tempTargets.Contains(kv.Key))
+                {
+                    toRemove ??= new List<Component>();
+                    toRemove.Add(kv.Key);
+                }
+            }
+            if (toRemove != null)
+                foreach (var t in toRemove) RemoveTarget(t);
+            
+            foreach (var target in _tempTargets)
+            {
+                if (_targets.ContainsKey(target)) continue;
+                AddTarget(target);
+            }
         }
 
-        private void RemoveTarget(
-            Component target,
-            TargetEntry entry)
+        private void AddTarget(Component target)
         {
-            _targets.Remove(target);
+            StatusEffectHost host = GetStatusHost(target);
+            if (host == null) return;
 
+            IStatusEffect effect = CreateEffect(host);
+            if (effect == null) return;
+
+            _targets[target] = new TargetEntry { Host = host, Effect = effect };
+            host.Apply(this, effect);
+        }
+
+        private void RemoveTarget(Component target)
+        {
+            if (target == null)
+            {
+                _targets.Remove(null);
+                return;
+            }
+            if (!_targets.TryGetValue(target, out var entry)) return;
+            _targets.Remove(target);
             if (entry.Host != null)
                 entry.Host.Remove(this, entry.Effect);
-
-            foreach (var collider in entry.Colliders)
-                _colliderTargets.Remove(collider);
-
-            entry.Colliders.Clear();
         }
 
-        private void HandleOwnerDied(EnemyRuntime enemy)
-        {
-            ClearAll();
-        }
+        private void HandleOwnerDied(EnemyRuntime enemy) => ClearAll();
 
         private void ClearAll()
         {
             var targets = new List<Component>(_targets.Keys);
-
-            foreach (var target in targets)
-            {
-                if (_targets.TryGetValue(target, out var entry))
-                    RemoveTarget(target, entry);
-            }
-
+            foreach (var t in targets) RemoveTarget(t);
             _targets.Clear();
-            _colliderTargets.Clear();
         }
 
         protected virtual void OnDestroy()
         {
-            if (_owner != null)
-                _owner.OnEnemyDied -= HandleOwnerDied;
-
+            if (_owner != null) _owner.OnEnemyDied -= HandleOwnerDied;
             ClearAll();
         }
-        
+
         public abstract string GetDisplayText();
+
+#if UNITY_EDITOR
+        private void OnDrawGizmosSelected()
+        {
+            float r = _collider != null ? _collider.radius : radius;
+            Gizmos.color = new Color(1f, 0.5f, 0f, 0.6f);
+            Gizmos.DrawWireSphere(transform.position, r);
+        }
+#endif
     }
 }

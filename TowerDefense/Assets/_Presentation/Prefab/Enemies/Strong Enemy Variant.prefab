@@ -76,6 +76,10 @@ PrefabInstance:
       propertyPath: stunVisual
       value: 
       objectReference: {fileID: 11400000, guid: 672091bfeacb0d24b81d48e1eaacf820, type: 2}
+    - target: {fileID: 3770823501801968437, guid: 3af77a2f02ceb4f418058d02e2cf4bbe, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 5844819873533456931, guid: 3af77a2f02ceb4f418058d02e2cf4bbe, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.959
@@ -86,7 +90,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8057139629700320284, guid: 3af77a2f02ceb4f418058d02e2cf4bbe, type: 3}
       propertyPath: m_SortingOrder
-      value: 1
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 9189154419796476293, guid: 3af77a2f02ceb4f418058d02e2cf4bbe, type: 3}
       propertyPath: m_LocalPosition.x
