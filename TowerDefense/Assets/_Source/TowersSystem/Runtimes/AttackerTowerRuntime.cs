@@ -106,15 +106,10 @@ namespace TowersSystem.Runtimes
 
         public override string GetTooltipText()
         {
-            float buffPercent = (Status.GetMultiplier(TowerStat.OutgoingDamage) - 1f) * 100f;
-            string buffLine = Mathf.Abs(buffPercent) > 0.01f
-                ? $"\n<Бафф: {(buffPercent >= 0 ? "+" : "")}{buffPercent:F0}%"
-                : "";
-
             return $"<b>{Config.Name}</b> (Ур. {Level})\n" +
                    $"Урон: {Damage}\n" +
                    $"Радиус: {Range:F1}\n" +
-                   $"Перезарядка: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s{buffLine}";
+                   $"Перезарядка: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s";
         }
         public override string GetUpgradePreviewText()
         {

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Core.Effects.Visuals
 {
-    public class VisualStatusEffect : IStatusEffect
+    public class VisualStatusEffect : IStatusEffect, IDescribableEffect
     {
         private readonly IStatusEffect _inner;
         private readonly StatusEffectHost _host;
@@ -17,8 +17,8 @@ namespace Core.Effects.Visuals
         public VisualStatusEffect(IStatusEffect inner, StatusEffectHost host,
             StatusEffectVisualConfig config)
         {
-            _inner  = inner  ?? throw new ArgumentNullException(nameof(inner));
-            _host   = host   ?? throw new ArgumentNullException(nameof(host));
+            _inner = inner ?? throw new ArgumentNullException(nameof(inner));
+            _host = host ?? throw new ArgumentNullException(nameof(host));
             _config = config;
         }
 
@@ -36,7 +36,7 @@ namespace Core.Effects.Visuals
             if (_particle == null) return;
 
             _particle.transform.localPosition = _config.Offset;
-            _particle.transform.localScale    = Vector3.one * _config.Scale;
+            _particle.transform.localScale = Vector3.one * _config.Scale;
             _particle.Play();
         }
 
@@ -53,17 +53,23 @@ namespace Core.Effects.Visuals
                 _particle = null;
             }
         }
-        
+
+        public string GetDisplayText()
+        {
+            if (_inner is IDescribableEffect d)
+                return d.GetDisplayText();
+            return null;
+        }
+
         public bool TrySetValue(float value)
         {
-            switch (_inner)
+            if (_inner is ModifierStatusEffect mod)
             {
-                case ModifierStatusEffect mod:
-                    mod.SetValue(value);
-                    return true;
-                default:
-                    return false;
+                mod.SetValue(value);
+                return true;
             }
+
+            return false;
         }
     }
 }

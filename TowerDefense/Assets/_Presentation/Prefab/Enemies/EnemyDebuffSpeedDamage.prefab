@@ -489,7 +489,7 @@ MonoBehaviour:
   radius: 3
   effectVisual: {fileID: 11400000, guid: 4cf3ae3953eaef4489c16a091b00d867, type: 2}
   targetStat: 1
-  multiplier: 1.7
+  multiplier: 0.7
 --- !u!114 &2239445685516424906
 MonoBehaviour:
   m_ObjectHideFlags: 0
