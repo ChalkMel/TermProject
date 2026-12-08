@@ -15,17 +15,17 @@ MonoBehaviour:
   groups:
   - <Enemy>k__BackingField: {fileID: 11400000, guid: 12494e8e4ce739042811614cbf7fdd6b, type: 2}
     <Count>k__BackingField: 0
-    <Interval>k__BackingField: 2
+    <Interval>k__BackingField: 6
   - <Enemy>k__BackingField: {fileID: 11400000, guid: 7abb507ff7253b64b8964a04e8ec0998, type: 2}
     <Count>k__BackingField: 20
-    <Interval>k__BackingField: 2
+    <Interval>k__BackingField: 8
   - <Enemy>k__BackingField: {fileID: 11400000, guid: 9ec27e9b2f30c76418360c4411fbe236, type: 2}
     <Count>k__BackingField: 10
-    <Interval>k__BackingField: 4
+    <Interval>k__BackingField: 10
   - <Enemy>k__BackingField: {fileID: 11400000, guid: 724f4d6357eb23a4186cae0f3b846761, type: 2}
     <Count>k__BackingField: 0
-    <Interval>k__BackingField: 3
+    <Interval>k__BackingField: 10
   - <Enemy>k__BackingField: {fileID: 11400000, guid: 440e4200249f0e7439f3629258be70a4, type: 2}
     <Count>k__BackingField: 5
-    <Interval>k__BackingField: 3
+    <Interval>k__BackingField: 10
   delayBeforeWave: 2

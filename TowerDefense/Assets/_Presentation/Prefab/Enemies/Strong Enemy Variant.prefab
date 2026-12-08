@@ -92,6 +92,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Strong Enemy Variant
       objectReference: {fileID: 0}
+    - target: {fileID: 7241128973900138494, guid: 3af77a2f02ceb4f418058d02e2cf4bbe, type: 3}
+      propertyPath: hideWhenFull
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7241128973900138494, guid: 3af77a2f02ceb4f418058d02e2cf4bbe, type: 3}
+      propertyPath: hideWhenEmpty
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8057139629700320284, guid: 3af77a2f02ceb4f418058d02e2cf4bbe, type: 3}
       propertyPath: m_SortingOrder
       value: 1
@@ -132,7 +140,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95da0e4de9cf478c81b38cb41fbbad77, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stunVisual: {fileID: 0}
+  stunVisual: {fileID: 11400000, guid: 672091bfeacb0d24b81d48e1eaacf820, type: 2}
 --- !u!114 &-4788589392940190701
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,5 +153,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73c88f75f7db49bda5aa477b826de4b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sr: {fileID: 0}
+  sr: {fileID: 3645930161843650812}
   multiplier: 100
+--- !u!212 &3645930161843650812 stripped
+SpriteRenderer:
+  m_CorrespondingSourceObject: {fileID: 8057139629700320284, guid: 3af77a2f02ceb4f418058d02e2cf4bbe, type: 3}
+  m_PrefabInstance: {fileID: 6721701504309284064}
+  m_PrefabAsset: {fileID: 0}

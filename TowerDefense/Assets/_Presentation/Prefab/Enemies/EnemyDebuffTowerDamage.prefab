@@ -337,8 +337,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fill: {fileID: 9189154419796476293}
   fillRenderer: {fileID: 3564221957453944716}
-  hideWhenFull: 0
-  hideWhenEmpty: 0
+  hideWhenFull: 1
+  hideWhenEmpty: 1
   healthBar: {fileID: 7313859128017792194}
 --- !u!58 &5801049454920501213
 CircleCollider2D:
@@ -474,7 +474,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73c88f75f7db49bda5aa477b826de4b5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sr: {fileID: 0}
+  sr: {fileID: 8057139629700320284}
   multiplier: 100
 --- !u!1 &6654871482453088871
 GameObject:

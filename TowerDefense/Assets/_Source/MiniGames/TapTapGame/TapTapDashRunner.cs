@@ -56,7 +56,6 @@ namespace MiniGames.TapTapDash
         {
             if (Time.timeScale == 0f) return;
             if (_isDead || _isFinished) return;
-            if (_isFalling) { UpdateFalling(); return; }
 
             if (IsTapPressed())
                 ConsumeNextTurn();
@@ -124,19 +123,7 @@ namespace MiniGames.TapTapDash
         {
             if (_isFalling) return;
             _isFalling = true;
-            _fallVelocityY = 0f;
             OnFell?.Invoke();
-        }
-
-        private void UpdateFalling()
-        {
-            _fallVelocityY -= fallGravity * Time.deltaTime;
-            _position.y += _fallVelocityY * Time.deltaTime;
-            transform.position = _position;
-            transform.Rotate(0f, 0f, -fallRotateSpeed * Time.deltaTime);
-
-            if (_position.y < fallYThreshold)
-                _isDead = true;
         }
 
         private void ReachFinish()

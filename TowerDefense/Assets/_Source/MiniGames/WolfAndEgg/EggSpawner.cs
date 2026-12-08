@@ -15,6 +15,14 @@ namespace MiniGames.WolfAndEggs
         public float DelayBefore = 0.5f;
     }
 
+    [Serializable]
+    public class WeightedItem
+    {
+        public FallingItemConfig Config;
+        [Tooltip("Относительный шанс. Чем больше — тем чаще падает. 0 или меньше — не спавнится.")]
+        [Min(0f)] public float Weight = 1f;
+    }
+
     public class EggSpawner : MonoBehaviour
     {
         [Header("Level Sequence (manual)")]
@@ -23,9 +31,9 @@ namespace MiniGames.WolfAndEggs
         [SerializeField] private float loopPause = 2f;
 
         [Header("Auto Generation")]
-        [Tooltip("Если включено — sequence игнорируется, предметы спавнятся случайно.")]
+        [Tooltip("Если включено — sequence игнорируется, предметы спавнятся случайно по весам.")]
         [SerializeField] private bool useAutoGeneration = false;
-        [SerializeField] private List<FallingItemConfig> autoPool = new();
+        [SerializeField] private List<WeightedItem> autoPool = new();
         [SerializeField] private Vector2 autoDelayRange = new(0.4f, 1.2f);
         [Tooltip("Сколько всего предметов сгенерировать за игру.")]
         [SerializeField] private int autoTotalItems = 30;
@@ -54,7 +62,7 @@ namespace MiniGames.WolfAndEggs
             if (_running) return;
 
             bool hasManual = sequence.Count > 0;
-            bool hasAuto   = useAutoGeneration && autoPool.Count > 0;
+            bool hasAuto   = useAutoGeneration && HasAnyValidWeight();
 
             if (!hasManual && !hasAuto) return;
 
@@ -100,18 +108,67 @@ namespace MiniGames.WolfAndEggs
 
         private IEnumerator AutoSpawnRoutine()
         {
-            if (autoPool.Count == 0) yield break;
-
             for (int i = 0; i < autoTotalItems; i++)
             {
                 float delay = UnityEngine.Random.Range(autoDelayRange.x, autoDelayRange.y);
                 yield return new WaitForSeconds(delay);
 
-                var config = autoPool[UnityEngine.Random.Range(0, autoPool.Count)];
+                var config = PickWeighted();
                 if (config == null) continue;
 
                 SpawnAt(config);
             }
+        }
+
+        /// <summary>
+        /// Выбирает конфиг с учётом весов. Возвращает null, если пул пустой/невалидный.
+        /// </summary>
+        private FallingItemConfig PickWeighted()
+        {
+            float totalWeight = 0f;
+            for (int i = 0; i < autoPool.Count; i++)
+            {
+                var entry = autoPool[i];
+                if (entry == null || entry.Config == null) continue;
+                if (entry.Weight <= 0f) continue;
+                totalWeight += entry.Weight;
+            }
+
+            if (totalWeight <= 0f) return null;
+
+            float roll = UnityEngine.Random.value * totalWeight;
+            float acc = 0f;
+
+            for (int i = 0; i < autoPool.Count; i++)
+            {
+                var entry = autoPool[i];
+                if (entry == null || entry.Config == null) continue;
+                if (entry.Weight <= 0f) continue;
+
+                acc += entry.Weight;
+                if (roll <= acc) return entry.Config;
+            }
+
+            // Фоллбек из-за погрешностей float — вернуть первый валидный.
+            for (int i = 0; i < autoPool.Count; i++)
+            {
+                var entry = autoPool[i];
+                if (entry != null && entry.Config != null && entry.Weight > 0f)
+                    return entry.Config;
+            }
+
+            return null;
+        }
+
+        private bool HasAnyValidWeight()
+        {
+            for (int i = 0; i < autoPool.Count; i++)
+            {
+                var entry = autoPool[i];
+                if (entry != null && entry.Config != null && entry.Weight > 0f)
+                    return true;
+            }
+            return false;
         }
 
         private void SpawnAt(FallingItemConfig config)

@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Core.Core;
+using MiniGames.TapTapGame;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -43,7 +44,7 @@ namespace Core
         {
             foreach (var root in _scene.GetRootGameObjects())
             {
-                if (root.TryGetComponent<MiniGames.TapTapDash.TapTapDashGame>(out var ttd))
+                if (root.TryGetComponent<TapTapDashGame>(out var ttd))
                 {
                     ttd.OnGameEnded += HandleResult;
                     return;
@@ -81,7 +82,7 @@ namespace Core
             if (!_scene.IsValid()) return;
             foreach (var root in _scene.GetRootGameObjects())
             {
-                if (root.TryGetComponent<MiniGames.TapTapDash.TapTapDashGame>(out var ttd))
+                if (root.TryGetComponent<TapTapDashGame>(out var ttd))
                     ttd.OnGameEnded -= HandleResult;
                 if (root.TryGetComponent<MiniGames.WolfAndEggs.WolfAndEggsGame>(out var wae))
                     wae.OnGameEnded -= HandleResult;
