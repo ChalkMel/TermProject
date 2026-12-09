@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ef2106192264fb286fb25fc75075f7b, type: 3}
   m_Name: baby
   m_EditorClassIdentifier: 
-  <DisplayName>k__BackingField: "\u0434\u0435\u0442\u0441\u043A\u0438\u0439"
+  <DisplayName>k__BackingField: "\u0414\u0435\u0442\u0441\u043A\u0438\u0439"
   <StartingCreditsMultiplier>k__BackingField: 2
   <EnemyRewardMultiplier>k__BackingField: 2
   <AcornRewardMultiplier>k__BackingField: 2
@@ -23,6 +23,6 @@ MonoBehaviour:
   <AcornSpawnIntervalMultiplier>k__BackingField: 0.6
   <BaseHealthMultiplier>k__BackingField: 1
   <HeatDecayMultiplier>k__BackingField: 0.5
-  <HeatPerPressMultiplier>k__BackingField: 5
-  <OverheatDamageMultiplier>k__BackingField: 0.1
+  <HeatPerPressMultiplier>k__BackingField: 2
+  <OverheatDamageMultiplier>k__BackingField: 1
   manaGainMultiplier: 2

@@ -10,7 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f0eaf34b141541219f5f82938297b352, type: 3}
-  m_Name: NewMinigame
+  m_Name: Faling
   m_EditorClassIdentifier: 
-  <SceneName>k__BackingField: TapTapDemo
-  <DisplayName>k__BackingField: TapTap
+  <SceneName>k__BackingField: WolfAndEggsDemo
+  <DisplayName>k__BackingField: WolfAndEggsDemo
+  <Settings>k__BackingField: {fileID: 11400000, guid: 0711074aa00f08d4db85ae280746ddd8, type: 2}

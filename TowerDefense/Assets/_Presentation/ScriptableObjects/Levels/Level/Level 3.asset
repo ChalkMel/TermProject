@@ -30,6 +30,6 @@ MonoBehaviour:
   <LevelIcon>k__BackingField: {fileID: -3152333004466217142, guid: b044cd4d69f5087438769645c70fde63, type: 3}
   <Abilities>k__BackingField:
   - {fileID: 11400000, guid: 4e7002228fd4c224abe25aced620febb, type: 2}
-  - {fileID: 11400000, guid: 47044a135a47c9d44b075b57e49c8333, type: 2}
   <BackgroundMusic>k__BackingField: 1
   <IsTutorial>k__BackingField: 0
+  <LastWaveMinigame>k__BackingField: {fileID: 11400000, guid: d44bce20b12f7df47b5d0c713bbed191, type: 2}

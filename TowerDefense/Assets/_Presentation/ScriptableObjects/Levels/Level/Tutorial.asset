@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 383ee9edc93e4fc4b9cf15674057926e, type: 3}
   m_Name: Tutorial
   m_EditorClassIdentifier: 
-  <DisplayName>k__BackingField: Tutorial
+  <DisplayName>k__BackingField: "\u041E\u0431\u0443\u0447\u0435\u043D\u0438\u0435"
   <LevelNumber>k__BackingField: 0
   <SceneName>k__BackingField: Tutorialv2
   <StartingCredits>k__BackingField: 200
@@ -27,3 +27,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4e7002228fd4c224abe25aced620febb, type: 2}
   <BackgroundMusic>k__BackingField: 0
   <IsTutorial>k__BackingField: 1
+  <LastWaveMinigame>k__BackingField: {fileID: 11400000, guid: d44bce20b12f7df47b5d0c713bbed191, type: 2}

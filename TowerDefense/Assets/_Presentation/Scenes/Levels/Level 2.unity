@@ -7618,6 +7618,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 491213843201195031, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0.00012207
+      objectReference: {fileID: 0}
+    - target: {fileID: 491213843201195031, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}

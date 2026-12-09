@@ -87,6 +87,7 @@ namespace Core
 
         if (gameFlow != null)
         {
+          gameFlow.Configure(level);
           gameFlow.RegisterPausable(heatSystem);
           gameFlow.RegisterPausable(abilityController);
           gameFlow.RegisterPausable(acornSpawner);

@@ -5,6 +5,7 @@ using TowersSystem.Runtimes;
 using UI;
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using Utils;
 
 namespace TowersSystem.BuildSystem
 {
@@ -56,6 +57,7 @@ namespace TowersSystem.BuildSystem
       overlayGO.transform.SetParent(towerGo.transform, false);
 
       overlayGO.AddComponent<SpriteRenderer>();
+      overlayGO.AddComponent<YSort>();
       var overlay = overlayGO.AddComponent<TowerVisualOverlay>();
       overlay.Init(_tilemap, cell);
     }

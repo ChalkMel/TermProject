@@ -29,7 +29,7 @@ namespace Utils
 
     private void AddTime()
     {
-      if (Time.timeScale > 0f && Time.timeScale < 6f)
+      if (Time.timeScale > 0f && Time.timeScale < 12f)
       {
         Time.timeScale += 0.5f;
         UpdateTime();

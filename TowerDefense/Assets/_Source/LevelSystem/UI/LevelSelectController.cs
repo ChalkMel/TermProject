@@ -60,28 +60,46 @@ namespace LevelSystem.UI
 
         private void SelectDefaults()
         {
-            var diff = defaultDifficulty != null
-                ? defaultDifficulty
-                : (difficulties.Count > 0 ? difficulties[0] : null);
-
-            if (diff != null) _model.SelectDifficulty(diff);
-
             int firstUnlocked = LevelProgress.FirstUnlockedIndex(levels);
             if (firstUnlocked >= 0) _model.SelectLevel(levels[firstUnlocked]);
+
+            var level = _model.SelectedLevel;
+            if (level == null || !level.IsTutorial)
+            {
+                var diff = defaultDifficulty != null
+                    ? defaultDifficulty
+                    : (difficulties.Count > 0 ? difficulties[0] : null);
+                if (diff != null) _model.SelectDifficulty(diff);
+            }
+
             OnSelectionChanged();
         }
 
 
         private void OnSelectionChanged()
         {
-            levelListView.SetSelected(_model.SelectedLevel);
-            difficultyListView.SetSelected(_model.SelectedDifficulty);
+            bool isTutorial = _model.SelectedLevel != null && _model.SelectedLevel.IsTutorial;
+
+            difficultyListView.gameObject.SetActive(!isTutorial);
+
+            if (!isTutorial && _model.SelectedDifficulty == null)
+            {
+                var fallback = defaultDifficulty != null
+                    ? defaultDifficulty
+                    : (difficulties.Count > 0 ? difficulties[0] : null);
+
+                if (fallback != null)
+                {
+                    _model.SelectDifficulty(fallback);
+                    return;
+                }
+            }
 
             infoPanel.Apply(BuildInfo(_model.SelectedLevel, _model.SelectedDifficulty));
 
             if (startButton != null)
                 startButton.interactable = _model.CanStart
-                    && LevelProgress.IsUnlocked(_model.SelectedLevel, levels);
+                                           && LevelProgress.IsUnlocked(_model.SelectedLevel, levels);
         }
 
         private void StartGame()
@@ -94,6 +112,12 @@ namespace LevelSystem.UI
                 Debug.LogError($"У уровня '{_model.SelectedLevel.name}' не задан SceneName.");
                 return;
             }
+            if (_model.SelectedDifficulty == null)
+            {
+                var fallback = defaultDifficulty != null ? defaultDifficulty : (difficulties.Count > 0 ? difficulties[0] : null);
+                if (fallback != null) _model.SelectDifficulty(fallback);
+            }
+            if (!_model.CanStart) return;
 
             GameSession.Select(_model.SelectedLevel, _model.SelectedDifficulty);
             SceneManager.LoadScene(_model.SelectedLevel.SceneName);
@@ -168,10 +192,19 @@ namespace LevelSystem.UI
                 ? $"Уровень {level.LevelNumber}"
                 : level.DisplayName;
 
+            if (level.IsTutorial)
+            {
+                return new LevelInfoViewModel(
+                    title,
+                    "Обучающий уровень",
+                    "Сложность: <b>Туториал</b>",
+                    level.LevelIcon);
+            }
+
             string subtitle = diff == null
                 ? string.Empty
-                : $"Капитал: {level.StartingCredits * diff.StartingCreditsMultiplier}    " +
-                  $"ОЗ чайника: {level.BaseHealth * diff.BaseHealthMultiplier}";
+                : BuildAutoDescription(diff) + $"\nКапитал: {level.StartingCredits * diff.StartingCreditsMultiplier} " 
+                                             +$"\nОЗ чайника: {level.BaseHealth * diff.BaseHealthMultiplier}";
 
             string diffText = diff != null
                 ? $"Сложность: <b>{diff.DisplayName}</b>"
@@ -179,6 +212,7 @@ namespace LevelSystem.UI
 
             return new LevelInfoViewModel(title, subtitle, diffText, level.LevelIcon);
         }
+        
         private static string BuildAutoDescription(DifficultyConfig d)
         {
             var sb = new System.Text.StringBuilder();
@@ -191,11 +225,14 @@ namespace LevelSystem.UI
                 sb.AppendLine($"{label}: {sign}{pct:F0}%");
             }
 
-            Add("ОЗ Врагов",   d.EnemyHealthMultiplier, true);
-            Add("Урон Врагов",  d.EnemyDamageMultiplier, true);
+            Add("ОЗ Врагов",        d.EnemyHealthMultiplier, true);
+            Add("Урон Врагов",      d.EnemyDamageMultiplier, true);
             Add("Скорость Врагов",  d.EnemySpeedMultiplier,  true);
-            Add("Награды",    d.EnemyRewardMultiplier, true);
-            Add("ОЗ чайника",    d.BaseHealthMultiplier,  true);
+            Add("Награды",          d.EnemyRewardMultiplier, true);
+            Add("ОЗ чайника",       d.BaseHealthMultiplier,  true);
+
+            if (sb.Length == 0)
+                return "Стандартные параметры";
 
             return sb.ToString().TrimEnd();
         }

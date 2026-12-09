@@ -44,8 +44,10 @@ namespace MiniGames.WolfAndEggs
             if (useKeyboard)
             {
                 float axis = Input.GetAxisRaw("Horizontal");
-                if (axis == 0f && (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow))) axis = -1f;
-                if (axis == 0f && (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow))) axis = 1f;
+                if (axis == 0f && Input.GetKey(KeyCode.A)) axis = -1f;
+                if (axis == 0f && Input.GetKey(KeyCode.LeftArrow)) axis = -1f;
+                if (axis == 0f && Input.GetKey(KeyCode.D)) axis = 1f;
+                if (axis == 0f && Input.GetKey(KeyCode.RightArrow)) axis = 1f;
 
                 if (Mathf.Abs(axis) > 0.01f)
                 {

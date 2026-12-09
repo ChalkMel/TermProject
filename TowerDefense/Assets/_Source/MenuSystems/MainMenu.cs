@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using LevelSystem;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,6 +11,8 @@ namespace MenuSystems
         [SerializeField] private Button playButton;
         [SerializeField] private Button quitButton;
         [SerializeField] private Button settingsButton;
+        [SerializeField] private Button resetButton;
+        [SerializeField] private List<LevelConfig> levels;
         [SerializeField] private GameObject setingsMenu;
         [SerializeField] private bool isMainMenu;
 
@@ -17,6 +21,7 @@ namespace MenuSystems
             playButton.onClick.AddListener(Play);
             quitButton.onClick.AddListener(Quit);
             settingsButton.onClick.AddListener(OpenSetting);
+            resetButton.onClick.AddListener(Reset);
         }
         private void Play()
         {
@@ -26,6 +31,11 @@ namespace MenuSystems
         private void Quit()
         {
             Application.Quit();
+        }
+
+        public void Reset()
+        {
+            LevelProgress.ResetAll(levels);
         }
     
         private void OpenSetting()

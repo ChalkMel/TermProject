@@ -21,7 +21,9 @@ namespace Core
 
         public void Launch(MinigameConfig config)
         {
-            if (_running) return;
+            if (_running || config == null) return;
+
+            MinigameContext.Current = config;
             StartCoroutine(LaunchRoutine(config.SceneName));
         }
 
@@ -68,9 +70,12 @@ namespace Core
         private IEnumerator UnloadRoutine(bool won)
         {
             UnsubscribeFromMinigame();
+
             if (_scene.IsValid() && _scene.isLoaded)
                 yield return SceneManager.UnloadSceneAsync(_scene);
+
             _scene = default;
+            MinigameContext.Current = null;
 
             Time.timeScale = 1f;
             SetMainSceneVisuals(true);

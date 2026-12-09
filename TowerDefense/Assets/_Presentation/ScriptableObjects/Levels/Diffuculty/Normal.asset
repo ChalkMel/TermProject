@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ef2106192264fb286fb25fc75075f7b, type: 3}
   m_Name: Normal
   m_EditorClassIdentifier: 
-  <DisplayName>k__BackingField: "\u043D\u043E\u0440\u043C"
+  <DisplayName>k__BackingField: "\u041D\u043E\u0440\u043C\u0430\u043B\u044C\u043D\u043E"
   <StartingCreditsMultiplier>k__BackingField: 1
   <EnemyRewardMultiplier>k__BackingField: 1
   <AcornRewardMultiplier>k__BackingField: 1

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Abilities;
+using Core.Core;
 using EnemySystem.WavesSystem.Config;
 using SoundSystem;
 using TowersSystem.Config;
@@ -34,6 +35,10 @@ namespace LevelSystem
         [Header("Audio")]
         [field: SerializeField] public SoundType BackgroundMusic { get; private set; } = SoundType.MusicDay;
         [field: SerializeField] public bool IsTutorial { get; private set; }
+        
+        [Header("MiniGame")]
+        [field: SerializeField] public MinigameConfig LastWaveMinigame { get; private set; }
+        
 
     }
 }

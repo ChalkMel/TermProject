@@ -1,3 +1,6 @@
+using LevelSystem;
+using UnityEngine.Serialization;
+
 namespace Core
 {
     using System;
@@ -12,7 +15,8 @@ namespace Core
         [Header("Refs")]
         [SerializeField] private EnemySpawner spawner;
         [SerializeField] private MinigameHost minigameHost;
-        [SerializeField] private MinigameConfig lastWaveMinigame;
+        public MinigameConfig LastWaveMinigame;
+        
 
         private readonly Dictionary<GamePhase, IGameState> _states = new();
         private readonly List<IGameplayPausable> _pausables = new();
@@ -21,6 +25,11 @@ namespace Core
         public GamePhase CurrentPhase { get; private set; } = GamePhase.Playing;
         public event Action<GamePhase, GamePhase> OnPhaseChanged;
 
+        public void Configure(LevelConfig level)
+        {
+            LastWaveMinigame = level != null ? level.LastWaveMinigame : null;
+        }
+        
         public void RegisterPausable(IGameplayPausable p)
         {
             if (p != null && !_pausables.Contains(p)) _pausables.Add(p);
@@ -29,7 +38,7 @@ namespace Core
         private void Awake()
         {
             _states[GamePhase.Playing] = new PlayingState(this);
-            _states[GamePhase.Minigame] = new MinigameState(this, minigameHost, lastWaveMinigame);
+            _states[GamePhase.Minigame] = new MinigameState(this, minigameHost, LastWaveMinigame);
             _states[GamePhase.Ended]    = new EndedState(this);
 
             if (spawner != null)

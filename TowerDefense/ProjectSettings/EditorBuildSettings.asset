@@ -47,6 +47,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Presentation/Scenes/Levels/Tutorialv2.unity
     guid: 376c36fc66388d34a8b6a03716621bdb
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/MinigameDemos/WolFAndEggsDemo.unity
+    guid: 74a86d0e3fb6f0646bcda96b352f0994
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/TapTap 1.unity
+    guid: 76fa2a699f3d31649bda11ae1ff40bd2
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/TapTap 2.unity
+    guid: f834b8ddbea00ca4a880503eb3e0f3f1
+  - enabled: 1
+    path: Assets/_Presentation/Scenes/Levels/TapTap 3.unity
+    guid: 2e736efbb5d2f674aaee693acb7386b8
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

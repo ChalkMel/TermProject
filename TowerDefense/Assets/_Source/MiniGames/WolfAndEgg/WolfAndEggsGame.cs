@@ -1,4 +1,5 @@
 using System;
+using Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -52,9 +53,11 @@ namespace MiniGames.WolfAndEggs
 
         private void Awake()
         {
-            _score = startingScore;
+            ApplySettings();
+            _score  = startingScore;
             _health = Mathf.Clamp(startingHealth, 0, maxHealth);
-            _ended = false;
+            _ended  = false;
+
 
             if (spawner != null)
             {
@@ -81,6 +84,17 @@ namespace MiniGames.WolfAndEggs
             spawner.OnItemCaught        -= HandleCaught;
             spawner.OnItemMissed        -= HandleMissed;
             spawner.OnSequenceCompleted -= HandleSequenceCompleted;
+        }
+        
+        private void ApplySettings()
+        {
+            var s = MinigameContext.GetSettings<WolfAndEggsSettings>();
+            if (s == null) return;
+
+            startingScore  = s.StartingScore;
+            startingHealth = s.StartingHealth;
+            maxHealth      = s.MaxHealth;
+            targetScore    = s.TargetScore;
         }
         
         private void PrewarmHealthIcons()
