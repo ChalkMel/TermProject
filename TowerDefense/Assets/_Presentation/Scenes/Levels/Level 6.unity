@@ -14098,7 +14098,7 @@ PrefabInstance:
     - target: {fileID: 7629485683980689673, guid: 1f47373324296224dad7b4944e59b811, type: 3}
       propertyPath: spawnTilemap
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 7186327257333098451}
     - target: {fileID: 7629485683980689673, guid: 1f47373324296224dad7b4944e59b811, type: 3}
       propertyPath: spawnMarkerTile
       value: 
@@ -14344,6 +14344,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1f47373324296224dad7b4944e59b811, type: 3}
+--- !u!1839735485 &7186327257333098451 stripped
+Tilemap:
+  m_CorrespondingSourceObject: {fileID: 8679275670635096539, guid: 1f47373324296224dad7b4944e59b811, type: 3}
+  m_PrefabInstance: {fileID: 7186327257333098450}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7209476681548092551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -14354,7 +14359,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 491213843201195031, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 0.000061035156
       objectReference: {fileID: 0}
     - target: {fileID: 1590351176332136591, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
       propertyPath: m_AnchorMax.y
@@ -14431,14 +14436,6 @@ PrefabInstance:
     - target: {fileID: 4635950356024533440, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
       propertyPath: m_Name
       value: Canvas
-      objectReference: {fileID: 0}
-    - target: {fileID: 4765581036312895974, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -85.70746
-      objectReference: {fileID: 0}
-    - target: {fileID: 4765581036312895974, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -1.8013916
       objectReference: {fileID: 0}
     - target: {fileID: 5411513961203260896, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
       propertyPath: m_AnchorMax.y
@@ -14563,6 +14560,14 @@ PrefabInstance:
     - target: {fileID: 7395689969912185944, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 6.8465576
+      objectReference: {fileID: 0}
+    - target: {fileID: 7552928443469729908, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
+      propertyPath: m_Size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7552928443469729908, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
+      propertyPath: m_Value
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8273443655233405306, guid: a6ce9477dea76bc46bd090367acfe9c2, type: 3}
       propertyPath: m_AnchorMax.y

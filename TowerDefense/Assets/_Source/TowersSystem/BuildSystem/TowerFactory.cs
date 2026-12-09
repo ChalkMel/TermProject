@@ -60,6 +60,7 @@ namespace TowersSystem.BuildSystem
       overlayGO.AddComponent<YSort>();
       var overlay = overlayGO.AddComponent<TowerVisualOverlay>();
       overlay.Init(_tilemap, cell);
+      Puncher.Punch(overlayGO.transform);
     }
 
     private void AddBlockerVisual(GameObject go, TowerConfig config)

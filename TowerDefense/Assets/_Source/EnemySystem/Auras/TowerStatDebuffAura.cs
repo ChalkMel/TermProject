@@ -8,6 +8,7 @@ namespace EnemySystem.Auras
 {
     public sealed class TowerStatDebuffAura : EnemyAuraEmitter
     {
+        public override Color AuraColor => new Color(0.8f, 0.35f, 1f, 0.25f);
         [SerializeField] private TowerStat targetStat =
             TowerStat.OutgoingDamage;
         public TowerStat TargetStat => targetStat;

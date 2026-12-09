@@ -26,8 +26,8 @@ Transform:
   m_GameObject: {fileID: 5366377917996528762}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.046, y: -0.0925, z: 0}
-  m_LocalScale: {x: 1.2065752, y: 0.20836246, z: 0.32937473}
+  m_LocalPosition: {x: -0.0456, y: -0.0913, z: 0}
+  m_LocalScale: {x: 0.22023003, y: 0.35502878, z: 0.32937473}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5844819873533456931}
@@ -76,7 +76,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 10
-  m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
+  m_Sprite: {fileID: -6396392933467843693, guid: 31426f0890ce306488971d37e4c86973, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -245,9 +245,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   fill: {fileID: 9189154419796476293}
   fillRenderer: {fileID: 3564221957453944716}
+  backgroundRenderer: {fileID: 5632850546648942609}
+  healthBar: {fileID: 7313859128017792194}
   hideWhenFull: 1
   hideWhenEmpty: 1
-  healthBar: {fileID: 7313859128017792194}
+  smooth: 1
+  smoothSpeed: 8
 --- !u!114 &1989198146692132016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5225,8 +5228,8 @@ Transform:
   m_GameObject: {fileID: 9118004781891416828}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.046, y: -0.0925, z: 0}
-  m_LocalScale: {x: 1.2065752, y: 0.20836246, z: 0.32937473}
+  m_LocalPosition: {x: -0.04066, y: -0.09086, z: 0}
+  m_LocalScale: {x: 1.1844164, y: 0.17717986, z: 0.32937473}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 5844819873533456931}

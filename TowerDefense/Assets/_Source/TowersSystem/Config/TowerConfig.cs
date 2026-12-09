@@ -1,4 +1,5 @@
 using Core.Effects.Visuals;
+using EnemySystem;
 using SoundSystem;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -33,8 +34,9 @@ namespace TowersSystem.Config
     [Header("Stun")]
     [field: SerializeField] public float StunDuration { get; private set; } = 0.5f;
     
-    [Header("Blocker (Type = Blocker)")]
+    [Header("Blocker")]
     [field: SerializeField] public float BlockerHealth { get; private set; } = 50f;
+    [field: SerializeField] public EnemyHealthBar HealthBarPrefab { get; private set; }
 
     [Header("Common")]
     [field: SerializeField] public int Cost { get; private set; }

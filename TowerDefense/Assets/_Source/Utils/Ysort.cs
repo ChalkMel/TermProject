@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Utils
@@ -6,6 +7,12 @@ namespace Utils
     {
         [SerializeField] private SpriteRenderer sr;
         [SerializeField] private float multiplier = 100f;
+
+        private void Awake()
+        {
+            if (sr == null)
+                sr = GetComponent<SpriteRenderer>();
+        }
 
         private void LateUpdate()
         {

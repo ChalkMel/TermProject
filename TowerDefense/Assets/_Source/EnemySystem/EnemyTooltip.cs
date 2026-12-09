@@ -56,18 +56,37 @@ namespace EnemySystem
         public void Show(EnemyRuntime enemy)
         {
             if (enemy == null || !enemy.IsAlive) return;
+
+            if (_current != null && _current != enemy)
+                SetAuraVisuals(_current, false);
+
             _current = enemy;
             _lastFullText = "";
             if (panel != null) panel.SetActive(true);
+
+            SetAuraVisuals(enemy, true);
             Refresh();
             PositionOnce(enemy);
         }
 
         public void Hide()
         {
+            if (_current != null) SetAuraVisuals(_current, false);
             _current = null;
             _lastFullText = "";
             if (panel != null) panel.SetActive(false);
+        }
+        
+        private static void SetAuraVisuals(EnemyRuntime enemy, bool on)
+        {
+            if (enemy == null) return;
+            var visuals = enemy.GetComponentsInChildren<AuraVisual>(includeInactive: true);
+            for (int i = 0; i < visuals.Length; i++)
+            {
+                var v = visuals[i];
+                if (v == null) continue;
+                if (on) v.Show(); else v.Hide();
+            }
         }
 
         private void LateUpdate()

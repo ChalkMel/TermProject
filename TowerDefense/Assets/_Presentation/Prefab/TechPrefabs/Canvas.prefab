@@ -36,8 +36,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 6.8465576, y: 0}
-  m_SizeDelta: {x: -12.9448, y: 17}
+  m_AnchoredPosition: {x: 4.2750854, y: 0}
+  m_SizeDelta: {x: -10.3734, y: 19.2487}
   m_Pivot: {x: 0, y: 0}
 --- !u!222 &5425289802513947595
 CanvasRenderer:
@@ -69,7 +69,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: -7893351555961695367, guid: cf6b4db126eb9914aae56b291bc9a161, type: 3}
   m_Type: 0
-  m_PreserveAspect: 1
+  m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -937,8 +937,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: -321.8518, y: -0.9195}
-  m_SizeDelta: {x: -623.7035, y: 8.9657}
+  m_AnchoredPosition: {x: -326.6, y: 0}
+  m_SizeDelta: {x: -653.1907, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1165693228198904684
 CanvasRenderer:
@@ -2176,8 +2176,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000061035156, y: 524.86163}
-  m_SizeDelta: {x: -1866.5876, y: -1058.6738}
+  m_AnchoredPosition: {x: -15.599976, y: 507}
+  m_SizeDelta: {x: -1671.1, y: -1026.2102}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3529679951503231265
 CanvasRenderer:
@@ -2207,7 +2207,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 494000272056692211, guid: a10bb68319490964b8d52f326cafd677, type: 3}
+  m_Sprite: {fileID: 1874721865346442214, guid: 9747a48155818fe4e882f773b2b1e0c0, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -2630,8 +2630,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -20, y: -20}
+  m_AnchoredPosition: {x: 0, y: 0.4282}
+  m_SizeDelta: {x: -20, y: -13.789}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4635950356024533440
 GameObject:
@@ -4008,11 +4008,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20.15
+  m_fontSize: 50.7
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 18
+  m_fontSizeMin: 1
   m_fontSizeMax: 100
   m_fontStyle: 0
   m_HorizontalAlignment: 2

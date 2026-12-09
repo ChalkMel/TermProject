@@ -30,6 +30,7 @@ namespace TowersSystem
     private Canvas _canvas;
     private Camera _uiCamera;
     private string _lastEffects = "";
+    private string _lastInfoText = "";
 
     private TowerRuntimeBase _currentTower;
     private TowerPlacementController _builder;
@@ -63,10 +64,11 @@ namespace TowersSystem
         _currentTower = tower;
         gameObject.SetActive(true);
 
-        infoText.text        = tower.GetTooltipText();
+        infoText.text = tower.GetTooltipText();
+        _lastInfoText = infoText.text;
+
         upgradeCostText.text = tower.IsMaxLevel ? "МАКС" : $"Улучшить: {tower.GetUpgradeCost()}";
         sellPriceText.text   = $"Продать: {tower.GetSellPrice()}";
-
         upgradeButton.interactable = !tower.IsMaxLevel;
 
         HideUpgradePreview();
@@ -126,6 +128,7 @@ public void Hide()
     _currentTower = null;
     _hasLastScreenPos = false;
     _lastEffects = "";
+    _lastInfoText = "";
 
     if (effectsText != null)
     {
@@ -166,28 +169,6 @@ public void Hide()
       
       _rect.anchoredPosition = new Vector2(px, py);
     }
-    
-    private void DrawUpgradePreview(TowerRuntimeBase tower)
-    {
-        if (upgradePreviewText == null) return;
-
-        if (tower.IsMaxLevel)
-        {
-          upgradePreviewText.gameObject.SetActive(true);
-          upgradePreviewText.text = "Максимальный уровень";
-          return;
-        }
-
-        string preview = tower.GetUpgradePreviewText();
-        if (string.IsNullOrEmpty(preview))
-        {
-          upgradePreviewText.gameObject.SetActive(false);
-          return;
-        }
-
-        upgradePreviewText.gameObject.SetActive(true);
-        upgradePreviewText.text = "Следующий уровень:\n" + preview;
-      }
 
     private void OnUpgradeClicked()
     {
@@ -207,15 +188,23 @@ public void Hide()
     private void LateUpdate()
     {
         if (_currentTower == null || _rect == null) return;
+        
+        string info = _currentTower.GetTooltipText();
+        if (info != _lastInfoText)
+        {
+            _lastInfoText = info;
+            if (infoText != null) infoText.text = info;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_rect);
+            if (_hasLastScreenPos) PositionNearScreenPoint(_lastScreenPos);
+        }
+        
         if (_currentTower.Status == null) return;
 
         string newEffects = BuildEffectsBlock(_currentTower);
         if (newEffects == _lastEffects) return;
+
         _lastEffects = newEffects;
-
-        if (infoText != null) infoText.text = _currentTower.GetTooltipText();
         ApplyEffectsText(newEffects);
-
         LayoutRebuilder.ForceRebuildLayoutImmediate(_rect);
         if (_hasLastScreenPos) PositionNearScreenPoint(_lastScreenPos);
     }

@@ -19,3 +19,4 @@ MonoBehaviour:
   <DotDamagePerSecond>k__BackingField: 3
   <DotDuration>k__BackingField: 5
   <HealAmount>k__BackingField: 0
+  <Icon>k__BackingField: {fileID: 8003003223306367858, guid: 5935fd63beecc1549b833a71ce78b654, type: 3}

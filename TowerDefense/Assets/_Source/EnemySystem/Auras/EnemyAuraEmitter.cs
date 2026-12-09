@@ -8,6 +8,7 @@ namespace EnemySystem.Auras
     [RequireComponent(typeof(CircleCollider2D))]
     public abstract class EnemyAuraEmitter : MonoBehaviour
     {
+        public virtual Color AuraColor => new Color(1f, 0.7f, 0.2f, 0.25f);
         [SerializeField] private float radius = 3f;
 
         private sealed class TargetEntry
