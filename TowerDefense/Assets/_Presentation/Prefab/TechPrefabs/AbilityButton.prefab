@@ -34,8 +34,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.08800125, y: -2.7265}
-  m_SizeDelta: {x: -10.0261, y: -69.1275}
+  m_AnchoredPosition: {x: 21.369312, y: -43.1021}
+  m_SizeDelta: {x: -42.7388, y: -86.2051}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2216911800238373043
 CanvasRenderer:
@@ -92,11 +92,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23.95
+  m_fontSize: 12.95
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 18
+  m_fontSizeMin: 1
   m_fontSizeMax: 72
   m_fontStyle: 0
   m_HorizontalAlignment: 1
@@ -280,9 +280,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -8217924337876174949, guid: 6ec03ced958a80e48bf66c00fe06cea8, type: 3}
+  m_Sprite: {fileID: 8003003223306367858, guid: 5935fd63beecc1549b833a71ce78b654, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -347,5 +347,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   button: {fileID: 5392976196404841395}
-  label: {fileID: 2238157532067062665}
+  icon: {fileID: 8911567262236319856}
+  cooldownLabel: {fileID: 2238157532067062665}
   cooldownOverlay: {fileID: 717072406091622704}

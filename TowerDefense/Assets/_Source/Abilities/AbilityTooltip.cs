@@ -45,9 +45,16 @@ namespace Abilities
             if (config == null || panel == null || anchor == null) return;
 
             panel.SetActive(true);
-            if (nameText        != null) nameText.text        = config.DisplayName;
-            if (costText        != null) costText.text        = $"Мана: {config.ManaCost}";
-            if (cooldownText    != null) cooldownText.text    = $"Перезарядка: {config.Cooldown:0.#}s";
+
+            if (nameText != null) nameText.text = config.DisplayName;
+            
+            if (costText != null)
+            {
+                costText.text = $"Мана {config.ManaCost}  ·  КД {config.Cooldown:0.#}с";
+                costText.gameObject.SetActive(true);
+            }
+            if (cooldownText != null) cooldownText.gameObject.SetActive(false);
+
             if (descriptionText != null) descriptionText.text = BuildDescription(config);
 
             LayoutRebuilder.ForceRebuildLayoutImmediate(_panelRect);
@@ -88,7 +95,7 @@ namespace Abilities
             switch (cfg.Type)
             {
                 case AbilityType.DamageOverTime:
-                    return $"наносит <b>{cfg.DotDamagePerSecond}</b> урона в секунду всем врагам \n <b>{cfg.DotDuration}s</b>.";
+                    return $"Наносит <b>{cfg.DotDamagePerSecond}</b> урона в секунду всем врагам <b>{cfg.DotDuration} секунд</b>.";
                 case AbilityType.Heal:
                     return $"Лечит чайнику <b>{cfg.HealAmount}</b> ОЗ.";
                 default:

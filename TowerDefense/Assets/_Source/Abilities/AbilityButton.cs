@@ -8,7 +8,8 @@ namespace Abilities
     public class AbilityButton : MonoBehaviour,  IPointerEnterHandler, IPointerExitHandler
     {
         [SerializeField] private Button button;
-        [SerializeField] private TextMeshProUGUI label;
+        [SerializeField] private Image icon;
+        [SerializeField] private TextMeshProUGUI cooldownLabel;
         [SerializeField] private Image cooldownOverlay;
 
         private AbilityController _controller;
@@ -22,7 +23,12 @@ namespace Abilities
             _config = config;
 
             if (button != null) button.onClick.AddListener(HandleClick);
-            if (label != null) label.text = config.DisplayName;
+
+            if (icon != null)
+            {
+                icon.sprite  = config.Icon;
+                icon.enabled = config.Icon != null;
+            }
         }
 
         private void OnDestroy()
@@ -35,9 +41,8 @@ namespace Abilities
         private void Update()
         {
             if (_controller == null || _config == null) return;
-            
-            bool canUse   = _controller.CanActivate(_config.Type);
 
+            bool canUse = _controller.CanActivate(_config.Type);
             if (button != null) button.interactable = canUse;
 
             if (cooldownOverlay != null)
@@ -46,9 +51,11 @@ namespace Abilities
                 cooldownOverlay.fillAmount = _config.Cooldown > 0f ? remaining / _config.Cooldown : 0f;
             }
 
-            if (label != null)
+            if (cooldownLabel != null)
             {
-                label.text = _controller.IsOnCooldown(_config.Type) ? $"{_config.DisplayName} ({_controller.CooldownRemaining(_config.Type):0.0}сек)" : $"{_config.DisplayName} ({_config.ManaCost})";
+                cooldownLabel.text = _controller.IsOnCooldown(_config.Type)
+                    ? $"{_controller.CooldownRemaining(_config.Type):0.0}"
+                    : string.Empty;
             }
         }
         

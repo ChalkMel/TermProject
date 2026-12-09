@@ -18,5 +18,8 @@ namespace Abilities
 
         [Header("Heal")]
         [field: SerializeField] public float HealAmount { get; private set; }
+        
+        [Header("Visual")]
+        [field: SerializeField] public Sprite Icon { get; private set; }
     }
 }
