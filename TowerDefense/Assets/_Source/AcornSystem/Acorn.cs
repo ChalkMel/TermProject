@@ -1,9 +1,12 @@
 using System;
+using DG.Tweening;
 using Resources;
 using Pool;
 using SoundSystem;
+using UI;
 using UnityEngine;
-using UnityEngine.EventSystems;   // ← добавить
+using UnityEngine.EventSystems;
+using Utils;
 
 namespace AcornSystem
 {
@@ -49,8 +52,7 @@ namespace AcornSystem
             if (_collider != null) _collider.enabled = false;
             gameObject.SetActive(false);
         }
-
-        // ── Клик ───────────────────────────────────────────────
+        
         private void Update()
         {
             if (_picked) return;
@@ -69,13 +71,16 @@ namespace AcornSystem
         public void PickUp()
         {
             if (_picked) return;
+            
+            Puncher.Punch(transform);
+            
             _picked = true;
 
             _audio?.Play(SoundType.AcornPickup);
             if (_credits != null) _credits.AddMoney(_reward);
             OnPickedUp?.Invoke(this);
             _returnCallback?.Invoke();
-            Destroy(gameObject);
+            Destroy(gameObject, 0.3f);
         }
     }
 }

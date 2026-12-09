@@ -1,4 +1,5 @@
 using EnemySystem;
+using TowersSystem.BuildSystem;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -37,6 +38,9 @@ namespace TowersSystem
                 new Vector3(dir.x > 0f ? 1f : -1f, 1f, 1f));
 
             _tilemap.SetTransformMatrix(_cell, matrix);
+            
+            var overlay = GetComponentInChildren<TowerVisualOverlay>();
+            overlay?.Refresh();
         }
 
         private Vector2 NearestPointOnPath(Vector2 point)

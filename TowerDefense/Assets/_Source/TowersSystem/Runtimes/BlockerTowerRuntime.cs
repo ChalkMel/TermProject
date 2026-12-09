@@ -1,4 +1,6 @@
+using UI;
 using UnityEngine;
+using Utils;
 
 namespace TowersSystem.Runtimes
 {
@@ -30,6 +32,8 @@ namespace TowersSystem.Runtimes
         public void TakeDamage(float damage)
         {
             if (!IsAlive || damage <= 0f) return;
+            Puncher.Punch(transform);
+            FloatingTextSpawner.SpawnDamage(damage, transform.position + Vector3.up * 0.5f);
             _currentHealth = Mathf.Max(0f, _currentHealth - damage);
             if (_currentHealth <= 0f) DestroySelf();
         }

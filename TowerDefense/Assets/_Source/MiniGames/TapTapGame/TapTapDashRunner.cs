@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Utils;
 
 namespace MiniGames.TapTapDash
 {
@@ -92,7 +93,7 @@ namespace MiniGames.TapTapDash
                 _direction = ToVector(turnSequence[_turnIndex]);
                 _turnIndex++;
             }
-            
+            Puncher.Punch(transform);
         }
 
         private void ApplyTransform()

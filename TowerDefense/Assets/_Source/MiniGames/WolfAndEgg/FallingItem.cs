@@ -1,4 +1,6 @@
+using UI;
 using UnityEngine;
+using Utils;
 
 namespace MiniGames.WolfAndEggs
 {
@@ -66,8 +68,11 @@ namespace MiniGames.WolfAndEggs
         {
             if (_consumed) return;
             _consumed = true;
+            Puncher.Punch(transform);
+            if(_config.CatchScore != 0)
+                FloatingTextSpawner.Spawn($"{_config.CatchScore}", transform.position, Color.white);
             OnCaught?.Invoke(this);
-            Destroy(gameObject);
+            Destroy(gameObject, 0.3f);
         }
 
         private void MarkMissed()

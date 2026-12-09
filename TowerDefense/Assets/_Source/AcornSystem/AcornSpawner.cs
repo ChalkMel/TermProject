@@ -4,6 +4,7 @@ using Core.Core;
 using LevelSystem;
 using Resources;
 using SoundSystem;
+using UI;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -57,8 +58,6 @@ namespace AcornSystem
 
         _spawnCells.Add(pos);
       }
-
-      Debug.Log($"[AcornSpawner] Маркерных клеток: {_spawnCells.Count}");
     }
 
     private IEnumerator SpawnLoop()
@@ -83,15 +82,7 @@ namespace AcornSystem
 
       Vector3Int cell = PickFreeCell();
       Vector3 worldPos = spawnTilemap.GetCellCenterWorld(cell);
-
-      bool hasTile = spawnTilemap.HasTile(cell);
-      var tile = spawnTilemap.GetTile(cell);
-      Debug.Log($"[Acorn] cell={cell} hasTile={hasTile} tile={tile} world={worldPos}");
-
-      if (!hasTile || tile == null)
-        Debug.LogError("[Acorn] Спавн в клетке без видимого тайла! Чистить spawnTilemap или менять кэш.");
       
-
       var acorn = Instantiate(acornPrefab, worldPos, Quaternion.identity);
 
       float rewMult = _difficulty?.AcornRewardMultiplier ?? 1f;
@@ -128,6 +119,7 @@ namespace AcornSystem
 
     private void HandleAcornPickedUp(Acorn acorn)
     {
+      FloatingTextSpawner.SpawnGain(reward, acorn.gameObject.transform.position);
       if (acorn != null) acorn.OnPickedUp -= HandleAcornPickedUp;
       _activeAcorns.Remove(acorn);
     }

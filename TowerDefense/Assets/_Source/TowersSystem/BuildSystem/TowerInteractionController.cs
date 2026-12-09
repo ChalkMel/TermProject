@@ -1,7 +1,11 @@
+using DG.Tweening;
 using Resources;
 using SoundSystem;
 using TowersSystem.Runtimes;
+using UI;
 using UnityEngine;
+using UnityEngine.Tilemaps;
+using Utils;
 using Vector3 = UnityEngine.Vector3;
 
 namespace TowersSystem.BuildSystem
@@ -13,6 +17,7 @@ namespace TowersSystem.BuildSystem
     private readonly RangeIndicator _range;
     private bool _disposed;
     private readonly IAudioService _audio;
+    private Tween _punchTween;
 
     public TowerInteractionController(Credits credits, TowerTooltip tooltip, RangeIndicator range, IAudioService audio)
     {
@@ -36,6 +41,8 @@ namespace TowersSystem.BuildSystem
     {
       _tooltip.Show(tower, screenPosOfTower);
       _range.Show(tower.transform.position, tower.Range);
+      _audio?.Play(tower.Config.PlaceSound);
+      PunchTower(tower);
     }
 
     public bool TryUpgrade(TowerRuntimeBase tower)
@@ -53,6 +60,8 @@ namespace TowersSystem.BuildSystem
       _tooltip.Show(tower, Camera.main.WorldToScreenPoint(tower.transform.position));
       _range.Show(tower.transform.position, tower.Range);
       _audio?.Play(tower.Config.UpgradeSound);
+      PunchTower(tower);
+      FloatingTextSpawner.SpawnDamage(tower.GetUpgradeCost(), tower.transform.position);
       return true;
     }
 
@@ -61,8 +70,25 @@ namespace TowersSystem.BuildSystem
     public void Sell(TowerRuntimeBase tower)
     {
       if (tower == null) return;
+      PunchTower(tower);
       _credits.AddMoney(tower.GetSellPrice());
       _tooltip.Hide();
+    }
+    
+    private void PunchTower(TowerRuntimeBase tower)
+    {
+      if (tower == null) return;
+
+      Transform target = null;
+
+      var overlay = tower.GetComponentInChildren<TowerVisualOverlay>();
+      if (overlay != null) target = overlay.transform;
+      else if (tower.GetComponent<SpriteRenderer>() != null) target = tower.transform;
+      else return;
+
+      target.DOKill();
+      target.localScale = Vector3.one;
+      Puncher.Punch(target.transform);
     }
   }
 }

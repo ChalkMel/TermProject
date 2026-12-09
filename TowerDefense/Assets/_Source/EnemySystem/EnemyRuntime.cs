@@ -8,7 +8,9 @@ using LevelSystem;
 using ResourceSystem;
 using SoundSystem;
 using TowersSystem.Runtimes;
+using UI;
 using UnityEngine.EventSystems;
+using Utils;
 
 namespace EnemySystem
 {
@@ -73,6 +75,7 @@ namespace EnemySystem
     private void OnMouseDown()
     {
       if (!IsAlive) return;
+      Puncher.Punch(transform);
       if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
       EnemyTooltip.Instance?.Toggle(this);
     }
@@ -194,7 +197,8 @@ namespace EnemySystem
     public void TakeDamage(float damage)
     {
       if (_isDying) return;
-
+      Puncher.Punch(transform);
+      FloatingTextSpawner.SpawnDamage(damage, transform.position);
       _currentHealth -= damage;
       if (healthBar != null)
         healthBar.SetValue(_maxHealth > 0f ? _currentHealth / _maxHealth : 0f);
@@ -207,6 +211,7 @@ namespace EnemySystem
       if (_isDying) return;
       _isDying = true;
 
+      Puncher.Punch(transform);
       OnEnemyDied?.Invoke(this);
       _audio?.Play(SoundType.EnemySatisfied);
       _credits.AddMoney(_reward);

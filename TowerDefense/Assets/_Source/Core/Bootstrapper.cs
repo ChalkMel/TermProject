@@ -158,7 +158,7 @@ namespace Core
       _placementRange = new GameObject("PlacedRangeIndicator").AddComponent<RangeIndicator>();
       _placementRange.SetColor(new Color(1f, 1f, 0f, 0.6f));
 
-      _registry = new PlacedTowerRegistry();
+      _registry = new PlacedTowerRegistry(towerTilemap);
       _factory  = new TowerFactory(towerTilemap, audioService, enemyPath);
       _preview  = placementController.gameObject.AddComponent<PlacementPreview>();
       _interaction = new TowerInteractionController(_credits, tooltip, _placementRange, audioService);

@@ -2,6 +2,7 @@ using EnemySystem;
 using SoundSystem;
 using TowersSystem.Config;
 using TowersSystem.Runtimes;
+using UI;
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
@@ -29,11 +30,14 @@ namespace TowersSystem.BuildSystem
       rb.bodyType = RigidbodyType2D.Kinematic;
 
       var runtime = AddTowerComponent(go, config.Type);
-      
+
       if (config.Type == TowerType.Blocker)
         AddBlockerVisual(go, config);
       else
         _tilemap.SetTile(cell, config.Tile);
+
+      if (!(runtime is BlockerTowerRuntime))
+        AddVisualOverlay(go, cell);
 
       runtime.Initialize(config, cell, _audio, _path);
 
@@ -42,9 +46,18 @@ namespace TowersSystem.BuildSystem
         var facing = go.AddComponent<TowerFacing>();
         facing.Initialize(_path, _tilemap, cell);
       }
-
       SetupRangeDetection(runtime);
       return runtime;
+    }
+
+    private void AddVisualOverlay(GameObject towerGo, Vector3Int cell)
+    {
+      var overlayGO = new GameObject("VisualOverlay");
+      overlayGO.transform.SetParent(towerGo.transform, false);
+
+      overlayGO.AddComponent<SpriteRenderer>();
+      var overlay = overlayGO.AddComponent<TowerVisualOverlay>();
+      overlay.Init(_tilemap, cell);
     }
 
     private void AddBlockerVisual(GameObject go, TowerConfig config)

@@ -92,10 +92,10 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 24
+  m_fontSize: 18
   m_fontSizeBase: 24
   m_fontWeight: 400
-  m_enableAutoSizing: 0
+  m_enableAutoSizing: 1
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
@@ -204,8 +204,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 494000272056692211, guid: a10bb68319490964b8d52f326cafd677, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -273,7 +273,7 @@ MonoBehaviour:
   background: {fileID: 1544725887042068438}
   label: {fileID: 2493476294423264480}
   description: {fileID: 0}
-  normalColor: {r: 0.15, g: 0.18, b: 0.22, a: 1}
-  hoverColor: {r: 0.22, g: 0.27, b: 0.32, a: 1}
-  selectedColor: {r: 0.3, g: 0.55, b: 0.35, a: 1}
-  accentColor: {r: 0.9, g: 0.85, b: 0.5, a: 1}
+  normalColor: {r: 1, g: 1, b: 1, a: 1}
+  hoverColor: {r: 0.75258404, g: 0.75258404, b: 0.75258404, a: 1}
+  selectedColor: {r: 0.7818192, g: 0.88646424, b: 0.80307525, a: 1}
+  accentColor: {r: 0.8392124, g: 0.8223746, b: 0.70710015, a: 1}

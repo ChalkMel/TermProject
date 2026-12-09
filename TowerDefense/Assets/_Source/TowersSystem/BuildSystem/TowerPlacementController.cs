@@ -5,10 +5,13 @@ using SoundSystem;
 using TowersSystem.Config;
 using TowersSystem.Menu;
 using TowersSystem.Runtimes;
+using UI;
 using Unity.VisualScripting;
+using Unity.VisualScripting.Dependencies.NCalc;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Tilemaps;
+using Utils;
 
 namespace TowersSystem.BuildSystem
 {
@@ -134,6 +137,7 @@ namespace TowersSystem.BuildSystem
 
         private void PlaceTower(TowerConfig config, Vector3Int cell)
         {
+            if(config == null) return;
             if (_registry.Contains(cell)) return;
             if (!_credits.TrySpendMoney(config.Cost)) return;
 
@@ -142,6 +146,7 @@ namespace TowersSystem.BuildSystem
             _registry.TryAdd(cell, tower);
             _audio?.Play(config.PlaceSound);
             OnTowerPlaced?.Invoke(tower);
+            FloatingTextSpawner.SpawnDamage(config.Cost, tower.transform.position);
         }
 
         private void OnTowerChosen(TowerConfig config)

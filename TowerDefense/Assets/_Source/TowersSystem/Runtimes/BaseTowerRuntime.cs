@@ -1,3 +1,4 @@
+using System;
 using System.Net;
 using UnityEngine;
 using EnemySystem;
@@ -27,6 +28,7 @@ namespace TowersSystem.Runtimes
     protected const float level_range_bonus = .2f;
     public bool CanBeBought;
     private ParticleSystem _upgradeFX;
+    public event Action<TowerRuntimeBase> OnTowerDestroyed;
 
     public virtual float Range => Tower.Range + _levelRangeBonus;
     

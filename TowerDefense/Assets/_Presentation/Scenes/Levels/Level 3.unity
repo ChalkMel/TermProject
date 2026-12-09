@@ -7844,6 +7844,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3320135208562308666, guid: 1f47373324296224dad7b4944e59b811, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3320135208562308666, guid: 1f47373324296224dad7b4944e59b811, type: 3}
       propertyPath: m_ChunkCullingBounds.x
       value: 0.44
       objectReference: {fileID: 0}
