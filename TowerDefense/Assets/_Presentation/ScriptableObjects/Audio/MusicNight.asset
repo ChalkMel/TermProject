@@ -15,6 +15,6 @@ MonoBehaviour:
   <Type>k__BackingField: 2
   <Clip>k__BackingField: {fileID: 8300000, guid: 3b4dc52809566294881a9c70f746ef9e, type: 3}
   <MixerGroup>k__BackingField: {fileID: 7123345232241250885, guid: b61f5bdf5c1c07748adbdf7e5bfe2bf8, type: 2}
-  <Volume>k__BackingField: 1
+  <Volume>k__BackingField: 0.847
   <PitchVariation>k__BackingField: 0
   <Loop>k__BackingField: 1

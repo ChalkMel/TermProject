@@ -22,6 +22,7 @@ namespace SoundSystem
         KettleAttacked  = 401,
         
         AcornPickup     = 500,
+        DuckQuack       = 501,
         
         Win             = 600,
         Lose            = 601,

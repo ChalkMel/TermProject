@@ -85,7 +85,7 @@ namespace TowersSystem.Menu
             switch (c.Type)
             {
                 case TowerType.Attacker:
-                    return "Тип: Атакующий\n" 
+                    return "Тип: Напаивающий\n" 
                            + $"Урон: {c.Damage}\n" 
                            + $"Перезарядка: {c.Cooldown}s\n";
 
@@ -98,7 +98,7 @@ namespace TowersSystem.Menu
                            + $"Замедление: -{c.Buff}%\n";
 
                 case TowerType.Stun:
-                    return "Тип: Станящий\n"
+                    return "Тип: Оглушающий\n"
                            + $"Стан: {c.StunDuration}s\n"
                            + $"Перезарядка: {c.Cooldown}s\n";
                 case TowerType.Blocker:
