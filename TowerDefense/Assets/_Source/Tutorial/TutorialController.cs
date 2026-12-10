@@ -15,35 +15,35 @@ namespace Tutorial
 {
     public class TutorialController : MonoBehaviour
     {
-        [Header("Steps")]
-        [SerializeField] private List<TutorialStep> steps = new();
+        [Header("Steps")] [SerializeField] private List<TutorialStep> steps = new();
 
-        [Header("UI")]
-        [SerializeField] private TutorialMask mask;
+        [Header("UI")] [SerializeField] private TutorialMask mask;
         [SerializeField] private TutorialDialogView dialog;
 
-        [Header("Prefabs for actions")]
-        [SerializeField] private AcornSystem.Acorn acornPrefab;
+        [Header("Prefabs for actions")] [SerializeField]
+        private AcornSystem.Acorn acornPrefab;
+
         [SerializeField] private EnemyConfig goblinConfig;
         [SerializeField] private EnemyConfig weakGoblinConfig;
 
-        [Header("Spawn points")]
-        [SerializeField] private Transform acornSpawnRoot;
+        [Header("Spawn points")] [SerializeField]
+        private Transform acornSpawnRoot;
+
         [SerializeField] private Transform enemySpawnRoot;
         [SerializeField] private Transform tile;
 
-        [Header("Tutorial wave")]
-        [SerializeField] private WaveGroups tutorialWave;
+        [Header("Tutorial wave")] [SerializeField]
+        private WaveGroups tutorialWave;
 
         [SerializeField] private IAudioService audioService;
-        
+
         private Credits _credits;
         private EnemySpawner _enemySpawner;
         private TowerPlacementController _towerPlacement;
         private HeatSystem.HeatSystem _heat;
         private AbilityController _abilities;
         private Camera _cam;
-        
+
         private int _towerPlaced, _towerUpgraded, _acornPicked, _enemyDied, _abilityUsed, _waveCompleted;
 
         private int _baselinePlaced, _baselineUpgraded, _baselineAcorn, _baselineDied, _baselineAbility, _baselineWave;
@@ -58,26 +58,37 @@ namespace Tutorial
             TowerPlacementController towerPlacement, HeatSystem.HeatSystem heat,
             AbilityController abilities, Camera cam)
         {
-           
+
             _credits = credits;
             _enemySpawner = enemySpawner;
             _towerPlacement = towerPlacement;
             _heat = heat;
             _abilities = abilities;
             _cam = cam;
+
+            _towerPlacement.OnPlacementCancelled += HandlePlacementCancelled;
+            _towerPlacement.OnTooltipClosed += HandleTooltipClosed;
         }
+
 
         private void Awake()
         {
             dialog.OnContinueRequested += Advance;
             Time.timeScale = 8f;
 
-            _towerPlacement.OnTowerPlaced   += t => { _towerPlaced++; _lastPlacedTower = t; };
+            _towerPlacement.OnTowerPlaced += t =>
+            {
+                _towerPlaced++;
+                _lastPlacedTower = t;
+            };
             _towerPlacement.OnTowerUpgraded += _ => _towerUpgraded++;
-            _abilities.OnAbilityActivated   += _ => _abilityUsed++;
+            _abilities.OnAbilityActivated += _ => _abilityUsed++;
 
-            _heat.OnHeatChanged += (h, m) => { if (h >= m - 0.01f) _baselineHeatMax = true; };
-            
+            _heat.OnHeatChanged += (h, m) =>
+            {
+                if (h >= m - 0.01f) _baselineHeatMax = true;
+            };
+
             mask.OnMaskClicked += () =>
             {
                 if (_stepIndex < 0 || _stepIndex >= steps.Count) return;
@@ -90,14 +101,15 @@ namespace Tutorial
                 if (_stepIndex < 0 || _stepIndex >= steps.Count) return;
                 var step = steps[_stepIndex];
                 if (step.Condition == TutorialConditionType.TowerPlaced)
-                    mask.ShowWorld(tile, 10); 
+                    mask.ShowWorld(tile, 10);
             };
         }
+
         private void HandleTooltipShown(TowerRuntimeBase tower)
         {
             if (_stepIndex < 0 || _stepIndex >= steps.Count) return;
             var step = steps[_stepIndex];
-            
+
             if (step.Condition == TutorialConditionType.TowerUpgraded)
                 mask.Hide();
         }
@@ -106,6 +118,7 @@ namespace Tutorial
         {
             if (steps.Count == 0) return;
             _running = true;
+            _towerPlacement.SetSellingEnabled(false);
             _heat.enabled = false;
             _stepIndex = -1;
             Advance();
@@ -117,7 +130,12 @@ namespace Tutorial
 
             ExitCurrentStep();
             _stepIndex++;
-            if (_stepIndex >= steps.Count) { Finish(); return; }
+            if (_stepIndex >= steps.Count)
+            {
+                Finish();
+                return;
+            }
+
             EnterStep(steps[_stepIndex]);
         }
 
@@ -126,16 +144,16 @@ namespace Tutorial
             if (step.Condition == TutorialConditionType.TowerUpgraded && _lastPlacedTower != null)
             {
                 var screenPos = Camera.main.WorldToScreenPoint(_lastPlacedTower.transform.position);
-                _towerPlacement.OpenTooltipFor(_lastPlacedTower, screenPos + new Vector3(0f,60f,0f));
+                _towerPlacement.OpenTooltipFor(_lastPlacedTower, screenPos);
             }
-            
-            _baselinePlaced   = _towerPlaced;
+
+            _baselinePlaced = _towerPlaced;
             _baselineUpgraded = _towerUpgraded;
-            _baselineAcorn    = _acornPicked;
-            _baselineDied     = _enemyDied;
-            _baselineAbility  = _abilityUsed;
-            _baselineWave     = _waveCompleted;
-            _baselineHeatMax  = false;
+            _baselineAcorn = _acornPicked;
+            _baselineDied = _enemyDied;
+            _baselineAbility = _abilityUsed;
+            _baselineWave = _waveCompleted;
+            _baselineHeatMax = false;
             _stepTime = 0f;
 
             if (step.PauseTime) Time.timeScale = 0f;
@@ -144,7 +162,7 @@ namespace Tutorial
             ApplyTarget(step);
 
             bool showButton = step.Condition == TutorialConditionType.ClickAnywhere
-                           || step.Condition == TutorialConditionType.ClickOnTarget;
+                              || step.Condition == TutorialConditionType.ClickOnTarget;
 
             dialog.Show(step.Message, showButton);
 
@@ -169,6 +187,7 @@ namespace Tutorial
         {
             _running = false;
             Time.timeScale = 1f;
+            _towerPlacement.SetSellingEnabled(true);
             mask.Hide();
             dialog.Hide();
         }
@@ -181,9 +200,9 @@ namespace Tutorial
                       $"worldTarget={(step.WorldTarget != null ? step.WorldTarget.name : "NULL")}");
             switch (step.TargetType)
             {
-                case TutorialTargetType.Fullscreen:        mask.ShowFullscreen(); break;
-                case TutorialTargetType.UI:                mask.ShowUI(step.UiTarget, step.Padding); break;
-                case TutorialTargetType.World:             mask.ShowWorld(step.WorldTarget, step.Padding); break;
+                case TutorialTargetType.Fullscreen: mask.ShowFullscreen(); break;
+                case TutorialTargetType.UI: mask.ShowUI(step.UiTarget, step.Padding); break;
+                case TutorialTargetType.World: mask.ShowWorld(step.WorldTarget, step.Padding); break;
 
                 case TutorialTargetType.LatestPlacedTower:
                     if (_lastPlacedTower != null)
@@ -197,7 +216,7 @@ namespace Tutorial
                     dialog.Hide();
                     break;
                 default: mask.ShowFullscreen(); break;
-                
+
             }
         }
 
@@ -208,8 +227,8 @@ namespace Tutorial
                 case TutorialActionType.SpawnAcorns: SpawnAcorns(step.ActionParam); break;
                 case TutorialActionType.SpawnSingleGoblin: SpawnGoblin(goblinConfig, false); break;
                 case TutorialActionType.SpawnWeakGoblins: SpawnWeakGoblins(step.ActionParam); break;
-                case TutorialActionType.EnableHeat:  EnableHeat(step.ActionParam); break;
-                case TutorialActionType.StartWave:   StartTutorialWave(); break;
+                case TutorialActionType.EnableHeat: EnableHeat(step.ActionParam); break;
+                case TutorialActionType.StartWave: StartTutorialWave(); break;
             }
         }
 
@@ -220,7 +239,7 @@ namespace Tutorial
                 Vector3 pos = (acornSpawnRoot != null ? acornSpawnRoot.position : Vector3.zero)
                               + new Vector3(i * 1.5f, 0f, 0f);
                 var a = Instantiate(acornPrefab, pos, Quaternion.identity);
-                a.Initialize(null, _credits, 10 , audioService);
+                a.Initialize(null, _credits, 10, audioService);
                 a.SetCallback(() => Destroy(a.gameObject));
                 a.OnPickedUp += _ => _acornPicked++;
             }
@@ -245,6 +264,7 @@ namespace Tutorial
                 if (e == null) continue;
                 e.OnEnemyDied += _ => _enemyDied++;
             }
+
             _enemySpawner.StartWithWaves(tutorialWave);
         }
 
@@ -293,14 +313,14 @@ namespace Tutorial
                     return;
             }
         }
-        
+
         public void StartTutorialWave()
         {
             if (tutorialWave == null || _enemySpawner == null) return;
             _enemySpawner.OnWaveCompleted += _ => _waveCompleted++;
             _enemySpawner.StartWithWaves(tutorialWave);
         }
-        
+
         public void EnableHeat(float decay)
         {
             if (_heat == null) return;
@@ -312,6 +332,52 @@ namespace Tutorial
         {
             if (_heat == null) return;
             _heat.SetDecay(0f);
+        }
+
+        private void HandlePlacementCancelled()
+        {
+            if (!_running) return;
+            if (_stepIndex < 0 || _stepIndex >= steps.Count) return;
+
+            if (steps[_stepIndex].Condition != TutorialConditionType.TowerPlaced)
+                return;
+
+            ReturnToPreviousStep();
+        }
+
+        private void HandleTooltipClosed()
+        {
+            if (!_running) return;
+            if (_stepIndex < 0 || _stepIndex >= steps.Count) return;
+
+            if (steps[_stepIndex].Condition != TutorialConditionType.TowerUpgraded)
+                return;
+
+            ReturnToPreviousStep();
+        }
+
+        private void ReturnToPreviousStep()
+        {
+            if (!_running || steps.Count == 0)
+                return;
+
+            ExitCurrentStep();
+
+            _stepIndex = Mathf.Max(0, _stepIndex - 1);
+
+            EnterStep(steps[_stepIndex]);
+        }
+
+        private void OnDestroy()
+        {
+            if (dialog != null)
+                dialog.OnContinueRequested -= Advance;
+
+            if (_towerPlacement != null)
+            {
+                _towerPlacement.OnPlacementCancelled -= HandlePlacementCancelled;
+                _towerPlacement.OnTooltipClosed -= HandleTooltipClosed;
+            }
         }
     }
 }

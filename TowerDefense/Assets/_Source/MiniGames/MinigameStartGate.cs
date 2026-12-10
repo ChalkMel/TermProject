@@ -24,7 +24,7 @@ namespace MiniGames
         private void Update()
         {
             if (_started) return;
-            if (Input.GetMouseButtonDown(0) || Input.touchCount > 0)
+            if (Input.GetKeyDown(KeyCode.Space) || Input.touchCount > 0)
                 StartGame();
         }
 

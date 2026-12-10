@@ -27,4 +27,4 @@ MonoBehaviour:
   <Abilities>k__BackingField: []
   <BackgroundMusic>k__BackingField: 0
   <IsTutorial>k__BackingField: 0
-  <LastWaveMinigame>k__BackingField: {fileID: 11400000, guid: d44bce20b12f7df47b5d0c713bbed191, type: 2}
+  <LastWaveMinigame>k__BackingField: {fileID: 11400000, guid: c4adab1e6982aaf4b97afe4bc1b52810, type: 2}

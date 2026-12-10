@@ -26,7 +26,6 @@ namespace AcornSystem
         private void Awake()
         {
             _collider = GetComponent<Collider2D>();
-            Debug.Log(_collider);
             if (_collider != null) _collider.isTrigger = true;
         }
 

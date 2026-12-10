@@ -36,11 +36,19 @@ namespace TowersSystem.BuildSystem
         private TowerRuntimeBase _hoveredTower;
         
         private TowerConfig _selectedConfig;
+        private bool _canSellTowers = true;
+
+        public void SetSellingEnabled(bool enabled)
+        {
+            _canSellTowers = enabled;
+        }
         
         public event Action<TowerRuntimeBase> OnTowerPlaced;
         public event Action<TowerRuntimeBase> OnTowerUpgraded;
         public event Action<TowerRuntimeBase> OnTowerSold;
         public event Action<TowerConfig> OnTowerChosenFromMenu;
+        public event Action OnPlacementCancelled;
+        public event Action OnTooltipClosed;
 
         public void Initialize(
             PlacedTowerRegistry registry,
@@ -107,7 +115,11 @@ namespace TowersSystem.BuildSystem
         {
             if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
             {
-                if (tooltip != null && tooltip.gameObject.activeSelf) _interaction.Hide();
+                if (tooltip != null && tooltip.gameObject.activeSelf)
+                {
+                    _interaction.Hide();
+                    OnTooltipClosed?.Invoke();
+                }
                 _hoveredTower = null;
                 return;
             }
@@ -179,6 +191,7 @@ namespace TowersSystem.BuildSystem
             _selectedConfig = null;
             _preview.Hide();
             menu.ClearSelection();
+            OnPlacementCancelled?.Invoke();
         }
 
         private Vector3Int GetCellUnderMouse()
@@ -197,6 +210,7 @@ namespace TowersSystem.BuildSystem
 
         public void SellTower(TowerRuntimeBase tower)
         {
+            if (!_canSellTowers) return;
             if (tower == null) return;
 
             _interaction.Sell(tower);

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: fairy or not 1_0
   m_EditorClassIdentifier: 
-  m_Sprite: {fileID: 8664359200829808100, guid: 1b37095d140fbbb48841ee30ef151dfa, type: 3}
+  m_Sprite: {fileID: 6690290960254239531, guid: fabff0d4f5d27cc4384bd1778e67a7c2, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

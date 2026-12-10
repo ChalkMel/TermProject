@@ -23,14 +23,14 @@ MonoBehaviour:
   <BlockerHealth>k__BackingField: 50
   <HealthBarPrefab>k__BackingField: {fileID: 0}
   <ExplosionRadius>k__BackingField: 1.5
-  <ExplosionVfxPrefab>k__BackingField: {fileID: 0}
+  <ExplosionVfxPrefab>k__BackingField: {fileID: 3366334540881768780, guid: 4f9f4fec3cd4e0440adc2c2eb762be5c, type: 3}
   <ExplosionVfxLifetime>k__BackingField: 0.6
   <Cost>k__BackingField: 70
   <Range>k__BackingField: 4
   <Tile>k__BackingField: {fileID: 11400000, guid: 206a917e0cf3c534e9d56ac1b565cbea, type: 2}
-  <Prefab>k__BackingField: {fileID: 3366334540881768780, guid: b36a8e0d3413e164e8a8c5014be9fb18, type: 3}
+  <Prefab>k__BackingField: {fileID: 0}
   <ProjectileSpeed>k__BackingField: 0
-  <UpgradeFX>k__BackingField: {fileID: 0}
+  <UpgradeFX>k__BackingField: {fileID: 4656526435807817617, guid: 5d5d8630152027d4b80ef620c22c8d5c, type: 3}
   <PlaceSound>k__BackingField: 100
   <SellSound>k__BackingField: 102
   <UpgradeSound>k__BackingField: 104

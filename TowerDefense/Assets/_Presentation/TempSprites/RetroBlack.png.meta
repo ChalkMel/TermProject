@@ -1,0 +1,534 @@
+fileFormatVersion: 2
+guid: afd0f30b4b120364ea5b514fe36fa0f8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4809058180793655005
+    second: RetroBlack_0
+  - first:
+      213: -3021032884305072313
+    second: RetroBlack_1
+  - first:
+      213: 1454175548369458853
+    second: RetroBlack_2
+  - first:
+      213: 6527837592753924945
+    second: RetroBlack_3
+  - first:
+      213: -5116926830619864123
+    second: RetroBlack_4
+  - first:
+      213: 237658920707363909
+    second: RetroBlack_5
+  - first:
+      213: 1469549661502993752
+    second: RetroBlack_6
+  - first:
+      213: -3235949863194738413
+    second: RetroBlack_7
+  - first:
+      213: 8209062371172743623
+    second: RetroBlack_8
+  - first:
+      213: 166117749106264798
+    second: RetroBlack_9
+  - first:
+      213: 6127508151760009276
+    second: RetroBlack_10
+  - first:
+      213: -1937801653179228158
+    second: RetroBlack_11
+  - first:
+      213: -4290336684868023028
+    second: RetroBlack_12
+  - first:
+      213: -2478988540481268908
+    second: RetroBlack_13
+  - first:
+      213: -565614484395778498
+    second: RetroBlack_14
+  - first:
+      213: -125612739285414969
+    second: RetroBlack_15
+  - first:
+      213: -306448197842022113
+    second: RetroBlack_16
+  - first:
+      213: 837347701450118017
+    second: RetroBlack_17
+  - first:
+      213: -923574586655057651
+    second: RetroBlack_18
+  - first:
+      213: 1015474172248323460
+    second: RetroBlack_19
+  - first:
+      213: 7249537254711134521
+    second: RetroBlack_20
+  - first:
+      213: -978015563221421351
+    second: RetroBlack_21
+  - first:
+      213: -4255887340234814271
+    second: RetroBlack_22
+  - first:
+      213: 6830663591900108807
+    second: RetroBlack_23
+  - first:
+      213: -9058783213257133997
+    second: RetroBlack_24
+  - first:
+      213: -4300137793919658543
+    second: RetroBlack_25
+  - first:
+      213: 1348808323687668816
+    second: RetroBlack_26
+  - first:
+      213: -4237353880783488985
+    second: RetroBlack_27
+  - first:
+      213: 38246695448053852
+    second: RetroBlack_28
+  - first:
+      213: -263491700636448783
+    second: RetroBlack_29
+  - first:
+      213: -6571882741526835014
+    second: RetroBlack_30
+  - first:
+      213: -728097732556936946
+    second: RetroBlack_31
+  - first:
+      213: 3425579966597180548
+    second: RetroBlack_32
+  - first:
+      213: -355073875179208585
+    second: RetroBlack_33
+  - first:
+      213: -1056106241201051329
+    second: RetroBlack_34
+  - first:
+      213: -8385025282217919248
+    second: RetroBlack_35
+  - first:
+      213: 3414825602571841238
+    second: RetroBlack_36
+  - first:
+      213: -3569921561170878846
+    second: RetroBlack_37
+  - first:
+      213: 1319216299145306498
+    second: RetroBlack_38
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RetroBlack_0
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 336
+        width: 82
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde546a9fe43db240800000000000000
+      internalID: 4809058180793655005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 271
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fe83c09922316d0800000000000000
+      internalID: -3021032884305072313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_2
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 270
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6de99e4f44e2410800000000000000
+      internalID: 1454175548369458853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_13
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 160
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45399528e0dd89dd0800000000000000
+      internalID: -2478988540481268908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_26
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 111
+        width: 82
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c5e7b260ee7b210800000000000000
+      internalID: 1348808323687668816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_39
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 334
+        width: 82
+        height: 17
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5cfc83ef046d2c43bda786c7346a68c
+      internalID: -1040494475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_40
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 160
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d45176628040e94a91df57ef1519e9c
+      internalID: -1175156363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_41
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 382
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dfc783229a4467d41aa3c8e6e622f1a5
+      internalID: 265479347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_42
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 381
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f473a58dce078874f92afe3653cf5c47
+      internalID: 1443261113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_43
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 496
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d067107233931914c981da7def9b07c6
+      internalID: 35191688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RetroBlack_44
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 496
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ee9bb30e924e1147bbc425319c3958d
+      internalID: -1919744987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e1f0cf4924acfac45a1ffc7556c71de1
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RetroBlack_0: 4809058180793655005
+      RetroBlack_1: -3021032884305072313
+      RetroBlack_10: 6127508151760009276
+      RetroBlack_11: -1937801653179228158
+      RetroBlack_12: -4290336684868023028
+      RetroBlack_13: -2478988540481268908
+      RetroBlack_14: -565614484395778498
+      RetroBlack_15: -125612739285414969
+      RetroBlack_16: -306448197842022113
+      RetroBlack_17: 837347701450118017
+      RetroBlack_18: -923574586655057651
+      RetroBlack_19: 1015474172248323460
+      RetroBlack_2: 1454175548369458853
+      RetroBlack_20: 7249537254711134521
+      RetroBlack_21: -978015563221421351
+      RetroBlack_22: -4255887340234814271
+      RetroBlack_23: 6830663591900108807
+      RetroBlack_24: -9058783213257133997
+      RetroBlack_25: -4300137793919658543
+      RetroBlack_26: 1348808323687668816
+      RetroBlack_27: -4237353880783488985
+      RetroBlack_28: 38246695448053852
+      RetroBlack_29: -263491700636448783
+      RetroBlack_3: 6527837592753924945
+      RetroBlack_30: -6571882741526835014
+      RetroBlack_31: -728097732556936946
+      RetroBlack_32: 3425579966597180548
+      RetroBlack_33: -355073875179208585
+      RetroBlack_34: -1056106241201051329
+      RetroBlack_35: -8385025282217919248
+      RetroBlack_36: 3414825602571841238
+      RetroBlack_37: -3569921561170878846
+      RetroBlack_38: 1319216299145306498
+      RetroBlack_39: -1040494475
+      RetroBlack_4: -5116926830619864123
+      RetroBlack_40: -1175156363
+      RetroBlack_41: 265479347
+      RetroBlack_42: 1443261113
+      RetroBlack_43: 35191688
+      RetroBlack_44: -1919744987
+      RetroBlack_5: 237658920707363909
+      RetroBlack_6: 1469549661502993752
+      RetroBlack_7: -3235949863194738413
+      RetroBlack_8: 8209062371172743623
+      RetroBlack_9: 166117749106264798
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
