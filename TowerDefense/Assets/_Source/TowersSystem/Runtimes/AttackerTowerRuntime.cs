@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using EnemySystem;
 using TowersSystem.Stats;
+using TowersSystem.Targeting;
 
 namespace TowersSystem.Runtimes
 {
@@ -9,10 +10,14 @@ namespace TowersSystem.Runtimes
     {
         private float _currentCooldown;
         private readonly List<EnemyRuntime> _enemiesInRange = new();
+        private readonly List<EnemyRuntime> _targetCandidates = new();
         private EnemyRuntime _currentTarget;
         private float _levelDamageBonus;
         private int maxLevel = 7;
-        
+
+        private ITargetingStrategy _strategy = TargetingStrategyRegistry.All[0];
+
+        public ITargetingStrategy Strategy => _strategy;
 
         public float Damage =>
             (Tower.Damage + _levelDamageBonus) * Status.GetMultiplier(TowerStat.OutgoingDamage);
@@ -21,6 +26,23 @@ namespace TowersSystem.Runtimes
 
         protected override Color GizmoColor => Color.yellow;
 
+        // ── Targeting ─────────────────────────────────────
+        public override bool SupportsTargetingModes => true;
+        public override string GetTargetingModeDisplayName() => _strategy.DisplayName;
+        public override string GetTargetingModeDescription() => _strategy.Description;
+
+        public override void CycleTargetingMode()
+        {
+            var all = TargetingStrategyRegistry.All;
+            int idx = 0;
+            for (int i = 0; i < all.Count; i++)
+                if (ReferenceEquals(all[i], _strategy)) { idx = i; break; }
+
+            idx = (idx + 1) % all.Count;
+            _strategy = all[idx];
+            _currentTarget = null;
+        }
+        
         public override bool UpgradeTower()
         {
             if (!base.UpgradeTower()) return false;
@@ -32,7 +54,7 @@ namespace TowersSystem.Runtimes
         {
             if (Paused) return;
             if (_currentCooldown > 0f)
-                _currentCooldown -= Time.deltaTime * Status.GetMultiplier(TowerStat.AttackSpeed);;
+                _currentCooldown -= Time.deltaTime * Status.GetMultiplier(TowerStat.AttackSpeed);
 
             UpdateTarget();
             if (IsReadyToShoot && _currentTarget != null) Shoot();
@@ -59,25 +81,44 @@ namespace TowersSystem.Runtimes
                 !IsEnemyInRange(_currentTarget);
 
             if (targetInvalid)
-                _currentTarget = FindClosestEnemy();
+                _currentTarget = FindTarget();
         }
 
+        private EnemyRuntime FindTarget()
+        {
+            _targetCandidates.Clear();
+            float rangeSqr = Range * Range;
+            Vector2 pos = transform.position;
+
+            for (int i = 0; i < _enemiesInRange.Count; i++)
+            {
+                var e = _enemiesInRange[i];
+                if (e == null || !e.IsAlive) continue;
+                if (((Vector2)e.transform.position - pos).sqrMagnitude > rangeSqr) continue;
+                _targetCandidates.Add(e);
+            }
+
+            if (_targetCandidates.Count == 0) return null;
+            return _strategy.SelectTarget(_targetCandidates, pos);
+        }
+        
         public EnemyRuntime FindClosestEnemy()
         {
+            float rangeSqr = Range * Range;
+            Vector2 pos = transform.position;
             EnemyRuntime closest = null;
             float closestSqr = float.MaxValue;
-            float rangeSqr = Range * Range;
 
             foreach (var e in _enemiesInRange)
             {
                 if (e == null || !e.IsAlive) continue;
-                float sqr = ((Vector2)e.transform.position - (Vector2)transform.position).sqrMagnitude;
+                float sqr = ((Vector2)e.transform.position - pos).sqrMagnitude;
                 if (sqr <= rangeSqr && sqr < closestSqr) { closestSqr = sqr; closest = e; }
             }
             return closest;
         }
 
-        public void UpdateCooldown() => _currentCooldown = 0;
+        public void UpdateCooldown() => _currentCooldown = 0f;
 
         private bool IsEnemyInRange(EnemyRuntime enemy)
         {
@@ -102,6 +143,7 @@ namespace TowersSystem.Runtimes
         public override void OnBeforeDestroy()
         {
             _enemiesInRange.Clear();
+            _targetCandidates.Clear();
         }
 
         public override string GetTooltipText()
@@ -111,14 +153,15 @@ namespace TowersSystem.Runtimes
                    $"Радиус: {Range:F1}\n" +
                    $"Перезарядка: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s";
         }
+
         public override string GetUpgradePreviewText()
         {
             float nextBonus  = _levelDamageBonus + Config.Damage * 0.3f;
             float nextDamage = (Config.Damage + nextBonus) * Status.GetMultiplier(TowerStat.OutgoingDamage);
             float nextRange  = Range + level_range_bonus;
 
-            return $"Урон:\n {Damage:F1} → <color={color}>{nextDamage:F1}\n</color={color}>" +
-                   $"Радиус:\n {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
+            return $"Урон:\n {Damage:F1} → <color=#7CFC00>{nextDamage:F1}</color>\n" +
+                   $"Радиус:\n {Range:F1} → <color=#7CFC00>{nextRange:F1}</color>";
         }
     }
 }

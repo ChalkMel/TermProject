@@ -36,6 +36,11 @@ namespace TowersSystem.Runtimes
     private EnemyPath _path;
     public virtual void PauseGameplay()  => Paused = true;
     public virtual void ResumeGameplay() => Paused = false;
+    
+    public virtual bool   SupportsTargetingModes => false;
+    public virtual string GetTargetingModeDisplayName() => "";
+    public virtual string GetTargetingModeDescription() => "";
+    public virtual void   CycleTargetingMode() { }
 
     protected virtual void Awake()
     {
