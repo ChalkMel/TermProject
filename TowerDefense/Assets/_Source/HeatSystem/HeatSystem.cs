@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using BaseSystem;
 using Core.Core;
@@ -50,6 +51,7 @@ namespace HeatSystem
         {
             _heat = Mathf.Clamp(startHeat, 0f, maxHeat);
             OnHeatChanged?.Invoke(_heat, maxHeat);
+            baseRef.OnBaseClicked += Press;
         }
 
         public void SetAudio(IAudioService audio) => audioService = audio;
@@ -150,5 +152,10 @@ namespace HeatSystem
 
         public void SetMaxHeat(float value) => maxHeat = Mathf.Max(1f, value);
         public void SetDecay(float perSecond) => decayPerSecond = perSecond;
+
+        private void OnDestroy()
+        {
+            baseRef.OnBaseClicked -= Press;
+        }
     }
 }

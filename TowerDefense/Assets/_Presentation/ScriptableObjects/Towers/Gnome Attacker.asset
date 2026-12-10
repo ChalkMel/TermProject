@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746d2781e698e9f48be01ab5bddb35c9, type: 3}
   m_Name: Gnome Attacker
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: "\u0413\u043D\u043E\u043C \u0430\u0442\u0430\u043A\u0443\u044E\u0449\u0438\u0439"
+  <Name>k__BackingField: "\u0421\u0430\u043C\u043E\u0432\u0430\u0440"
   <Type>k__BackingField: 0
   <Cooldown>k__BackingField: 3
   <Damage>k__BackingField: 15
@@ -21,6 +21,7 @@ MonoBehaviour:
   <BuffVisual>k__BackingField: {fileID: 0}
   <StunDuration>k__BackingField: 0.5
   <BlockerHealth>k__BackingField: 50
+  <HealthBarPrefab>k__BackingField: {fileID: 0}
   <Cost>k__BackingField: 75
   <Range>k__BackingField: 2.5
   <Tile>k__BackingField: {fileID: 11400000, guid: a22e53239018369449a39b5ad1500d0a, type: 2}

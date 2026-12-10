@@ -8,7 +8,7 @@ namespace TowersSystem.Runtimes
     public class BlockerTowerRuntime : TowerRuntimeBase
     {
         [SerializeField] private float blockRadius = 0.65f;
-        [SerializeField] private Vector3 healthBarOffset = new Vector3(0f, 0.5f, 0f);
+        [SerializeField] private Vector3 healthBarOffset = new Vector3(0f, 1f, 0f);
 
         private float _maxHealth;
         private float _currentHealth;
@@ -30,8 +30,7 @@ namespace TowersSystem.Runtimes
             if (trigger == null) trigger = gameObject.AddComponent<CircleCollider2D>();
             trigger.radius    = blockRadius;
             trigger.isTrigger = true;
-
-            // health bar
+            
             if (Config.HealthBarPrefab != null)
             {
                 _healthBar = Instantiate(Config.HealthBarPrefab, transform);
@@ -48,7 +47,7 @@ namespace TowersSystem.Runtimes
             _healthBar?.SetValue(_maxHealth > 0f ? _currentHealth / _maxHealth : 0f);
 
             Puncher.Punch(transform);
-            FloatingTextSpawner.SpawnDamage(damage, transform.position + Vector3.up * 0.5f);
+            FloatingTextSpawner.SpawnDamage(damage, transform.position);
 
             if (_currentHealth <= 0f) DestroySelf();
         }

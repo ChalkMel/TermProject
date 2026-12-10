@@ -22,8 +22,14 @@ namespace TowersSystem
 
     [Header("Positioning")]
     [Tooltip("Смещение панели относительно экранной точки башни (в пикселях UI).")]
-    [SerializeField] private Vector2 screenOffset = new Vector2(-120f, 0f);
+    [SerializeField] private Vector2 screenOffset = new Vector2(-20f, 0f);
     [SerializeField] private float screenEdgePadding = 8f;
+    
+    [Header("Targeting")]
+    [SerializeField] private Button targetModeButton;
+    [SerializeField] private TextMeshProUGUI targetModeText;
+    [Tooltip("Подпись кнопки: '{0}' заменится на название режима.")]
+    [SerializeField] private string targetModeFormat = "Режим: {0}";
 
     private RectTransform _rect;
     private RectTransform _canvasRect;
@@ -51,6 +57,8 @@ namespace TowersSystem
 
       upgradeButton.onClick.AddListener(OnUpgradeClicked);
       sellButton.onClick.AddListener(OnSellClicked);
+      if (targetModeButton != null)
+          targetModeButton.onClick.AddListener(OnTargetModeClicked);
       Hide();
     }
 
@@ -74,6 +82,9 @@ namespace TowersSystem
         HideUpgradePreview();
         _lastScreenPos = screenPosOfTower;
         _hasLastScreenPos = true;
+        
+        _lastTargetModeName = "";
+        RefreshTargetModeUI();
 
         ApplyEffects(tower);
 
@@ -129,6 +140,7 @@ public void Hide()
     _hasLastScreenPos = false;
     _lastEffects = "";
     _lastInfoText = "";
+    _lastTargetModeName = "";
 
     if (effectsText != null)
     {
@@ -187,8 +199,14 @@ public void Hide()
     
     private void LateUpdate()
     {
-        if (_currentTower == null || _rect == null) return;
-        
+        if (_rect == null) return;
+
+        if (_currentTower == null)
+        {
+            if (gameObject.activeSelf) Hide();
+            return;
+        }
+
         string info = _currentTower.GetTooltipText();
         if (info != _lastInfoText)
         {
@@ -197,7 +215,7 @@ public void Hide()
             LayoutRebuilder.ForceRebuildLayoutImmediate(_rect);
             if (_hasLastScreenPos) PositionNearScreenPoint(_lastScreenPos);
         }
-        
+
         if (_currentTower.Status == null) return;
 
         string newEffects = BuildEffectsBlock(_currentTower);
@@ -241,5 +259,31 @@ public void Hide()
         return sb.ToString().TrimEnd();
     }
 
+    private void OnTargetModeClicked()
+    {
+        if (_currentTower == null) return;
+        if (!_currentTower.SupportsTargetingModes) return;
+
+        _currentTower.CycleTargetingMode();
+        RefreshTargetModeUI();
+    }
+
+    private string _lastTargetModeName = "";
+
+    private void RefreshTargetModeUI()
+    {
+        if (targetModeButton == null) return;
+
+        bool show = _currentTower != null && _currentTower.SupportsTargetingModes;
+        targetModeButton.gameObject.SetActive(show);
+        if (!show) return;
+
+        string name = _currentTower.GetTargetingModeDisplayName();
+        if (name == _lastTargetModeName) return;
+        _lastTargetModeName = name;
+
+        if (targetModeText != null)
+            targetModeText.text = string.Format(targetModeFormat, name);
+    }
   }
 }

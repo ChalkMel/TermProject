@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace BaseSystem
@@ -5,6 +6,7 @@ namespace BaseSystem
     public class Base : MonoBehaviour
     {
         [SerializeField] private float maxHealth = 100f;
+        [SerializeField] private HeatSystem.HeatSystem heat;
 
         private float _currentHealth;
 
@@ -14,6 +16,7 @@ namespace BaseSystem
 
         public System.Action<float, float> OnHealthChanged;
         public System.Action OnBaseDestroyed;
+        public event Action OnBaseClicked;
 
         public void ConfigureMaxHealth(float value)
         {
@@ -21,6 +24,11 @@ namespace BaseSystem
             maxHealth = value;
             _currentHealth = value;
             OnHealthChanged?.Invoke(_currentHealth, maxHealth);
+        }
+
+        private void OnMouseDown()
+        {
+            OnBaseClicked.Invoke();
         }
 
         public void GetDamage(float damage)

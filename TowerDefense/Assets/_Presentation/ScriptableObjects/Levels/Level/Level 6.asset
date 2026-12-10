@@ -33,4 +33,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 47044a135a47c9d44b075b57e49c8333, type: 2}
   <BackgroundMusic>k__BackingField: 2
   <IsTutorial>k__BackingField: 0
-  <LastWaveMinigame>k__BackingField: {fileID: 11400000, guid: d44bce20b12f7df47b5d0c713bbed191, type: 2}
+  <LastWaveMinigame>k__BackingField: {fileID: 11400000, guid: d8ad57ca34c44f74f818ee1e8c54b9f4, type: 2}

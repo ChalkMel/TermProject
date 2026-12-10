@@ -33,6 +33,7 @@ namespace TowersSystem.BuildSystem
         private PlacementPreview _preview;
         private TowerInteractionController _interaction;
         private IAudioService _audio;
+        private TowerRuntimeBase _hoveredTower;
         
         private TowerConfig _selectedConfig;
         
@@ -107,15 +108,28 @@ namespace TowersSystem.BuildSystem
             if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
             {
                 if (tooltip != null && tooltip.gameObject.activeSelf) _interaction.Hide();
+                _hoveredTower = null;
                 return;
             }
+            
+            TowerRuntimeBase hovered = null;
+            if (_registry.TryGet(GetCellUnderMouse(), out var t) && t != null)
+                hovered = t;
 
+            if (hovered != _hoveredTower)
+            {
+                _hoveredTower = hovered;
+
+                if (hovered != null) _interaction.ShowRangeOnly(hovered);
+                else                 _interaction.HideRange();
+            }
+            
             if (Input.GetMouseButtonDown(0))
             {
                 if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
                 if (tooltip != null && tooltip.gameObject.activeSelf) _interaction.Hide();
 
-                if (_registry.TryGet(GetCellUnderMouse(), out TowerRuntimeBase existing))
+                if (_registry.TryGet(GetCellUnderMouse(), out TowerRuntimeBase existing) && existing != null)
                     _interaction.Show(existing, GetTooltipScreenPos(existing.CellPosition));
             }
         }
@@ -195,7 +209,7 @@ namespace TowersSystem.BuildSystem
         private Vector3 GetTooltipScreenPos(Vector3Int cell)
         {
             Vector3 worldPos = tilemap.GetCellCenterWorld(cell);
-            return cam.WorldToScreenPoint(worldPos) + tooltipScreenOffset;
+            return cam.WorldToScreenPoint(worldPos);
         }
         
         public void PauseGameplay()

@@ -90,5 +90,18 @@ namespace TowersSystem.BuildSystem
       target.localScale = Vector3.one;
       Puncher.Punch(target.transform);
     }
+    
+    public void ShowRangeOnly(TowerRuntimeBase tower)
+    {
+      if (tower == null) return;
+      if (_tooltip != null && _tooltip.gameObject.activeSelf) return;
+      _range.Show(tower.transform.position, tower.Range);
+    }
+
+    public void HideRange()
+    {
+      if (_tooltip != null && _tooltip.gameObject.activeSelf) return;
+      _range.Hide();
+    }
   }
 }

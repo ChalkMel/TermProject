@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746d2781e698e9f48be01ab5bddb35c9, type: 3}
   m_Name: Buffer
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: "\u0424\u0435\u044F \u043F\u043E\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u044E\u0449\u0430\u044F"
+  <Name>k__BackingField: "\u041F\u043E\u0434\u0441\u043B\u0430\u0441\u0442\u0438\u0442\u0435\u043B\u044C"
   <Type>k__BackingField: 1
   <Cooldown>k__BackingField: 0
   <Damage>k__BackingField: 0
@@ -21,6 +21,7 @@ MonoBehaviour:
   <BuffVisual>k__BackingField: {fileID: 11400000, guid: 2ab18a272c95f4847a5d6cec4d3f05b9, type: 2}
   <StunDuration>k__BackingField: 0.5
   <BlockerHealth>k__BackingField: 50
+  <HealthBarPrefab>k__BackingField: {fileID: 0}
   <Cost>k__BackingField: 50
   <Range>k__BackingField: 3
   <Tile>k__BackingField: {fileID: 11400000, guid: 2f1660675ae6f1e41aeef3e935d90539, type: 2}

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746d2781e698e9f48be01ab5bddb35c9, type: 3}
   m_Name: Gnome Stunner
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: "\u0413\u043D\u043E\u043C \u0441\u0442\u0430\u043D\u044F\u0449\u0438\u0439"
+  <Name>k__BackingField: "\u0414\u044F\u0434\u044F \u0422\u043E\u0440\u0442"
   <Type>k__BackingField: 3
   <Cooldown>k__BackingField: 7
   <Damage>k__BackingField: 0
@@ -21,6 +21,7 @@ MonoBehaviour:
   <BuffVisual>k__BackingField: {fileID: 0}
   <StunDuration>k__BackingField: 2
   <BlockerHealth>k__BackingField: 50
+  <HealthBarPrefab>k__BackingField: {fileID: 0}
   <Cost>k__BackingField: 60
   <Range>k__BackingField: 3
   <Tile>k__BackingField: {fileID: 11400000, guid: 3d994fa048564934ebd979dcc89e01cf, type: 2}

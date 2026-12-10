@@ -25,6 +25,7 @@ namespace EnemySystem
     [SerializeField] private float deathDelay = 1f;
     [SerializeField] private bool autoDelayFromParticles = false;
     [SerializeField] private Collider2D bodyCollider;
+    public Collider2D BodyCollider => bodyCollider;
     [SerializeField] private SpriteRenderer bodyRenderer;
 
     private EnemyPath _path;
@@ -45,6 +46,8 @@ namespace EnemySystem
 
     private bool _reachedBase;
     private bool _isDying;
+    public EnemyPath Path => _path;
+    public int CurrentPointIndex => _currentPointIndex;
     
     public string DisplayName =>
       enemyType != null && !string.IsNullOrEmpty(enemyType.DisplayName)
@@ -77,6 +80,8 @@ namespace EnemySystem
       if (!IsAlive) return;
       Puncher.Punch(transform);
       if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+      Vector2 world =Camera.main.ScreenToWorldPoint(Input.mousePosition);
+      if (!bodyCollider.OverlapPoint(world)) return;
       EnemyTooltip.Instance?.Toggle(this);
     }
     

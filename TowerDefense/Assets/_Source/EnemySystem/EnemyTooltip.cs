@@ -184,7 +184,13 @@ namespace EnemySystem
         {
             var hits = Physics2D.OverlapPointAll(world);
             foreach (var h in hits)
-                if (h != null && h.GetComponentInParent<EnemyRuntime>() != null) return true;
+            {
+                if (h == null) continue;
+                var enemy = h.GetComponentInParent<EnemyRuntime>();
+                if (enemy == null) continue;
+                if (enemy.BodyCollider == h) return true;
+            }
+
             return false;
         }
 

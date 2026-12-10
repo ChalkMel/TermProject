@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746d2781e698e9f48be01ab5bddb35c9, type: 3}
   m_Name: Blocker
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: "\u0413\u043D\u043E\u043C \u0437\u0430\u0449\u0438\u0449\u0430\u044E\u0449\u0438\u0439"
+  <Name>k__BackingField: "\u0417\u0430\u0442\u044B\u0447\u043A\u0430"
   <Type>k__BackingField: 4
   <Cooldown>k__BackingField: 0
   <Damage>k__BackingField: 0
@@ -21,11 +21,11 @@ MonoBehaviour:
   <BuffVisual>k__BackingField: {fileID: 0}
   <StunDuration>k__BackingField: 0
   <BlockerHealth>k__BackingField: 50
-  <HealthBarPrefab>k__BackingField: {fileID: 0}
+  <HealthBarPrefab>k__BackingField: {fileID: 419738454917347836, guid: 6e16d48c73657d84fb05254a6f3b04cc, type: 3}
   <Cost>k__BackingField: 80
   <Range>k__BackingField: 0
   <Tile>k__BackingField: {fileID: 11400000, guid: a4cbb52911936624b98a3ca9fac7ad3e, type: 2}
-  <Prefab>k__BackingField: {fileID: 7664147286692617674, guid: 6e16d48c73657d84fb05254a6f3b04cc, type: 3}
+  <Prefab>k__BackingField: {fileID: 0}
   <ProjectileSpeed>k__BackingField: 0
   <UpgradeFX>k__BackingField: {fileID: 4656526435807817617, guid: 5d5d8630152027d4b80ef620c22c8d5c, type: 3}
   <PlaceSound>k__BackingField: 101

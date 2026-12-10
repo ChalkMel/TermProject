@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 746d2781e698e9f48be01ab5bddb35c9, type: 3}
   m_Name: SlowDown
   m_EditorClassIdentifier: 
-  <Name>k__BackingField: "\u0424\u0435\u044F \u0437\u0430\u043C\u0435\u0434\u043B\u044F\u044E\u0449\u0430\u044F"
+  <Name>k__BackingField: "\u041F\u0430\u0442\u043E\u043A\u0430"
   <Type>k__BackingField: 2
   <Cooldown>k__BackingField: 0
   <Damage>k__BackingField: 0
@@ -21,6 +21,7 @@ MonoBehaviour:
   <BuffVisual>k__BackingField: {fileID: 11400000, guid: 0f9d081a9f33636488d75fbef64edde2, type: 2}
   <StunDuration>k__BackingField: 0.5
   <BlockerHealth>k__BackingField: 50
+  <HealthBarPrefab>k__BackingField: {fileID: 0}
   <Cost>k__BackingField: 40
   <Range>k__BackingField: 3.5
   <Tile>k__BackingField: {fileID: 11400000, guid: c07f393038519954fb032ce59370d1e3, type: 2}
