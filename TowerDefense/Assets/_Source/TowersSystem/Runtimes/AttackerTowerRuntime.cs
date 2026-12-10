@@ -12,6 +12,7 @@ namespace TowersSystem.Runtimes
         private float _currentCooldown;
         private readonly List<EnemyRuntime> _enemiesInRange = new();
         private readonly List<EnemyRuntime> _targetCandidates = new();
+        private ObjectPool<Projectile> _projectilePool;
         private EnemyRuntime _currentTarget;
         private float _levelDamageBonus;
         private int maxLevel = 7;
@@ -135,10 +136,22 @@ namespace TowersSystem.Runtimes
         protected virtual void Shoot()
         {
             if (_currentTarget == null) return;
-            var go = Instantiate(Config.ProjectilePrefab, transform.position, Quaternion.identity);
-            var proj = go.GetComponent<Projectile>();
-            if (proj != null)
-                proj.Initialize(_currentTarget, Damage, Config.ProjectileSpeed, this, StunOnHit, Audio);
+
+            if (_projectilePool == null)
+            {
+                var prefabComp = Config.ProjectilePrefab != null
+                    ? Config.ProjectilePrefab.GetComponent<Projectile>()
+                    : null;
+
+                var factory = new Factory<Projectile>(prefabComp);
+                _projectilePool = new ObjectPool<Projectile>(factory, maxPoolSize: 16, startPoolSize: 2);
+            }
+
+            if (!_projectilePool.TryGet(out var proj)) return;
+
+            proj.transform.position = transform.position;
+            proj.transform.rotation = Quaternion.identity;
+            proj.Initialize(_currentTarget, Damage, Config.ProjectileSpeed, this, StunOnHit, Audio);
 
             Audio.Play(SoundType.AttackHit);
             _currentCooldown = Config.Cooldown;

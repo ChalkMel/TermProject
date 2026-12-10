@@ -1,10 +1,12 @@
+using System;
 using UnityEngine;
 using EnemySystem;
+using Pool;
 using SoundSystem;
 
 namespace TowersSystem.Runtimes
 {
-  public class Projectile : MonoBehaviour
+  public class Projectile : MonoBehaviour, IPoolableItem
   {
     [SerializeField] private float hitDistance = 0.15f;
     [SerializeField] private float maxLifetime = 5f;
@@ -16,6 +18,10 @@ namespace TowersSystem.Runtimes
     private float _speed;
     private AttackerTowerRuntime _tower;
     private float _stunDuration;
+    private Action _returnCallback;
+
+    public void SetCallback(System.Action callback) => _returnCallback = callback;
+    public void Activate() => gameObject.SetActive(true);
 
     public void Initialize(EnemyRuntime target, float damage, float speed,
       AttackerTowerRuntime attacker, float stunDuration = 0f, IAudioService audio = null)
@@ -58,8 +64,19 @@ namespace TowersSystem.Runtimes
         _target.TakeDamage(_damage);
         if (_stunDuration > 0f) 
           _target.Status.AddStun(_stunDuration);
-        Destroy(gameObject);
+        OnHitOrExpire();
       }
+    }
+    private void OnHitOrExpire() 
+    {
+      _returnCallback?.Invoke();
+    }
+    public void Deactivate()
+    {
+      StopAllCoroutines();
+      CancelInvoke();
+      _returnCallback = null;
+      gameObject.SetActive(false);
     }
   }
 }

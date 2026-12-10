@@ -336,6 +336,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sr: {fileID: 8057139629700320284}
   multiplier: 100
+  staticSorting: 0
 --- !u!1 &6654871482453088871
 GameObject:
   m_ObjectHideFlags: 0

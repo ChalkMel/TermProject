@@ -80,6 +80,12 @@ namespace EnemySystem.Status
                 OnStunEnded?.Invoke();
             }
         }
+        
+        public void ResetForPool()
+        {
+            _stunTimer = 0f;
+            ClearEffects();
+        }
 
         protected override void OnDestroy()
         {

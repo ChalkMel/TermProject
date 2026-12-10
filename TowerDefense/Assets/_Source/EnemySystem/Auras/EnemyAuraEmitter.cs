@@ -120,9 +120,8 @@ namespace EnemySystem.Auras
             _targets.Clear();
         }
 
-        protected virtual void OnDestroy()
+        protected virtual void OnDisable()
         {
-            if (_owner != null) _owner.OnEnemyDied -= HandleOwnerDied;
             ClearAll();
         }
 

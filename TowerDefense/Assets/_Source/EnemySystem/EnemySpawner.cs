@@ -46,6 +46,7 @@ namespace EnemySystem
         private bool _isSpawning;
         private Coroutine _currentWaveCoroutine;
         private bool _allWavesCompletedInvoked;
+        private readonly Dictionary<EnemyConfig, ObjectPool<EnemyRuntime>> _enemyPools = new();
 
         private readonly List<EnemyRuntime> _aliveEnemies = new();
         private int _spawnedInWave;
@@ -227,14 +228,31 @@ namespace EnemySystem
             _isSpawning = false;
             OnAllWavesCompleted?.Invoke();
         }
+        
+        private EnemyRuntime GetFromPool(EnemyConfig cfg)
+        {
+            if (cfg == null || cfg.Prefab == null) return null;
+
+            if (!_enemyPools.TryGetValue(cfg, out var pool))
+            {
+                var prefabComp = cfg.Prefab.GetComponent<EnemyRuntime>();
+                if (prefabComp == null) return null;
+
+                var factory = new Factory<EnemyRuntime>(prefabComp);
+                pool = new ObjectPool<EnemyRuntime>(factory, maxPoolSize: 32, startPoolSize: 4);
+                _enemyPools[cfg] = pool;
+            }
+
+            return pool.TryGet(out var enemy) ? enemy : null;
+        }
 
         private void SpawnEnemyAt(EnemyConfig enemyConfig, Vector3 position, EnemyPath enemyPath)
         {
-            if (enemyConfig == null || enemyConfig.Prefab == null) return;
+            var enemyRuntime = GetFromPool(enemyConfig);
+            if (enemyRuntime == null) return;
 
-            var enemyObj = Instantiate(enemyConfig.Prefab, position, Quaternion.identity);
-            EnemyRuntime enemyRuntime = enemyObj.GetComponent<EnemyRuntime>();
-            if (enemyRuntime == null) { Destroy(enemyObj); return; }
+            enemyRuntime.transform.position = position;
+            enemyRuntime.transform.rotation = Quaternion.identity;
 
             enemyRuntime.Initialize(enemyConfig, enemyPath, _credits, baseRef, _difficulty, _mana, _audio);
             enemyRuntime.OnEnemyDied        += HandleEnemyDied;
@@ -243,6 +261,7 @@ namespace EnemySystem
             _aliveEnemies.Add(enemyRuntime);
             _spawnedInWave++;
         }
+
 
         private void HandleEnemyDied(EnemyRuntime enemy)
         {

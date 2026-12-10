@@ -393,6 +393,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sr: {fileID: 8057139629700320284}
   multiplier: 100
+  staticSorting: 0
 --- !u!114 &2215971852024770911
 MonoBehaviour:
   m_ObjectHideFlags: 0

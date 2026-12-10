@@ -20,6 +20,7 @@ namespace AcornSystem
         private Collider2D _collider;
         private Action _returnCallback;
         private IAudioService _audio;
+        private Tween _returnTween;
 
         public event Action<Acorn> OnPickedUp;
 
@@ -48,10 +49,15 @@ namespace AcornSystem
 
         public void Deactivate()
         {
+            _returnTween?.Kill();
+            _returnTween = null;
+            transform.DOKill();
+            transform.localScale = Vector3.one;
+
             if (_collider != null) _collider.enabled = false;
             gameObject.SetActive(false);
         }
-        
+
         private void Update()
         {
             if (_picked) return;
@@ -62,7 +68,6 @@ namespace AcornSystem
             if (cam == null) return;
 
             Vector2 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
-
             if (_collider.OverlapPoint(mouseWorld))
                 PickUp();
         }
@@ -70,16 +75,20 @@ namespace AcornSystem
         public void PickUp()
         {
             if (_picked) return;
-            
-            Puncher.Punch(transform);
-            
             _picked = true;
 
             _audio?.Play(SoundType.AcornPickup);
-            if (_credits != null) _credits.AddMoney(_reward);
+            _credits?.AddMoney(_reward);
             OnPickedUp?.Invoke(this);
-            _returnCallback?.Invoke();
-            Destroy(gameObject, 0.3f);
+
+            Puncher.Punch(transform);
+            
+            _returnTween?.Kill();
+            _returnTween = DOVirtual.DelayedCall(0.3f, () =>
+            {
+                _returnTween = null;
+                _returnCallback?.Invoke();
+            });
         }
     }
 }

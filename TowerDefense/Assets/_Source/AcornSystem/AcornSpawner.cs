@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Core.Core;
 using LevelSystem;
+using Pool;
 using Resources;
 using SoundSystem;
 using UI;
@@ -23,9 +24,12 @@ namespace AcornSystem
     [SerializeField] private float spawnInterval = 8f;
     [SerializeField] private int reward = 25;
     [SerializeField] private int maxAcorns = 3;
+    [Tooltip("Запас сверх maxAcorns — под анимацию подбора.")]
+    [SerializeField] private int poolBuffer = 2;
 
     private readonly List<Vector3Int> _spawnCells = new();
     private readonly List<Acorn> _activeAcorns = new();
+    private ObjectPool<Acorn> _pool;
     private IAudioService _audio;
     private bool _paused;
 
@@ -37,8 +41,16 @@ namespace AcornSystem
       _credits = credits;
       _difficulty = difficulty;
       _audio = audio;
-      CacheSpawnCells();
 
+      if (acornPrefab != null)
+      {
+        var factory = new Factory<Acorn>(acornPrefab);
+        _pool = new ObjectPool<Acorn>(factory,
+            maxPoolSize: maxAcorns + Mathf.Max(1, poolBuffer),
+            startPoolSize: 2);
+      }
+
+      CacheSpawnCells();
       if (_spawnCells.Count == 0) return;
       StartCoroutine(SpawnLoop());
     }
@@ -55,7 +67,6 @@ namespace AcornSystem
         var tile = spawnTilemap.GetTile(pos);
         if (tile == null) continue;
         if (spawnMarkerTile != null && tile != spawnMarkerTile) continue;
-
         _spawnCells.Add(pos);
       }
     }
@@ -69,7 +80,7 @@ namespace AcornSystem
         yield return new WaitForSeconds(spawnInterval * intervalMult);
         while (_paused) yield return null;
 
-        _activeAcorns.RemoveAll(a => a == null);
+        _activeAcorns.RemoveAll(a => a == null || !a.gameObject.activeSelf);
 
         if (_activeAcorns.Count < maxAcorns)
           SpawnAcorn();
@@ -78,12 +89,14 @@ namespace AcornSystem
 
     private void SpawnAcorn()
     {
-      if (_spawnCells.Count == 0 || acornPrefab == null) return;
+      if (_spawnCells.Count == 0 || _pool == null) return;
+      if (!_pool.TryGet(out var acorn)) return;
 
       Vector3Int cell = PickFreeCell();
       Vector3 worldPos = spawnTilemap.GetCellCenterWorld(cell);
-      
-      var acorn = Instantiate(acornPrefab, worldPos, Quaternion.identity);
+
+      acorn.transform.position = worldPos;
+      acorn.transform.rotation = Quaternion.identity;
 
       float rewMult = _difficulty?.AcornRewardMultiplier ?? 1f;
       int scaledReward = Mathf.RoundToInt(reward * rewMult);
@@ -103,7 +116,7 @@ namespace AcornSystem
 
         foreach (var a in _activeAcorns)
         {
-          if (a == null) continue;
+          if (a == null || !a.gameObject.activeSelf) continue;
           if (spawnTilemap.WorldToCell(a.transform.position) == candidate)
           {
             occupied = true;
@@ -119,7 +132,7 @@ namespace AcornSystem
 
     private void HandleAcornPickedUp(Acorn acorn)
     {
-      FloatingTextSpawner.SpawnGain(reward, acorn.gameObject.transform.position);
+      FloatingTextSpawner.SpawnGain(reward, acorn.transform.position);
       if (acorn != null) acorn.OnPickedUp -= HandleAcornPickedUp;
       _activeAcorns.Remove(acorn);
     }

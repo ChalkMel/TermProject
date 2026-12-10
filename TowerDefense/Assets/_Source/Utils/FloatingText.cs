@@ -1,11 +1,13 @@
+using System;
 using DG.Tweening;
+using Pool;
 using TMPro;
 using UnityEngine;
 
 namespace UI
 {
     [RequireComponent(typeof(TextMeshPro))]
-    public class FloatingText : MonoBehaviour
+    public class FloatingText : MonoBehaviour, IPoolableItem
     {
         [Header("Animation")]
         [SerializeField] private float riseDistance   = 1.2f;
@@ -16,10 +18,24 @@ namespace UI
         [SerializeField] private AnimationCurve alphaCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
 
         private TextMeshPro _tmp;
+        private Action _returnCallback;
+        private Sequence _sequence;
 
         private void Awake()
         {
             _tmp = GetComponent<TextMeshPro>();
+        }
+
+        public void SetCallback(Action callback) => _returnCallback = callback;
+        public void Activate() => gameObject.SetActive(true);
+
+        public void Deactivate()
+        {
+            _sequence?.Kill();
+            _sequence = null;
+            transform.DOKill();
+            transform.localScale = Vector3.one;
+            gameObject.SetActive(false);
         }
 
         public void Play(string value, Color color)
@@ -34,20 +50,22 @@ namespace UI
             Vector3 startPos = transform.position;
             Vector3 endPos   = startPos + Vector3.up * riseDistance;
 
-            var seq = DOTween.Sequence();
+            _sequence?.Kill();
+            _sequence = DOTween.Sequence();
 
-            // лёгкий pop при появлении
-            seq.Append(transform.DOScale(Vector3.one, popDuration).SetEase(Ease.OutBack));
-
-            // подъём и затухание
-            seq.Join(transform.DOMove(endPos, duration).SetEase(riseCurve));
-            seq.Join(DOTween.To(
+            _sequence.Append(transform.DOScale(Vector3.one, popDuration).SetEase(Ease.OutBack));
+            _sequence.Join(transform.DOMove(endPos, duration).SetEase(riseCurve));
+            _sequence.Join(DOTween.To(
                 () => _tmp.color,
                 c  => _tmp.color = c,
                 new Color(color.r, color.g, color.b, 0f),
                 duration).SetEase(alphaCurve));
 
-            seq.OnComplete(() => Destroy(gameObject));
+            _sequence.OnComplete(() =>
+            {
+                _sequence = null;
+                _returnCallback?.Invoke();
+            });
         }
     }
 }
