@@ -7,30 +7,43 @@ namespace TowersSystem
 {
     public class TowerFacing : MonoBehaviour
     {
+        [SerializeField] private int roadSearchRadius = 3;
+
         private EnemyPath _path;
         private Tilemap _tilemap;
+        private Tilemap _roadTilemap;
         private Vector3Int _cell;
 
-        public void Initialize(EnemyPath path, Tilemap tilemap, Vector3Int cell)
+        public void Initialize(EnemyPath path, Tilemap tilemap, Vector3Int cell, Tilemap roadTilemap = null)
         {
             _path = path;
             _tilemap = tilemap;
             _cell = cell;
+            _roadTilemap = roadTilemap;
             FaceRoad();
         }
 
         public void FaceRoad()
         {
-            if (_path == null || _path.PointCount < 2 || _tilemap == null) return;
+            if (_tilemap == null) return;
 
             Vector2 towerPos = _tilemap.GetCellCenterWorld(_cell);
-            Vector2 nearest = NearestPointOnPath(towerPos);
-            Vector2 dir = nearest - towerPos;
-            
-            if (Mathf.Abs(dir.x) < 0.0001f) return;
+            Vector2 dir;
 
-            var scale = _tilemap.GetTransformMatrix(_cell).lossyScale;
-            scale.x = Mathf.Abs(scale.x) * (dir.x > 0f ? 1f : -1f);
+            // Приоритет — дорожный тайлмап: он один на сцену и содержит все дороги.
+            if (_roadTilemap != null)
+            {
+                if (!TryFindNearestRoadDirection(towerPos, out dir)) return;
+            }
+            else
+            {
+                // Fallback: как раньше, по одному пути.
+                if (_path == null || _path.PointCount < 2) return;
+                Vector2 nearest = NearestPointOnPath(towerPos);
+                dir = nearest - towerPos;
+            }
+
+            if (Mathf.Abs(dir.x) < 0.0001f) return;
 
             Matrix4x4 matrix = Matrix4x4.TRS(
                 Vector3.zero,
@@ -38,9 +51,43 @@ namespace TowersSystem
                 new Vector3(dir.x > 0f ? 1f : -1f, 1f, 1f));
 
             _tilemap.SetTransformMatrix(_cell, matrix);
-            
+
             var overlay = GetComponentInChildren<TowerVisualOverlay>();
             overlay?.Refresh();
+        }
+
+        private bool TryFindNearestRoadDirection(Vector2 towerPos, out Vector2 dir)
+        {
+            dir = Vector2.zero;
+            if (_roadTilemap == null) return false;
+
+            Vector3Int towerCell = _roadTilemap.WorldToCell(towerPos);
+
+            Vector2 bestPos = Vector2.zero;
+            float  bestSqr = float.MaxValue;
+            bool   found   = false;
+
+            int r = Mathf.Max(1, roadSearchRadius);
+
+            for (int dx = -r; dx <= r; dx++)
+            for (int dy = -r; dy <= r; dy++)
+            {
+                var cell = new Vector3Int(towerCell.x + dx, towerCell.y + dy, towerCell.z);
+                if (!_roadTilemap.HasTile(cell)) continue;
+
+                Vector2 roadPos = _roadTilemap.GetCellCenterWorld(cell);
+                float sqr = (roadPos - towerPos).sqrMagnitude;
+                if (sqr < 0.0001f) continue;             // своя клетка — не дорога
+                if (sqr >= bestSqr) continue;
+
+                bestSqr = sqr;
+                bestPos = roadPos;
+                found   = true;
+            }
+
+            if (!found) return false;
+            dir = bestPos - towerPos;
+            return true;
         }
 
         private Vector2 NearestPointOnPath(Vector2 point)

@@ -36,6 +36,13 @@ namespace Core.Effects.Visuals
         {
             if (particles != null)
                 particles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            
+            if (!gameObject.activeInHierarchy)
+            {
+                if (_returnRoutine != null) { StopCoroutine(_returnRoutine); _returnRoutine = null; }
+                OnFinished?.Invoke(this);
+                return;
+            }
 
             if (_returnRoutine != null) StopCoroutine(_returnRoutine);
             _returnRoutine = StartCoroutine(ReturnWhenFinished());
@@ -55,7 +62,12 @@ namespace Core.Effects.Visuals
 
         private void OnDisable()
         {
-            if (_returnRoutine != null) { StopCoroutine(_returnRoutine); _returnRoutine = null; }
+            if (_returnRoutine != null)
+            {
+                StopCoroutine(_returnRoutine);
+                _returnRoutine = null;
+                OnFinished?.Invoke(this);
+            }
             if (particles != null) particles.Clear();
         }
     }

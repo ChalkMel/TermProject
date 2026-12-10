@@ -39,6 +39,7 @@ namespace MiniGames.TapTapDash
         private bool _isDead;
         private bool _isFinished;
         private float _fallVelocityY;
+        private Vector3 _scale;
 
         public int Score => _score;
 
@@ -51,6 +52,7 @@ namespace MiniGames.TapTapDash
             _position = transform.position;
             _direction = initialDirection;
             ApplyTransform();
+            _scale = transform.localScale;
         }
 
         private void Update()
@@ -93,7 +95,7 @@ namespace MiniGames.TapTapDash
                 _direction = ToVector(turnSequence[_turnIndex]);
                 _turnIndex++;
             }
-            Puncher.Punch(transform);
+            Puncher.Punch(transform, _scale);
         }
 
         private void ApplyTransform()

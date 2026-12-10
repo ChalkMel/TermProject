@@ -73,12 +73,13 @@ namespace EnemySystem
 
     private BlockerTowerRuntime _blockingTower;
     private float _attackCooldown;
+    private Vector3 _initialScale;
 
-    
+
     private void OnMouseDown()
     {
       if (!IsAlive) return;
-      Puncher.Punch(transform);
+      Puncher.Punch(transform, _initialScale);
       if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
       Vector2 world =Camera.main.ScreenToWorldPoint(Input.mousePosition);
       if (!bodyCollider.OverlapPoint(world)) return;
@@ -87,6 +88,7 @@ namespace EnemySystem
     
     private void Awake()
     {
+      _initialScale = transform.localScale;
       Status = GetComponent<EnemyStatusController>();
       if (Status == null) Status = gameObject.AddComponent<EnemyStatusController>();
     }
@@ -202,7 +204,7 @@ namespace EnemySystem
     public void TakeDamage(float damage)
     {
       if (_isDying) return;
-      Puncher.Punch(transform);
+      Puncher.Punch(transform, _initialScale);
       FloatingTextSpawner.SpawnDamage(damage, transform.position);
       _currentHealth -= damage;
       if (healthBar != null)
@@ -216,7 +218,7 @@ namespace EnemySystem
       if (_isDying) return;
       _isDying = true;
 
-      Puncher.Punch(transform);
+      Puncher.Punch(transform, _initialScale);
       OnEnemyDied?.Invoke(this);
       _audio?.Play(SoundType.EnemySatisfied);
       _credits.AddMoney(_reward);

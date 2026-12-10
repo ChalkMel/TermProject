@@ -13,6 +13,7 @@ namespace Abilities
         [SerializeField] private TextMeshProUGUI costText;
         [SerializeField] private TextMeshProUGUI cooldownText;
         [SerializeField] private TextMeshProUGUI descriptionText;
+        [SerializeField] private Vector2 offset;
 
         private RectTransform _panelRect;
         private RectTransform _canvasRect;
@@ -50,10 +51,10 @@ namespace Abilities
             
             if (costText != null)
             {
-                costText.text = $"Мана {config.ManaCost}  ·  КД {config.Cooldown:0.#}с";
+                costText.text = $"Мана {config.ManaCost}";
                 costText.gameObject.SetActive(true);
             }
-            if (cooldownText != null) cooldownText.gameObject.SetActive(false);
+            if (cooldownText != null) cooldownText.text = $"КД {config.Cooldown:0.#}с";
 
             if (descriptionText != null) descriptionText.text = BuildDescription(config);
 
@@ -87,7 +88,7 @@ namespace Abilities
             float posX = localPoint.x + (pivot.x - 0.5f) * panelSize.x;
             float posY = localPoint.y + pivot.y * panelSize.y;
 
-            _panelRect.anchoredPosition = new Vector2(posX, posY);
+            _panelRect.anchoredPosition = new Vector2(posX, posY) + offset;
         }
 
         private static string BuildDescription(AbilityConfig cfg)

@@ -76,8 +76,7 @@ namespace TowersSystem.Runtimes
 
         public override string GetTooltipText()
         {
-            return $"<b>{Config.Name}</b> (Ур. {Level})\n" +
-                   $"Урон: {Damage:F1} (по области)\n" +
+            return $"Урон: {Damage:F1} (по области)\n" +
                    $"Радиус обзора: {Range:F1}\n" +
                    $"Радиус взрыва: {ExplosionRadius:F1}\n" +
                    $"Перезарядка: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s";
@@ -90,8 +89,8 @@ namespace TowersSystem.Runtimes
                                * Status.GetMultiplier(TowerStat.OutgoingDamage);
             float nextRange  = Range + level_range_bonus;
 
-            return $"Урон:\n {Damage:F1} → <color={color}>{nextDamage:F1}</color>\n" +
-                   $"Радиус:\n {Range:F1} → <color={color}>{nextRange:F1}</color>";
+            return $"Урон: {Damage:F1} → <color={color}>{nextDamage:F1}</color>\n" +
+                   $"Радиус: {Range:F1} → <color={color}>{nextRange:F1}</color>";
         }
     }
 }

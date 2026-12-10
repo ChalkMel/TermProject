@@ -22,9 +22,7 @@ namespace TowersSystem.Runtimes
 
     public override string GetTooltipText()
     {
-      return $"<b>{Config.Name}</b> (Lv. {Level})\n" +
-             $"Тип: Станящий\n" +
-             $"Стан: {StunOnHit:F2}s\n" +
+      return $"Стан: {StunOnHit:F2}s\n" +
              $"Радиус: {Range:F1}\n" +
              $"Перезарядка: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s";
     }
@@ -34,8 +32,8 @@ namespace TowersSystem.Runtimes
       float nextStun  = StunOnHit + stunBonusPerLevel;
       float nextRange = Range + level_range_bonus;
 
-      return $"Стан:\n {StunOnHit:F2}s → <color={color}>{nextStun:F2}s</color={color}>\n" +
-             $"Урон:\n {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
+      return $"Стан: {StunOnHit:F2}s → <color={color}>{nextStun:F2}s</color={color}>\n" +
+             $"Урон: {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";
     }
   }
 }

@@ -12,14 +12,16 @@ namespace TowersSystem.BuildSystem
   public class TowerFactory
   {
     private readonly Tilemap _tilemap;
+    private readonly Tilemap _roadTilemap;
     private readonly IAudioService _audio;
     private readonly EnemyPath _path;
 
-    public TowerFactory(Tilemap tilemap, IAudioService audio, EnemyPath path = null)
+    public TowerFactory(Tilemap tilemap, IAudioService audio, EnemyPath path = null, Tilemap roadTilemap = null)
     {
       _tilemap = tilemap;
       _audio = audio;
       _path = path;
+      _roadTilemap = roadTilemap;
     }
 
     public TowerRuntimeBase Create(TowerConfig config, Vector3Int cell)
@@ -45,7 +47,7 @@ namespace TowersSystem.BuildSystem
       if (!(runtime is BlockerTowerRuntime))
       {
         var facing = go.AddComponent<TowerFacing>();
-        facing.Initialize(_path, _tilemap, cell);
+        facing.Initialize(_path, _tilemap, cell, _roadTilemap);
       }
       SetupRangeDetection(runtime);
       return runtime;

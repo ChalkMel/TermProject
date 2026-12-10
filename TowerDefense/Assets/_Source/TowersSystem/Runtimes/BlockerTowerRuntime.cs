@@ -63,7 +63,6 @@ namespace TowersSystem.Runtimes
         public override int  GetUpgradeCost() => 0;
 
         public override string GetTooltipText() =>
-            $"<b>{Config.Name}</b>\n" +
             $"ХП: {Mathf.CeilToInt(_currentHealth)} / {Mathf.CeilToInt(_maxHealth)}";
     }
 }

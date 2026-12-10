@@ -22,7 +22,7 @@ MonoBehaviour:
   <WaveGroups>k__BackingField: {fileID: 11400000, guid: 0705ef2c9c5c0d649bcd43e983ca6b26, type: 2}
   <NextLevel>k__BackingField: {fileID: 11400000, guid: d819db734c68ff34b86d7fdd5fb2f57f, type: 2}
   <Description>k__BackingField: 22222
-  <LevelIcon>k__BackingField: {fileID: 6078440692077012814, guid: 4360d54174855564e8c8a7954281a9d3, type: 3}
+  <LevelIcon>k__BackingField: {fileID: -1559290252954689759, guid: 68c2dcef278e9414dbd463128ecd9410, type: 3}
   <Abilities>k__BackingField:
   - {fileID: 11400000, guid: 4e7002228fd4c224abe25aced620febb, type: 2}
   <BackgroundMusic>k__BackingField: 0

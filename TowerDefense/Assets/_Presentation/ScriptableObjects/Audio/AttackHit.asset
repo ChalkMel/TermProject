@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AttackHit
   m_EditorClassIdentifier: 
   <Type>k__BackingField: 201
-  <Clip>k__BackingField: {fileID: 0}
+  <Clip>k__BackingField: {fileID: 8300000, guid: 775dd9d703203a64dbb0fc0d2ffc7386, type: 3}
   <MixerGroup>k__BackingField: {fileID: -2118376495512643869, guid: b61f5bdf5c1c07748adbdf7e5bfe2bf8, type: 2}
   <Volume>k__BackingField: 1
-  <PitchVariation>k__BackingField: 0.105
+  <PitchVariation>k__BackingField: 0.163
   <Loop>k__BackingField: 0

@@ -92,10 +92,8 @@ namespace TowersSystem.Runtimes
 
         public override string GetTooltipText()
         {
-            return $"<b>{Config.Name}</b> (Ур. {Level})\n" +
-                   $"Type: Slowdown\n" +
-                   $"Slow: -{EffectiveSlowPercent}%\n" +
-                   $"Range: {Range:F1}";
+            return $"Эффект: -{EffectiveSlowPercent}%\n" +
+                   $"Радиус: {Range:F1}";
         }
 
         public override string GetUpgradePreviewText()
@@ -108,8 +106,8 @@ namespace TowersSystem.Runtimes
 
             float nextRange = Range + _levelRangeBonus + RangeBonusPerLevel;
 
-            return $"Slow:\n -{EffectiveSlowPercent}% → -{nextSlow}%\n" +
-                   $"Range:\n {Range:F1} → {nextRange:F1}";
+            return $"Эффект: -{EffectiveSlowPercent}% → -{nextSlow}%\n" +
+                   $"Радиус: {Range:F1} → {nextRange:F1}";
         }
     }
 }

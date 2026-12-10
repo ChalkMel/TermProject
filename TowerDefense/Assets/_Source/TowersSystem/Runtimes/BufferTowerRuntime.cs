@@ -82,9 +82,7 @@ namespace TowersSystem.Runtimes
 
         public override string GetTooltipText()
         {
-            return $"<b>{Config.Name}</b> (Ур. {Level})\n" +
-                   $"Тип: Поддерживающий\n" +
-                   $"Бафф урона: +{EffectiveBuff}%\n" +
+            return $"Бафф урона: +{EffectiveBuff}%\n" +
                    $"Радиус: {Range:F1}";
         }
 
@@ -93,8 +91,8 @@ namespace TowersSystem.Runtimes
             int nextBuff = EffectiveBuff + BuffBonusPerLevel;
             float nextRange = Range + _levelRangeBonus + RangeBonusPerLevel;
 
-            return $"Бафф:\n +{EffectiveBuff}% → +{nextBuff}%\n" +
-                   $"Радиус:\n {Range:F1} → {nextRange:F1}";
+            return $"Бафф: +{EffectiveBuff}% → +{nextBuff}%\n" +
+                   $"Радиус: {Range:F1} → {nextRange:F1}";
         }
     }
 }

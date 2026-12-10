@@ -81,8 +81,8 @@ namespace LevelSystem.UI
             bool isTutorial = _model.SelectedLevel != null && _model.SelectedLevel.IsTutorial;
 
             difficultyListView.gameObject.SetActive(!isTutorial);
-
-            if (!isTutorial && _model.SelectedDifficulty == null)
+            
+            if (_model.SelectedDifficulty == null)
             {
                 var fallback = defaultDifficulty != null
                     ? defaultDifficulty

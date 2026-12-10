@@ -88,7 +88,7 @@ namespace TowersSystem.Targeting
 
     public sealed class FirstInPathTargeting : ITargetingStrategy
     {
-        public string DisplayName => "Первый на пути";
+        public string DisplayName => "Ближе к базе";
         public string Description => "Атакует врага, ближайшего к чайнику.";
 
         public EnemyRuntime SelectTarget(IReadOnlyList<EnemyRuntime> enemies, Vector2 towerPos)
@@ -119,7 +119,7 @@ namespace TowersSystem.Targeting
 
     public sealed class LastInPathTargeting : ITargetingStrategy
     {
-        public string DisplayName => "Последний на пути";
+        public string DisplayName => "Дальше к базе";
         public string Description => "Атакует врага, только что вошедшего на карту.";
 
         public EnemyRuntime SelectTarget(IReadOnlyList<EnemyRuntime> enemies, Vector2 towerPos)

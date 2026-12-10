@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using EnemySystem;
+using SoundSystem;
 using TowersSystem.Stats;
 using TowersSystem.Targeting;
 
@@ -139,6 +140,7 @@ namespace TowersSystem.Runtimes
             if (proj != null)
                 proj.Initialize(_currentTarget, Damage, Config.ProjectileSpeed, this, StunOnHit, Audio);
 
+            Audio.Play(SoundType.AttackHit);
             _currentCooldown = Config.Cooldown;
         }
 
@@ -150,8 +152,7 @@ namespace TowersSystem.Runtimes
 
         public override string GetTooltipText()
         {
-            return $"<b>{Config.Name}</b> (Ур. {Level})\n" +
-                   $"Урон: {Damage}\n" +
+            return $"Урон: {Damage}\n" +
                    $"Радиус: {Range:F1}\n" +
                    $"Перезарядка: {Config.Cooldown * Status.GetMultiplier(TowerStat.AttackSpeed)}s";
         }
@@ -162,8 +163,8 @@ namespace TowersSystem.Runtimes
             float nextDamage = (Config.Damage + nextBonus) * Status.GetMultiplier(TowerStat.OutgoingDamage);
             float nextRange  = Range + level_range_bonus;
 
-            return $"Урон:\n {Damage:F1} → <color=#7CFC00>{nextDamage:F1}</color>\n" +
-                   $"Радиус:\n {Range:F1} → <color=#7CFC00>{nextRange:F1}</color>";
+            return $"Урон: {Damage:F1} → <color=#7CFC00>{nextDamage:F1}</color>\n" +
+                   $"Радиус: {Range:F1} → <color=#7CFC00>{nextRange:F1}</color>";
         }
     }
 }

@@ -13,6 +13,7 @@ namespace TowersSystem
   {
     [Header("UI Elements")]
     [SerializeField] private TextMeshProUGUI infoText;
+    [SerializeField] private TextMeshProUGUI nameText;
     [SerializeField] private TextMeshProUGUI upgradeCostText;
     [SerializeField] private TextMeshProUGUI sellPriceText;
     [SerializeField] private TextMeshProUGUI upgradePreviewText;
@@ -74,6 +75,7 @@ namespace TowersSystem
 
         infoText.text = tower.GetTooltipText();
         _lastInfoText = infoText.text;
+        nameText.text = $"<b>{tower.Config.Name}</b> (Ур. {tower.Level})";
 
         upgradeCostText.text = tower.IsMaxLevel ? "МАКС" : $"Улучшить: {tower.GetUpgradeCost()}";
         sellPriceText.text   = $"Продать: {tower.GetSellPrice()}";

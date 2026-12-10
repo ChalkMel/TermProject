@@ -46,12 +46,14 @@ namespace Core
     private Mana _mana;
     
     [SerializeField] private Tilemap towerTilemap;
+    [SerializeField] private Tilemap roadTilemap;
 
     private PlacedTowerRegistry _registry;
     private TowerFactory _factory;
     private PlacementPreview _preview;
     private TowerInteractionController _interaction;
     private RangeIndicator _placementRange;
+    
 
     private void Awake()
     {
@@ -160,7 +162,7 @@ namespace Core
       _placementRange.SetColor(new Color(1f, 1f, 0f, 0.6f));
 
       _registry = new PlacedTowerRegistry(towerTilemap);
-      _factory  = new TowerFactory(towerTilemap, audioService, enemyPath);
+      _factory  = new TowerFactory(towerTilemap, audioService, enemyPath, roadTilemap);
       _preview  = placementController.gameObject.AddComponent<PlacementPreview>();
       _interaction = new TowerInteractionController(_credits, tooltip, _placementRange, audioService);
 

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BaseDamaged
   m_EditorClassIdentifier: 
   <Type>k__BackingField: 401
-  <Clip>k__BackingField: {fileID: 0}
+  <Clip>k__BackingField: {fileID: 8300000, guid: 455ff3272d533b940a14dd254938f62f, type: 3}
   <MixerGroup>k__BackingField: {fileID: -2118376495512643869, guid: b61f5bdf5c1c07748adbdf7e5bfe2bf8, type: 2}
-  <Volume>k__BackingField: 1
+  <Volume>k__BackingField: 0.836
   <PitchVariation>k__BackingField: 0.105
   <Loop>k__BackingField: 0

@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Utils;
 
 namespace BaseSystem
 {
@@ -9,6 +10,7 @@ namespace BaseSystem
         [SerializeField] private HeatSystem.HeatSystem heat;
 
         private float _currentHealth;
+        private Vector3 _scale;
 
         public float Health => _currentHealth;
         public float MaxHealth => maxHealth;
@@ -24,6 +26,7 @@ namespace BaseSystem
             maxHealth = value;
             _currentHealth = value;
             OnHealthChanged?.Invoke(_currentHealth, maxHealth);
+            _scale = transform.localScale;
         }
 
         private void OnMouseDown()

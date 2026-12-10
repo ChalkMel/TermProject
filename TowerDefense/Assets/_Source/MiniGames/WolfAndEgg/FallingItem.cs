@@ -68,7 +68,7 @@ namespace MiniGames.WolfAndEggs
         {
             if (_consumed) return;
             _consumed = true;
-            Puncher.Punch(transform);
+            Puncher.Punch(transform, transform.localScale);
             if(_config.CatchScore != 0)
                 FloatingTextSpawner.Spawn($"{_config.CatchScore}", transform.position, Color.white);
             OnCaught?.Invoke(this);
