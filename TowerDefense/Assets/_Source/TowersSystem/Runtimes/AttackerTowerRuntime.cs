@@ -25,8 +25,10 @@ namespace TowersSystem.Runtimes
         public bool IsReadyToShoot => _currentCooldown <= 0f;
 
         protected override Color GizmoColor => Color.yellow;
-
-        // ── Targeting ─────────────────────────────────────
+        protected EnemyRuntime CurrentTarget => _currentTarget;
+        protected float LevelDamageBonus => _levelDamageBonus;
+        protected void ResetCooldown() => _currentCooldown = Config.Cooldown;
+        
         public override bool SupportsTargetingModes => true;
         public override string GetTargetingModeDisplayName() => _strategy.DisplayName;
         public override string GetTargetingModeDescription() => _strategy.Description;

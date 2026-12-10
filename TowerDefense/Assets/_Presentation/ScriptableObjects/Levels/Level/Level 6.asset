@@ -23,6 +23,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 09efdf2567d5e1b4f84e3d100f93efa9, type: 2}
   - {fileID: 11400000, guid: 75cbcb0b5a54bb043a2f401323056f70, type: 2}
   - {fileID: 11400000, guid: 08facdf59d78f5d4ba410b2751c7ca2b, type: 2}
+  - {fileID: 11400000, guid: f20ce9ae80147c4408b34cfc40da8034, type: 2}
   <BaseHealth>k__BackingField: 100
   <WaveGroups>k__BackingField: {fileID: 11400000, guid: 8700884e6f593414db9c6756308af244, type: 2}
   <NextLevel>k__BackingField: {fileID: 0}

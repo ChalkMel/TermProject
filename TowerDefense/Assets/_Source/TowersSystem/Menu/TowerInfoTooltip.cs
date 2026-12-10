@@ -104,6 +104,12 @@ namespace TowersSystem.Menu
                 case TowerType.Blocker:
                     return "Тип: Блокирующий\n"
                            + $"Здоровье: {c.Damage}\n";
+                case TowerType.Area:
+                    return "Тип: По площади\n"
+                           + $"Урон: {c.Damage}\n"
+                           + $"Перезарядка: {c.Cooldown}s\n"
+                           + $"Радиус удара: {c.ExplosionRadius}s\n";
+                
                 default:
                     return "Error";
             }

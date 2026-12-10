@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 746d2781e698e9f48be01ab5bddb35c9, type: 3}
+  m_Name: Area
+  m_EditorClassIdentifier: 
+  <Name>k__BackingField: "\u041D\u0435 \u0436\u0430\u0431\u043A\u0430"
+  <Type>k__BackingField: 5
+  <Cooldown>k__BackingField: 7
+  <Damage>k__BackingField: 4
+  <ProjectilePrefab>k__BackingField: {fileID: 0}
+  <Buff>k__BackingField: 0
+  <BuffVisual>k__BackingField: {fileID: 0}
+  <StunDuration>k__BackingField: 0.5
+  <BlockerHealth>k__BackingField: 50
+  <HealthBarPrefab>k__BackingField: {fileID: 0}
+  <ExplosionRadius>k__BackingField: 1.5
+  <ExplosionVfxPrefab>k__BackingField: {fileID: 0}
+  <ExplosionVfxLifetime>k__BackingField: 0.6
+  <Cost>k__BackingField: 70
+  <Range>k__BackingField: 4
+  <Tile>k__BackingField: {fileID: 11400000, guid: 206a917e0cf3c534e9d56ac1b565cbea, type: 2}
+  <Prefab>k__BackingField: {fileID: 3366334540881768780, guid: b36a8e0d3413e164e8a8c5014be9fb18, type: 3}
+  <ProjectileSpeed>k__BackingField: 0
+  <UpgradeFX>k__BackingField: {fileID: 0}
+  <PlaceSound>k__BackingField: 100
+  <SellSound>k__BackingField: 102
+  <UpgradeSound>k__BackingField: 104

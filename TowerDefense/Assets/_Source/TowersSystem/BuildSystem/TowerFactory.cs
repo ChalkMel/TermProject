@@ -110,6 +110,7 @@ namespace TowersSystem.BuildSystem
         TowerType.Slowdown => go.AddComponent<SlowdownTowerRuntime>(),
         TowerType.Stun => go.AddComponent<StunTowerRuntime>(),
         TowerType.Blocker => go.AddComponent<BlockerTowerRuntime>(),
+        TowerType.Area => go.AddComponent<AreaTowerRuntime>(),
         _ => go.AddComponent<AttackerTowerRuntime>()
       };
   }

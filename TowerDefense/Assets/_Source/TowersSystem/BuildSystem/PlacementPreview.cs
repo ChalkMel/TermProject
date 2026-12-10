@@ -30,18 +30,19 @@ namespace TowersSystem.BuildSystem
     public void Show(TowerConfig config, Vector3 worldPos, Vector3 cellSize, bool valid = true)
     {
       _range.Show(worldPos, config.Range);
+      _sprite.transform.position = worldPos;
 
-      if (config.Tile?.sprite == null) { _sprite.enabled = false; return; }
+      if (config.Tile?.sprite == null) 
+      { 
+        _sprite.enabled = false; 
+        return; 
+      }
 
       _sprite.sprite = config.Tile.sprite;
-      _sprite.transform.position = worldPos;
-      _sprite.color = valid ? validColor : invalidColor;
       _sprite.enabled = true;
-
-      var s = config.Tile.sprite.bounds.size;
-      _sprite.transform.localScale = new Vector3(
-        s.x > 0 ? cellSize.x / s.x : 1f,
-        s.y > 0 ? cellSize.y / s.y : 1f, 1f);
+      _sprite.color = valid ? validColor : invalidColor;
+      
+      _sprite.transform.localScale = Vector3.one;
     }
 
     public void Hide()
