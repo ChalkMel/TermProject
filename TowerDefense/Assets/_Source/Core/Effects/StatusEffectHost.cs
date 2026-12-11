@@ -17,11 +17,6 @@ namespace Core.Effects
             _effects.Remove(source, effect);
         }
 
-        public void RemoveAll(object source)
-        {
-            _effects.RemoveAll(source);
-        }
-
         public void ClearEffects()
         {
             _effects.Clear();

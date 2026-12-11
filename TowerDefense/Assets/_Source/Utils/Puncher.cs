@@ -24,16 +24,5 @@ namespace Utils
                 .SetEase(Ease.OutQuad)
                 .SetLink(transform.gameObject);
         }
-
-        public static void PunchPrecise(Transform transform, float punchScale = 0.15f, float duration = 0.3f)
-        {
-            if (transform == null) return;
-
-            transform.DOKill();
-            transform.localScale = Vector3.one;
-            transform.DOPunchScale(Vector3.one * punchScale, duration, 4, 0.6f)
-                .SetEase(Ease.OutQuad)
-                .SetLink(transform.gameObject);
-        }
     }
 }

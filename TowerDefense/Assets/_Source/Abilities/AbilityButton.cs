@@ -42,9 +42,6 @@ namespace Abilities
         {
             if (button != null) button.onClick.RemoveListener(HandleClick);
         }
-
-        private void HandleClick() => _controller?.TryActivate(_config.Type);
-        
         
         public void OnPointerEnter(PointerEventData eventData)
         {
@@ -56,6 +53,8 @@ namespace Abilities
         {
             AbilityTooltip.Instance?.Hide();
         }
+        
+        private void HandleClick() => _controller?.TryActivate(_config.Type);
         
         public void Init(AbilityController controller, AbilityConfig config)
         {

@@ -7,19 +7,6 @@ namespace Core.Effects
         private readonly Dictionary<object, HashSet<IStatusEffect>>
             _effects = new();
 
-        public int Count
-        {
-            get
-            {
-                int count = 0;
-
-                foreach (var effects in _effects.Values)
-                    count += effects.Count;
-
-                return count;
-            }
-        }
-
         public void Apply(object source, IStatusEffect effect)
         {
             if (source == null || effect == null)

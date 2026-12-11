@@ -22,14 +22,12 @@ namespace TowersSystem
     [SerializeField] private Button sellButton;
 
     [Header("Positioning")]
-    [Tooltip("Смещение панели относительно экранной точки башни (в пикселях UI).")]
     [SerializeField] private Vector2 screenOffset = new Vector2(-20f, 0f);
     [SerializeField] private float screenEdgePadding = 8f;
     
     [Header("Targeting")]
     [SerializeField] private Button targetModeButton;
     [SerializeField] private TextMeshProUGUI targetModeText;
-    [Tooltip("Подпись кнопки: '{0}' заменится на название режима.")]
     [SerializeField] private string targetModeFormat = "Режим: {0}";
 
     private RectTransform _rect;

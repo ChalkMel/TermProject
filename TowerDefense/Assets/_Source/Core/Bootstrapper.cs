@@ -40,12 +40,12 @@ namespace Core
     [SerializeField] private AbilityBar abilityBar;
     [SerializeField] private ManaView manaView;
     [SerializeField] private float maxMana = 100f;
-
-    private Credits _credits;
-    private Mana _mana;
-    
+ 
     [SerializeField] private Tilemap towerTilemap;
     [SerializeField] private Tilemap roadTilemap;
+    
+    private Credits _credits;
+    private Mana _mana;
 
     private PlacedTowerRegistry _registry;
     private TowerFactory _factory;
@@ -116,7 +116,7 @@ namespace Core
     private void SetupMana(DifficultyConfig difficulty)
     {
       float manaMult = difficulty?.ManaGainMultiplier ?? 1f;
-      _mana = new Mana(maxMana * manaMult, 0f);
+      _mana = new Mana(maxMana * manaMult);
       manaView?.Init(_mana);
     }
     
@@ -149,9 +149,10 @@ namespace Core
       abilityController.Configure(_mana, baseRef, heatSystem, levelAbilities);
 
       abilityBar?.Init(abilityController, levelAbilities);
-      if (levelAbilities.Count == 0)
+      if (levelAbilities is { Count: 0 })
       {
-        abilityBar.gameObject.SetActive(false);
+        if (abilityBar != null) 
+          abilityBar.gameObject.SetActive(false);
         manaView.gameObject.SetActive(false);
       }
     }

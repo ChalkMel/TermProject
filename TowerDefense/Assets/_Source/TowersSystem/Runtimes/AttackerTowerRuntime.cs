@@ -33,7 +33,6 @@ namespace TowersSystem.Runtimes
         
         public override bool SupportsTargetingModes => true;
         public override string GetTargetingModeDisplayName() => _strategy.DisplayName;
-        public override string GetTargetingModeDescription() => _strategy.Description;
 
         public override void CycleTargetingMode()
         {
@@ -174,7 +173,7 @@ namespace TowersSystem.Runtimes
         {
             float nextBonus  = _levelDamageBonus + Config.Damage * 0.3f;
             float nextDamage = (Config.Damage + nextBonus) * Status.GetMultiplier(TowerStat.OutgoingDamage);
-            float nextRange  = Range + level_range_bonus;
+            float nextRange  = Range + LEVEL_RANGE_BONUS;
 
             return $"Урон: {Damage:F1} → <color=#7CFC00>{nextDamage:F1}</color>\n" +
                    $"Радиус: {Range:F1} → <color=#7CFC00>{nextRange:F1}</color>";

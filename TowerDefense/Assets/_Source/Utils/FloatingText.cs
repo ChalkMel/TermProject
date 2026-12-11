@@ -10,11 +10,11 @@ namespace UI
     public class FloatingText : MonoBehaviour, IPoolableItem
     {
         [Header("Animation")]
-        [SerializeField] private float riseDistance   = 1.2f;
-        [SerializeField] private float duration       = 0.9f;
-        [SerializeField] private float popScale       = 1.25f;
-        [SerializeField] private float popDuration    = 0.15f;
-        [SerializeField] private AnimationCurve riseCurve  = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
+        [SerializeField] private float riseDistance  = 1.2f;
+        [SerializeField] private float duration = 0.9f;
+        [SerializeField] private float popScale = 1.25f;
+        [SerializeField] private float popDuration = 0.15f;
+        [SerializeField] private AnimationCurve riseCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
         [SerializeField] private AnimationCurve alphaCurve = AnimationCurve.Linear(0f, 1f, 1f, 0f);
 
         private TextMeshPro _tmp;

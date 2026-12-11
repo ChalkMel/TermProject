@@ -31,9 +31,6 @@ namespace AcornSystem
     private IAudioService _audio;
     private bool _paused;
 
-    public void PauseGameplay()  => _paused = true;
-    public void ResumeGameplay() => _paused = false;
-
     public void Init(Credits credits, IAudioService audio, DifficultyConfig difficulty = null)
     {
       _credits = credits;
@@ -134,5 +131,8 @@ namespace AcornSystem
       if (acorn != null) acorn.OnPickedUp -= HandleAcornPickedUp;
       _activeAcorns.Remove(acorn);
     }
+    
+    public void PauseGameplay()  => _paused = true;
+    public void ResumeGameplay() => _paused = false;
   }
 }

@@ -6,13 +6,8 @@ namespace Tutorial
 {
     public class TutorialMask : MonoBehaviour
     {
-        [Header("SoftMask (Image + SoftMask) — задаёт «дырку»")]
         [SerializeField] private RectTransform maskArea;
-
-        [Header("Полноэкранный затемняющий слой (Image + SoftMaskable, VisibleOutsideMask)")]
         [SerializeField] private Image dimOverlay;
-
-        [Header("Прозрачный кетчер кликов (Image + Button)")]
         [SerializeField] private RectTransform clickCatcher;
         [SerializeField] private Button clickCatcherButton;
 
@@ -47,66 +42,63 @@ namespace Tutorial
             target.GetWorldCorners(c);
             ApplyScreenCorners(ToScreen(c), padding);
         }
-
-public void ShowWorld(Transform target, float padding, float fixedSize = 0f)
-{
-    if (target == null) { ShowFullscreen(); return; }
-
-    var cam = Camera.main;
-    if (cam == null) { Debug.LogWarning("[TutorialMask] No camera"); ShowFullscreen(); return; }
-
-    Vector3 min, max;
-
-    if (fixedSize > 0f)
-    {
-        var half = Vector3.one * (fixedSize * 0.5f);
-        min = target.position - half;
-        max = target.position + half;
-    }
-    else
-    {
-        var col = target.GetComponentInChildren<Collider2D>();
-        if (col != null)
+        
+        public void ShowWorld(Transform target, float padding, float fixedSize = 0f) 
         {
-            min = col.bounds.min;
-            max = col.bounds.max;
-        }
-        else
-        {
-            var sr = target.GetComponentInChildren<SpriteRenderer>();
-            if (sr != null && sr.sprite != null)
+            if (target == null) { ShowFullscreen(); return; }
+            
+            var cam = Camera.main;
+            
+            Vector3 min, max;
+            
+            if (fixedSize > 0f)
             {
-                min = sr.bounds.min;
-                max = sr.bounds.max;
+                var half = Vector3.one * (fixedSize * 0.5f);
+                min = target.position - half;
+                max = target.position + half;
             }
             else
             {
-                min = target.position - Vector3.one * 0.5f;
-                max = target.position + Vector3.one * 0.5f;
+                var col = target.GetComponentInChildren<Collider2D>();
+                if (col != null)
+                {
+                    min = col.bounds.min;
+                    max = col.bounds.max;
+                }
+                else
+                {
+                    var sr = target.GetComponentInChildren<SpriteRenderer>();
+                    if (sr != null && sr.sprite != null)
+                    {
+                        min = sr.bounds.min;
+                        max = sr.bounds.max;
+                    }
+                    else
+                    {
+                        min = target.position - Vector3.one * 0.5f;
+                        max = target.position + Vector3.one * 0.5f;
+                    }
+                }
+        
+                if ((max - min).sqrMagnitude < 0.0001f)
+                {
+                    min = target.position - Vector3.one * 0.5f;
+                    max = target.position + Vector3.one * 0.5f;
+                }
             }
+
+            float z = target.position.z;
+            var worldCorners = new Vector3[4]
+            {
+                new(min.x, min.y, z), new(max.x, min.y, z),
+                new(max.x, max.y, z), new(min.x, max.y, z),
+            };
+            var screenCorners = new Vector3[4];
+            for (int i = 0; i < 4; i++)
+                screenCorners[i] = cam.WorldToScreenPoint(worldCorners[i]);
+            ApplyScreenCorners(screenCorners, padding); 
         }
         
-        if ((max - min).sqrMagnitude < 0.0001f)
-        {
-            min = target.position - Vector3.one * 0.5f;
-            max = target.position + Vector3.one * 0.5f;
-        }
-    }
-
-    float z = target.position.z;
-    var worldCorners = new Vector3[4]
-    {
-        new(min.x, min.y, z), new(max.x, min.y, z),
-        new(max.x, max.y, z), new(min.x, max.y, z),
-    };
-    var screenCorners = new Vector3[4];
-    for (int i = 0; i < 4; i++)
-        screenCorners[i] = cam.WorldToScreenPoint(worldCorners[i]);
-    ApplyScreenCorners(screenCorners, padding);
-}
-        
-        
-
         public void SetClickBlocker(bool active)
         {
             clickCatcherButton.interactable = active;

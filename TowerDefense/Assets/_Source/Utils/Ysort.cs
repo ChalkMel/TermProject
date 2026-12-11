@@ -22,7 +22,7 @@ namespace Utils
             if (sr == null) return;
 
             float y = transform.position.y;
-            if (y == _lastY) return;
+            if (Mathf.Approximately(y, _lastY)) return;
             _lastY = y;
 
             int order = Mathf.RoundToInt(-y * multiplier);

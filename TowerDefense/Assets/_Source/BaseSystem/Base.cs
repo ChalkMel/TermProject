@@ -14,8 +14,8 @@ namespace BaseSystem
         public float MaxHealth => maxHealth;
         public bool IsAlive => _currentHealth > 0f;
 
-        public System.Action<float, float> OnHealthChanged;
-        public System.Action OnBaseDestroyed;
+        public Action<float, float> OnHealthChanged;
+        public Action OnBaseDestroyed;
         public event Action OnBaseClicked;
 
         public void ConfigureMaxHealth(float value)
@@ -27,7 +27,7 @@ namespace BaseSystem
         }
 
         private void OnMouseDown()
-        {
+        { 
             OnBaseClicked.Invoke();
         }
 

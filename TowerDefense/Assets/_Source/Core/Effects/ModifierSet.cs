@@ -4,15 +4,15 @@ namespace Core.Effects
 {
     public sealed class ModifierSet
     {
+        private readonly Dictionary<object, float> _values = new();
+        private readonly Combine _mode;
+        
         public enum Combine
         {
             Max,
             Product,
             Sum
         }
-
-        private readonly Dictionary<object, float> _values = new();
-        private readonly Combine _mode;
 
         public ModifierSet(Combine mode)
         {
