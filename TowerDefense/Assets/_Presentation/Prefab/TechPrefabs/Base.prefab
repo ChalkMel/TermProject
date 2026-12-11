@@ -489,15 +489,9 @@ MonoBehaviour:
   heatSystem: {fileID: 4659526301310037888}
   fillBar: {fileID: 8245860249704218730}
   heatText: {fileID: 2067021040810882376}
+  normalColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
+  overheatColor: {r: 1, g: 0, b: 0, a: 1}
   button: {fileID: 3597854571754039114}
-  normalColor: {r: 1, g: 1, b: 1, a: 1}
-  sr: {fileID: 7152866037600569249}
-  coldColor: {r: 0.48238248, g: 0.6018279, b: 0.8628383, a: 1}
-  hotColor: {r: 0.91796553, g: 0.5584639, b: 0.53488994, a: 1}
-  coldThreshold: 0.25
-  hotThreshold: 0.75
-  smoothColor: 1
-  colorLerpSpeed: 2
 --- !u!1 &4599611333956161150
 GameObject:
   m_ObjectHideFlags: 0

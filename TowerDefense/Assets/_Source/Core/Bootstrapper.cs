@@ -139,7 +139,6 @@ namespace Core
     {
       if (heatSystem == null) return;
       heatSystem.ApplyDifficulty(difficulty);
-      heatSystem.SetAudio(audioService);
     }
     
     private void SetupAbilities(LevelConfig level)

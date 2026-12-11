@@ -274,11 +274,10 @@ public void Hide()
 
     private void RefreshTargetModeUI()
     {
-        bool show = _currentTower != null && _currentTower.SupportsTargetingModes;
-        
-        if (targetModeButton != null) targetModeButton.gameObject.SetActive(show);
-        if (targetModeText   != null) targetModeText.gameObject.SetActive(show);
+        if (targetModeButton == null) return;
 
+        bool show = _currentTower != null && _currentTower.SupportsTargetingModes;
+        targetModeButton.gameObject.SetActive(show);
         if (!show) return;
 
         string name = _currentTower.GetTargetingModeDisplayName();

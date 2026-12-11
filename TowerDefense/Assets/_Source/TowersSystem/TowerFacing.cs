@@ -29,13 +29,15 @@ namespace TowersSystem
 
             Vector2 towerPos = _tilemap.GetCellCenterWorld(_cell);
             Vector2 dir;
-            
+
+            // Приоритет — дорожный тайлмап: он один на сцену и содержит все дороги.
             if (_roadTilemap != null)
             {
                 if (!TryFindNearestRoadDirection(towerPos, out dir)) return;
             }
             else
             {
+                // Fallback: как раньше, по одному пути.
                 if (_path == null || _path.PointCount < 2) return;
                 Vector2 nearest = NearestPointOnPath(towerPos);
                 dir = nearest - towerPos;
@@ -61,16 +63,11 @@ namespace TowersSystem
 
             Vector3Int towerCell = _roadTilemap.WorldToCell(towerPos);
 
-            Vector2 bestAnyPos   = Vector2.zero;
-            float   bestAnySqr   = float.MaxValue;
-            bool    hasAny       = false;
-
-            Vector2 bestHorizPos = Vector2.zero;
-            float   bestHorizSqr = float.MaxValue;
-            bool    hasHorizontal = false;
+            Vector2 bestPos = Vector2.zero;
+            float  bestSqr = float.MaxValue;
+            bool   found   = false;
 
             int r = Mathf.Max(1, roadSearchRadius);
-            const float horizontalThreshold = 0.1f;
 
             for (int dx = -r; dx <= r; dx++)
             for (int dy = -r; dy <= r; dy++)
@@ -80,37 +77,17 @@ namespace TowersSystem
 
                 Vector2 roadPos = _roadTilemap.GetCellCenterWorld(cell);
                 float sqr = (roadPos - towerPos).sqrMagnitude;
-                if (sqr < 0.0001f) continue;
-                
-                if (sqr < bestAnySqr)
-                {
-                    bestAnySqr = sqr;
-                    bestAnyPos = roadPos;
-                    hasAny = true;
-                }
-                
-                float dxWorld = roadPos.x - towerPos.x;
-                if (Mathf.Abs(dxWorld) >= horizontalThreshold && sqr < bestHorizSqr)
-                {
-                    bestHorizSqr = sqr;
-                    bestHorizPos = roadPos;
-                    hasHorizontal = true;
-                }
-            }
-            
-            if (hasHorizontal)
-            {
-                dir = bestHorizPos - towerPos;
-                return true;
-            }
-            
-            if (hasAny)
-            {
-                dir = bestAnyPos - towerPos;
-                return true;
+                if (sqr < 0.0001f) continue;             // своя клетка — не дорога
+                if (sqr >= bestSqr) continue;
+
+                bestSqr = sqr;
+                bestPos = roadPos;
+                found   = true;
             }
 
-            return false;
+            if (!found) return false;
+            dir = bestPos - towerPos;
+            return true;
         }
 
         private Vector2 NearestPointOnPath(Vector2 point)

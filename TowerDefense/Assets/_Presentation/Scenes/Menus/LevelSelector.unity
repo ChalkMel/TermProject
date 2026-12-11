@@ -523,14 +523,6 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -529.4166
       objectReference: {fileID: 0}
-    - target: {fileID: 7678405385274554216, guid: 0e58d30767ea9754ba07a2ea24d91fcf, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -27.518982
-      objectReference: {fileID: 0}
-    - target: {fileID: 7678405385274554216, guid: 0e58d30767ea9754ba07a2ea24d91fcf, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -18.919983
-      objectReference: {fileID: 0}
     - target: {fileID: 7750213581306886470, guid: 0e58d30767ea9754ba07a2ea24d91fcf, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -854,7 +846,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1.1307373, y: 433.8}
+  m_AnchoredPosition: {x: -1.1307983, y: 433.8}
   m_SizeDelta: {x: -71.191, y: -948.26}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &379855462
@@ -1008,7 +1000,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1.1304932, y: -8.782532}
+  m_AnchoredPosition: {x: -1.1304932, y: -8.782593}
   m_SizeDelta: {x: -71.1909, y: -63.0856}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &488989193
@@ -1615,7 +1607,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -1.854065, y: -0.3710327}
+  m_AnchoredPosition: {x: -1.8540802, y: -0.3710327}
   m_SizeDelta: {x: -28.9277, y: -49.6966}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1168204420
@@ -2353,7 +2345,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2.94104, y: -60.733093}
+  m_AnchoredPosition: {x: -2.940979, y: -60.733093}
   m_SizeDelta: {x: -108.9497, y: -222.8517}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1545459776
@@ -3017,7 +3009,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 46.3
+  m_fontSize: 65.3
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3576,7 +3568,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70.1
+  m_fontSize: 72
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -3824,7 +3816,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 494000272056692211, guid: a10bb68319490964b8d52f326cafd677, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1

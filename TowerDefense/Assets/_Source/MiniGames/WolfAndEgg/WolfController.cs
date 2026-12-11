@@ -1,4 +1,3 @@
-using Core.Input;
 using UnityEngine;
 
 namespace MiniGames.WolfAndEggs
@@ -38,16 +37,18 @@ namespace MiniGames.WolfAndEggs
         private void Update()
         {
             if (!_active) return;
-            if (InputReader.Instance == null) return;
-
-            var input = InputReader.Instance;
 
             float targetX = transform.position.x;
             bool hasTarget = false;
 
             if (useKeyboard)
             {
-                float axis = input.Move.x;
+                float axis = Input.GetAxisRaw("Horizontal");
+                if (axis == 0f && Input.GetKey(KeyCode.A)) axis = -1f;
+                if (axis == 0f && Input.GetKey(KeyCode.LeftArrow)) axis = -1f;
+                if (axis == 0f && Input.GetKey(KeyCode.D)) axis = 1f;
+                if (axis == 0f && Input.GetKey(KeyCode.RightArrow)) axis = 1f;
+
                 if (Mathf.Abs(axis) > 0.01f)
                 {
                     targetX = transform.position.x + axis * moveSpeed * Time.deltaTime;
@@ -55,11 +56,12 @@ namespace MiniGames.WolfAndEggs
                 }
             }
 
-            if (usePointer && input.ClickHeld)
+            if (usePointer && (Input.GetMouseButton(0) || Input.touchCount > 0))
             {
-                Vector3 wp = Camera.main.ScreenToWorldPoint(input.Point);
+                Vector3 wp = Camera.main.ScreenToWorldPoint(Input.mousePosition);
                 float pointerX = Mathf.Clamp(wp.x, minX, maxX);
-                targetX = Mathf.MoveTowards(transform.position.x, pointerX, moveSpeed * Time.deltaTime);
+                targetX = Mathf.MoveTowards(transform.position.x, pointerX,
+                                            moveSpeed * Time.deltaTime);
                 hasTarget = true;
             }
 
@@ -67,6 +69,7 @@ namespace MiniGames.WolfAndEggs
 
             Vector3 p = transform.position;
             p.x = Mathf.Clamp(targetX, minX, maxX);
+
             float moveDelta = p.x - transform.position.x;
             transform.position = p;
 

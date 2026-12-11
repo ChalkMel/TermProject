@@ -313,11 +313,10 @@ namespace EnemySystem
 
         public EnemyRuntime SpawnTutorialEnemy(EnemyConfig config, Vector3 position)
         {
-            var e = GetFromPool(config);
-            if (e == null) return null;
-
-            e.transform.position = position;
-            e.transform.rotation = Quaternion.identity;
+            if (config == null || config.Prefab == null) return null;
+            var go = Instantiate(config.Prefab, position, Quaternion.identity);
+            var e = go.GetComponent<EnemyRuntime>();
+            if (e == null) { Destroy(go); return null; }
             e.Initialize(config, path, _credits, baseRef, _difficulty, _mana, _audio);
             return e;
         }

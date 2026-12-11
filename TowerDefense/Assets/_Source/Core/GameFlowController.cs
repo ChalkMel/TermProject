@@ -1,4 +1,3 @@
-using Core.Input;
 using LevelSystem;
 using UnityEngine.Serialization;
 
@@ -49,11 +48,7 @@ namespace Core
                 minigameHost.Finished += HandleMinigameFinished;
         }
 
-        private void Start() 
-        {
-            InputReader.Instance?.SetMode(GameplayMode.Game);
-            TransitionTo(GamePhase.Playing);
-        }
+        private void Start() => TransitionTo(GamePhase.Playing);
 
         private void OnDestroy()
         {
@@ -85,17 +80,6 @@ namespace Core
             CurrentPhase = next;
             _current = _states[next];
             _current.Enter();
-            
-            if (InputReader.Instance != null)
-            {
-                switch (next)
-                {
-                    case GamePhase.Playing: InputReader.Instance.SetMode(GameplayMode.Game); break;
-                    case GamePhase.Minigame: InputReader.Instance.SetMode(GameplayMode.Minigame); break;
-                    case GamePhase.Ended: InputReader.Instance.SetMode(GameplayMode.None); break;
-                }
-            }
-
             OnPhaseChanged?.Invoke(prev, next);
         }
 

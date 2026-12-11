@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Core.Input;
 using SoundSystem;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -41,14 +40,13 @@ namespace Ducks
 
         private void Update()
         {
-            if (InputReader.Instance == null) return;
-            if (!InputReader.Instance.ClickDown) return;
-            if (InputReader.Instance.IsPointerOverUI()) return;
+            if (!Input.GetMouseButtonDown(0)) return;
+            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
 
             var cam = Camera.main;
             if (cam == null) return;
 
-            Vector3 world = cam.ScreenToWorldPoint(InputReader.Instance.Point);
+            Vector3 world = cam.ScreenToWorldPoint(Input.mousePosition);
             world.z = 0f;
 
             Vector3Int cell = tilemap.WorldToCell(world);

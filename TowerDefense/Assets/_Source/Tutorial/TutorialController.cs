@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Abilities;
-using Core.Core;
-using Core.Speed;
 using EnemySystem;
 using EnemySystem.WavesSystem.Config;
 using HeatSystem;
@@ -76,6 +74,7 @@ namespace Tutorial
         private void Awake()
         {
             dialog.OnContinueRequested += Advance;
+            Time.timeScale = 8f;
 
             _towerPlacement.OnTowerPlaced += t =>
             {
@@ -157,9 +156,7 @@ namespace Tutorial
             _baselineHeatMax = false;
             _stepTime = 0f;
 
-            GameSpeed.Instance?.SetOverride(1);
-            if (step.PauseTime)
-                GameSpeed.Instance?.PushPause();
+            if (step.PauseTime) Time.timeScale = 0f;
 
             ApplyAction(step);
             ApplyTarget(step);
@@ -181,7 +178,7 @@ namespace Tutorial
         {
             if (_stepIndex < 0 || _stepIndex >= steps.Count) return;
             var step = steps[_stepIndex];
-            if (step.PauseTime) GameSpeed.Instance?.PopPause();
+            if (step.PauseTime) Time.timeScale = 1f;
             dialog.Hide();
             mask.Hide();
         }
@@ -189,7 +186,7 @@ namespace Tutorial
         private void Finish()
         {
             _running = false;
-            GameSpeed.Instance?.ClearOverride();
+            Time.timeScale = 1f;
             _towerPlacement.SetSellingEnabled(true);
             mask.Hide();
             dialog.Hide();
@@ -197,6 +194,10 @@ namespace Tutorial
 
         private void ApplyTarget(TutorialStep step)
         {
+            Debug.Log($"[Tutorial] TargetType={step.TargetType}, " +
+                      $"lastTower={(_lastPlacedTower != null ? _lastPlacedTower.name : "NULL")}, " +
+                      $"camMain={(Camera.main != null ? "OK" : "NULL")}, " +
+                      $"worldTarget={(step.WorldTarget != null ? step.WorldTarget.name : "NULL")}");
             switch (step.TargetType)
             {
                 case TutorialTargetType.Fullscreen: mask.ShowFullscreen(); break;
