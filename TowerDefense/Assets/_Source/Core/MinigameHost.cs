@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Core.Core;
+using Core.Speed;
 using MiniGames.TapTapGame;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -70,14 +71,12 @@ namespace Core
         private IEnumerator UnloadRoutine(bool won)
         {
             UnsubscribeFromMinigame();
-
             if (_scene.IsValid() && _scene.isLoaded)
                 yield return SceneManager.UnloadSceneAsync(_scene);
-
             _scene = default;
-            MinigameContext.Current = null;
+            
+            GameSpeed.Instance?.PopPause();
 
-            Time.timeScale = 1f;
             SetMainSceneVisuals(true);
             Finished?.Invoke(won);
         }

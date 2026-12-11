@@ -1,4 +1,5 @@
 using System;
+using Core.Input;
 using DG.Tweening;
 using Resources;
 using Pool;
@@ -58,16 +59,18 @@ namespace AcornSystem
             gameObject.SetActive(false);
         }
 
+       
         private void Update()
         {
             if (_picked) return;
-            if (!Input.GetMouseButtonDown(0)) return;
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+            if (InputReader.Instance == null) return;
+            if (!InputReader.Instance.ClickDown) return;
+            if (InputReader.Instance.IsPointerOverUI()) return;
 
             var cam = Camera.main;
             if (cam == null) return;
 
-            Vector2 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
+            Vector2 mouseWorld = cam.ScreenToWorldPoint(InputReader.Instance.Point);
             if (_collider.OverlapPoint(mouseWorld))
                 PickUp();
         }

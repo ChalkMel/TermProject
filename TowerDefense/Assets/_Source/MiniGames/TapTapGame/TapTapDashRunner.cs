@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Core.Input;
 using UnityEngine;
 using Utils;
 
@@ -105,12 +106,9 @@ namespace MiniGames.TapTapDash
             transform.rotation = Quaternion.Euler(0f, 0f, angle);
         }
 
-        private static bool IsTapPressed()
+        private bool IsTapPressed()
         {
-            if (Input.GetMouseButtonDown(0)) return true;
-            if (Input.GetKeyDown(KeyCode.Space)) return true;
-            if (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began) return true;
-            return false;
+            return InputReader.Instance != null && InputReader.Instance.TapDown;
         }
 
         private static Vector2Int ToVector(TurnDirection d) => d switch

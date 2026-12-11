@@ -1,5 +1,6 @@
 using System.Text;
 using Core.Effects;
+using Core.Input;
 using EnemySystem.Auras;
 using TMPro;
 using UnityEngine;
@@ -110,22 +111,24 @@ namespace EnemySystem
         
         private void Update()
         {
-            if (_current != null && Input.GetMouseButtonDown(1))
+            var input = InputReader.Instance;
+            if (input == null) return;
+
+            if (_current != null && input.CancelDown)
             {
                 Hide();
                 return;
             }
 
             if (_current == null) return;
-            if (!Input.GetMouseButtonDown(0)) return;
+            if (!input.ClickDown) return;
 
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-                return;
+            if (input.IsPointerOverUI()) return;
 
             var cam = Camera.main;
             if (cam == null) return;
 
-            Vector2 world = cam.ScreenToWorldPoint(Input.mousePosition);
+            Vector2 world = cam.ScreenToWorldPoint(input.Point);
             if (IsEnemyAt(world)) return;
 
             Hide();
