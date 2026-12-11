@@ -1,3 +1,4 @@
+using Core.Input;
 using UnityEngine;
 
 namespace EnemySystem.Auras
@@ -5,14 +6,15 @@ namespace EnemySystem.Auras
     [RequireComponent(typeof(EnemyAuraEmitter))]
     public class AuraVisual : MonoBehaviour
     {
-        [Tooltip("Спрайт-кружок. Если пусто — берётся первый SpriteRenderer в детях.")]
+        [Tooltip("Спрайт-кружок")]
         [SerializeField] private SpriteRenderer ringRenderer;
 
-        [Tooltip("Цвет кольца с альфой. Для дебаффа возьми фиолетовый.")]
+        [Tooltip("Цвет кольца с альфой")]
         [SerializeField] private Color ringColor = new(1f, 0.7f, 0.2f, 0.25f);
 
-        [Tooltip("Если true — кольцо видно всегда. Если false — только через Show().")]
-        [SerializeField] private bool showAlways = false;
+        private EnemyRuntime _enemy;
+        private bool _isHovered;
+        private bool _forced;
 
         private void Awake()
         {
@@ -22,28 +24,55 @@ namespace EnemySystem.Auras
             if (ringRenderer != null)
             {
                 ringRenderer.color = ringColor;
-                ringRenderer.enabled = showAlways;
+
+                var col = GetComponent<CircleCollider2D>();
+                if (col != null)
+                {
+                    float diameter = col.radius * 2f;
+                    var s = ringRenderer.transform.localScale;
+                    s.x = diameter;
+                    s.y = diameter;
+                    ringRenderer.transform.localScale = s;
+                }
             }
-            var col = GetComponent<CircleCollider2D>();
-            if (col != null)
-            {
-                float diameter = col.radius * 2f;
-                var s = ringRenderer.transform.localScale;
-                s.x = diameter;
-                s.y = diameter;
-                ringRenderer.transform.localScale = s;
-            }
+
+            _enemy = GetComponentInParent<EnemyRuntime>();
+            RefreshVisibility();
+        }
+
+        private void Update()
+        {
+            var input = InputReader.Instance;
+            var cam = Camera.main;
+            if (input == null || cam == null || _enemy == null || ringRenderer == null) return;
+
+            var body = _enemy.BodyCollider;
+            if (body == null) return;
+
+            Vector2 world = cam.ScreenToWorldPoint(input.Point);
+            bool hovering = body.OverlapPoint(world);
+
+            if (hovering == _isHovered) return;
+            _isHovered = hovering;
+            RefreshVisibility();
         }
 
         public void Show()
         {
-            if (ringRenderer != null) ringRenderer.enabled = true;
+            _forced = true;
+            RefreshVisibility();
         }
 
         public void Hide()
         {
-            if (!showAlways && ringRenderer != null)
-                ringRenderer.enabled = false;
+            _forced = false;
+            RefreshVisibility();
+        }
+
+        private void RefreshVisibility()
+        {
+            if (ringRenderer != null)
+                ringRenderer.enabled = _isHovered || _forced;
         }
     }
 }

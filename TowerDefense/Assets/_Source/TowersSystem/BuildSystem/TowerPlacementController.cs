@@ -1,5 +1,6 @@
 using System;
 using Core.Core;
+using Core.Input;
 using Resources;
 using SoundSystem;
 using TowersSystem.Config;
@@ -84,36 +85,40 @@ namespace TowersSystem.BuildSystem
 
         private void Update()
         {
+            if (InputReader.Instance == null) return;
             if (_selectedConfig != null) HandlePlacementUpdate();
             else HandleTooltipUpdate();
         }
 
         private void HandlePlacementUpdate()
         {
+            var input = InputReader.Instance;
+
             Vector3Int cell = GetCellUnderMouse();
             Vector3 worldPos = tilemap.GetCellCenterWorld(cell);
             bool valid = CanPlace(cell);
 
             _preview.Show(_selectedConfig, worldPos, tilemap.cellSize, valid);
 
-            if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
+            if (input.CancelDown)
             {
                 CancelPlacement();
                 return;
             }
 
-            if (Input.GetMouseButtonDown(0))
+            if (input.ClickDown)
             {
-                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+                if (input.IsPointerOverUI()) return;
                 if (!valid) return;
-
                 PlaceTower(_selectedConfig, cell);
             }
         }
 
         private void HandleTooltipUpdate()
         {
-            if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape))
+            var input = InputReader.Instance;
+
+            if (input.CancelDown)
             {
                 if (tooltip != null && tooltip.gameObject.activeSelf)
                 {
@@ -123,7 +128,7 @@ namespace TowersSystem.BuildSystem
                 _hoveredTower = null;
                 return;
             }
-            
+
             TowerRuntimeBase hovered = null;
             if (_registry.TryGet(GetCellUnderMouse(), out var t) && t != null)
                 hovered = t;
@@ -131,14 +136,13 @@ namespace TowersSystem.BuildSystem
             if (hovered != _hoveredTower)
             {
                 _hoveredTower = hovered;
-
                 if (hovered != null) _interaction.ShowRangeOnly(hovered);
                 else                 _interaction.HideRange();
             }
-            
-            if (Input.GetMouseButtonDown(0))
+
+            if (input.ClickDown)
             {
-                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+                if (input.IsPointerOverUI()) return;
                 if (tooltip != null && tooltip.gameObject.activeSelf) _interaction.Hide();
 
                 if (_registry.TryGet(GetCellUnderMouse(), out TowerRuntimeBase existing) && existing != null)
@@ -196,7 +200,7 @@ namespace TowersSystem.BuildSystem
 
         private Vector3Int GetCellUnderMouse()
         {
-            Vector3 worldPos = cam.ScreenToWorldPoint(Input.mousePosition);
+            Vector3 worldPos = cam.ScreenToWorldPoint(InputReader.Instance.Point);
             worldPos.z = 0f;
             return tilemap.WorldToCell(worldPos);
         }

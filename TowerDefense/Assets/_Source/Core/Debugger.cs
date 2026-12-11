@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Core
 {
@@ -8,7 +9,7 @@ namespace Core
     
     private void Update()
     {
-      if(Input.GetKeyDown(KeyCode.D))
+      if (Keyboard.current != null && Keyboard.current.dKey.wasPressedThisFrame)
         test.SetActive(!test.activeSelf);
     }
   }

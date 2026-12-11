@@ -8,6 +8,7 @@ namespace Core.Effects.Visuals
         public static StatusEffectVisualPool Instance { get; private set; }
 
         private readonly Dictionary<GameObject, Queue<PooledParticle>> _pools = new();
+        private readonly List<PooledParticle> _pendingReparent = new();
         private Transform _root;
 
         private void Awake()
@@ -33,10 +34,17 @@ namespace Core.Effects.Visuals
                 queue = new Queue<PooledParticle>();
                 _pools[prefab] = queue;
             }
+            
+            PooledParticle particle = null;
+            while (queue.Count > 0)
+            {
+                var candidate = queue.Dequeue();
+                if (candidate != null) { particle = candidate; break; }
+            }
 
-            PooledParticle particle = queue.Count > 0 ? queue.Dequeue() : CreateNew(prefab);
+            if (particle == null) particle = CreateNew(prefab);
             if (particle == null) return null;
-
+            
             particle.transform.SetParent(parent, false);
             particle.transform.localPosition = Vector3.zero;
             particle.transform.localRotation = Quaternion.identity;
@@ -48,11 +56,10 @@ namespace Core.Effects.Visuals
         {
             if (particle == null) return;
 
-            particle.transform.SetParent(_root, false);
-            particle.gameObject.SetActive(false);
-
             var prefab = particle.Prefab;
             if (prefab == null) { Destroy(particle.gameObject); return; }
+            
+            particle.gameObject.SetActive(false);
 
             if (!_pools.TryGetValue(prefab, out var queue))
             {
@@ -60,6 +67,21 @@ namespace Core.Effects.Visuals
                 _pools[prefab] = queue;
             }
             queue.Enqueue(particle);
+            
+            _pendingReparent.Add(particle);
+        }
+
+        private void LateUpdate()
+        {
+            if (_pendingReparent.Count == 0) return;
+
+            for (int i = 0; i < _pendingReparent.Count; i++)
+            {
+                var p = _pendingReparent[i];
+                if (p == null) continue;
+                p.transform.SetParent(_root, false);
+            }
+            _pendingReparent.Clear();
         }
 
         private PooledParticle CreateNew(GameObject prefab)

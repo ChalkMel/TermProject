@@ -103,10 +103,6 @@ public void ShowWorld(Transform target, float padding, float fixedSize = 0f)
     for (int i = 0; i < 4; i++)
         screenCorners[i] = cam.WorldToScreenPoint(worldCorners[i]);
     ApplyScreenCorners(screenCorners, padding);
-
-    Debug.Log($"[TutorialMask] ShowWorld cam={cam.name}, " +
-              $"bounds=({min.x:F1},{min.y:F1})..({max.x:F1},{max.y:F1}), " +
-              $"pos={maskArea.anchoredPosition}, size={maskArea.sizeDelta}");
 }
         
         

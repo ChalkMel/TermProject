@@ -54,6 +54,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8438912999177555966}
   - component: {fileID: 1957117696725157344}
+  - component: {fileID: -9199525356589131885}
   m_Layer: 0
   m_Name: Flow
   m_TagString: Untagged
@@ -91,4 +92,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   spawner: {fileID: 0}
   minigameHost: {fileID: 1814018071317304893}
-  lastWaveMinigame: {fileID: 11400000, guid: d44bce20b12f7df47b5d0c713bbed191, type: 2}
+  LastWaveMinigame: {fileID: 0}
+--- !u!114 &-9199525356589131885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8275358325528248175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 055500b0f7cd4a9cb344df9ee95064a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inputAsset: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  dontDestroyOnLoad: 1
