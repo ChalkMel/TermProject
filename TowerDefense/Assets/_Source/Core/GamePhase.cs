@@ -4,9 +4,9 @@ namespace Core
     {
         public enum GamePhase
         {
-            Playing,
-            Minigame,
-            Ended
+            Playing = 0,
+            Minigame = 1,
+            Ended = 2
         }
     }
 }

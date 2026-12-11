@@ -10,7 +10,6 @@ namespace LevelSystem.UI
         [SerializeField] private LevelCardButton cardPrefab;
 
         private readonly List<LevelCardButton> _cards = new();
-
         public event Action<LevelConfig> LevelClicked;
 
         public void Build(IList<LevelCardViewModel> items)
@@ -27,12 +26,6 @@ namespace LevelSystem.UI
                 card.Clicked += cfg => LevelClicked?.Invoke(cfg);
                 _cards.Add(card);
             }
-        }
-
-        public void SetSelected(LevelConfig level)
-        {
-            foreach (var c in _cards)
-                c.SetSelected(c.Config == level);
         }
 
         private void Clear()

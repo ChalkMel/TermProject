@@ -12,7 +12,7 @@ namespace BaseSystem
         [SerializeField] private Sprite normalSprite;
         [SerializeField] private Sprite brokenSprite;
         [SerializeField] private TextMeshProUGUI textHP;
-        [Tooltip("Порог, ниже которого показывается brokenSprite (доля от максимума)")]
+        [Tooltip("Threshhold of showing broken sprite")]
         [SerializeField, Range(0f, 1f)] private float brokenThreshold = 0.5f;
 
         private bool _isBroken;

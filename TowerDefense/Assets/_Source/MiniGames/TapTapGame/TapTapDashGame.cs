@@ -8,14 +8,8 @@ namespace MiniGames.TapTapGame
     public class TapTapDashGame : MonoBehaviour
     {
         [SerializeField] private TapTapDashRunner runner;
-
-        [Header("UI — Lose")]
         [SerializeField] private GameObject gameOverPanel;
-        
-        [Header("UI — Win")]
         [SerializeField] private GameObject winPanel;
-
-        [Header("Restart")]
         [SerializeField] private string restartSceneName = "";
 
         private bool _ended;

@@ -2,8 +2,8 @@ namespace EnemySystem.Status
 {
     public enum EnemyStatusType
     {
-        Slow,
-        MoveSpeedMultiplier,
-        OutgoingDamageMultiplier
+        Slow = 0,
+        MoveSpeedMultiplier = 2,
+        OutgoingDamageMultiplier = 3
     }
 }

@@ -8,15 +8,14 @@ namespace MiniGames.WolfAndEggs
     public class WolfAndEggsSettings : MinigameSettingsBase
     {
         [Header("Rules")]
-        [SerializeField] private int startingScore  = 0;
+        [SerializeField] private int startingScore = 0;
         [SerializeField] private int startingHealth = 3;
-        [SerializeField] private int maxHealth      = 5;
-        [Tooltip("Цель по очкам для победы.")]
-        [SerializeField] private int targetScore    = 10;
+        [SerializeField] private int maxHealth = 5;
+        [SerializeField] private int targetScore = 10;
 
-        public int StartingScore  => startingScore;
+        public int StartingScore => startingScore;
         public int StartingHealth => startingHealth;
-        public int MaxHealth      => maxHealth;
-        public int TargetScore    => targetScore;
+        public int MaxHealth => maxHealth;
+        public int TargetScore => targetScore;
     }
 }

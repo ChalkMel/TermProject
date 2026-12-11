@@ -5,6 +5,7 @@ using EnemySystem;
 using SoundSystem;
 using TowersSystem.Config;
 using TowersSystem.Stats;
+using UnityEngine.Serialization;
 
 namespace TowersSystem.Runtimes
 {
@@ -24,13 +25,13 @@ namespace TowersSystem.Runtimes
     protected const string color = "#c0f0d3";
     public bool IsMaxLevel => Level >= maxLevel;
     
-    protected float _levelRangeBonus;
-    protected const float level_range_bonus = .2f;
-    public bool CanBeBought;
+    protected float LevelRangeBonus;
+    protected const float LEVEL_RANGE_BONUS = .2f;
+    public bool canBeBought;
     private ParticleSystem _upgradeFX;
     public event Action<TowerRuntimeBase> OnTowerDestroyed;
 
-    public virtual float Range => Tower.Range + _levelRangeBonus;
+    public virtual float Range => Tower.Range + LevelRangeBonus;
     
     protected bool Paused;
     private EnemyPath _path;
@@ -72,7 +73,7 @@ namespace TowersSystem.Runtimes
       if (IsMaxLevel) return false;
       _upgradeFX.Play();
       Level++;
-      _levelRangeBonus += level_range_bonus;
+      LevelRangeBonus += LEVEL_RANGE_BONUS;
       OnRangeChanged?.Invoke(Range);
       return true;
     }
@@ -85,7 +86,7 @@ namespace TowersSystem.Runtimes
     public virtual void OnBeforeDestroy() { }
 
     public virtual string GetTooltipText() =>
-      $"<b>{Config.Name}</b> (Lv. {Level})\nRange: {Range:F1}";
+      $"\nRange: {Range:F1}";
     public virtual string GetUpgradePreviewText() =>
       null;
 

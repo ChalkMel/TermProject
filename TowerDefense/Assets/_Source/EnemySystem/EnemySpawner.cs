@@ -49,17 +49,11 @@ namespace EnemySystem
         private readonly Dictionary<EnemyConfig, ObjectPool<EnemyRuntime>> _enemyPools = new();
 
         private readonly List<EnemyRuntime> _aliveEnemies = new();
-        private int _spawnedInWave;
         private int _killedInWave;
         private int _totalInWave;
         private bool _waveSpawnFinished;
         private bool _lastWaveResolved;
         private bool _lastWaveSpawned;
-
-        public int KilledInWave => _killedInWave;
-        public int TotalInWave  => _totalInWave;
-        public int AliveInWave  => _aliveEnemies.Count;
-        public int CurrentWaveIndex => _currentWaveIndex;
 
         public Action<int> OnWaveStarted;
         public Action<int> OnWaveCompleted;
@@ -73,10 +67,10 @@ namespace EnemySystem
             Mana mana = null,
             IAudioService audio = null)
         {
-            _credits    = credits;
+            _credits = credits;
             _difficulty = difficulty;
-            _mana       = mana;
-            _audio      = audio;
+            _mana = mana;
+            _audio = audio;
             if (overrideWaves != null) waveGroups = overrideWaves;
             StartSpawning();
         }
@@ -129,7 +123,6 @@ namespace EnemySystem
             }
 
             _aliveEnemies.Clear();
-            _spawnedInWave = 0;
             _killedInWave = 0;
             _waveSpawnFinished = false;
 
@@ -203,7 +196,7 @@ namespace EnemySystem
                 return point != null;
             }
 
-            point   = spawnPoint;
+            point = spawnPoint;
             outPath = path;
             return point != null;
         }
@@ -255,11 +248,10 @@ namespace EnemySystem
             enemyRuntime.transform.rotation = Quaternion.identity;
 
             enemyRuntime.Initialize(enemyConfig, enemyPath, _credits, baseRef, _difficulty, _mana, _audio);
-            enemyRuntime.OnEnemyDied        += HandleEnemyDied;
+            enemyRuntime.OnEnemyDied += HandleEnemyDied;
             enemyRuntime.OnEnemyReachedBase += HandleEnemyReachedBase;
 
             _aliveEnemies.Add(enemyRuntime);
-            _spawnedInWave++;
         }
 
 
@@ -280,7 +272,7 @@ namespace EnemySystem
         private void Unsubscribe(EnemyRuntime enemy)
         {
             if (enemy == null) return;
-            enemy.OnEnemyDied        -= HandleEnemyDied;
+            enemy.OnEnemyDied -= HandleEnemyDied;
             enemy.OnEnemyReachedBase -= HandleEnemyReachedBase;
             _aliveEnemies.Remove(enemy);
         }
@@ -298,9 +290,9 @@ namespace EnemySystem
         
         public void InitForTutorial(Credits credits, DifficultyConfig difficulty, Mana mana)
         {
-            _credits    = credits;
+            _credits = credits;
             _difficulty = difficulty;
-            _mana       = mana;
+            _mana = mana;
         }
 
         public void StartWithWaves(WaveGroups waves)

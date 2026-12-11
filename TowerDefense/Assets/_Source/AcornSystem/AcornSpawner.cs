@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using Core.Core;
 using LevelSystem;
-using Pool;
 using Resources;
 using SoundSystem;
 using UI;
@@ -24,7 +23,6 @@ namespace AcornSystem
     [SerializeField] private float spawnInterval = 8f;
     [SerializeField] private int reward = 25;
     [SerializeField] private int maxAcorns = 3;
-    [Tooltip("Запас сверх maxAcorns — под анимацию подбора.")]
     [SerializeField] private int poolBuffer = 2;
 
     private readonly List<Vector3Int> _spawnCells = new();

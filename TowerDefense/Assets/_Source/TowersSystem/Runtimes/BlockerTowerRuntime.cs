@@ -15,8 +15,8 @@ namespace TowersSystem.Runtimes
         private EnemyHealthBar _healthBar;
 
         public float CurrentHealth => _currentHealth;
-        public float MaxHealth     => _maxHealth;
-        public bool  IsAlive       => _currentHealth > 0f;
+        public float MaxHealth => _maxHealth;
+        public bool  IsAlive => _currentHealth > 0f;
 
         protected override Color GizmoColor => Color.gray;
 

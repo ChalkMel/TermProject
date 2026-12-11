@@ -5,7 +5,6 @@ namespace MiniGames.TapTapDash
 {
   public class TapTapDashPath : MonoBehaviour
   {
-    [Tooltip("Tilemap, на котором нарисован уровень.")]
     [SerializeField] private Tilemap tilemap;
 
     public bool IsOnPath(Vector2 worldPos)

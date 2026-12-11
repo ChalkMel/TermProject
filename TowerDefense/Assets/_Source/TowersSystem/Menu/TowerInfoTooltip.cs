@@ -14,7 +14,6 @@ namespace TowersSystem.Menu
         [SerializeField] private Image icon;
 
         [Header("Offset")]
-        [Tooltip("Смещение тултипа относительно кнопки (в пикселях UI). Y > 0 — выше кнопки.")]
         [SerializeField] private Vector2 offsetFromButton = new Vector2(0f, 10f);
 
         private RectTransform _panelRect;
@@ -42,14 +41,13 @@ namespace TowersSystem.Menu
           if (panel == null || config == null || anchor == null) return;
           
           if (_panelRect == null) _panelRect = panel.GetComponent<RectTransform>(); 
-          if (_panelRect == null) { Debug.LogError("[Tooltip] Panel has no RectTransform"); return; }
           
           panel.SetActive(true);
           
-          nameText.text    = config.Name; 
+          nameText.text = config.Name; 
           description.text = BuildText(config); 
-          cost.text        = $"Цена: {config.Cost}"; 
-          icon.sprite      = config.Tile != null ? config.Tile.sprite : null;
+          cost.text = $"Цена: {config.Cost}"; 
+          icon.sprite = config.Tile != null ? config.Tile.sprite : null;
           PositionAbove(anchor); 
       }
       private void PositionAbove(RectTransform anchor) 

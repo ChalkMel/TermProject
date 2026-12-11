@@ -6,10 +6,7 @@ namespace EnemySystem.Auras
     [RequireComponent(typeof(EnemyAuraEmitter))]
     public class AuraVisual : MonoBehaviour
     {
-        [Tooltip("Спрайт-кружок")]
         [SerializeField] private SpriteRenderer ringRenderer;
-
-        [Tooltip("Цвет кольца с альфой")]
         [SerializeField] private Color ringColor = new(1f, 0.7f, 0.2f, 0.25f);
 
         private EnemyRuntime _enemy;

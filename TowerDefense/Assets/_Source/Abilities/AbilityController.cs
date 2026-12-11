@@ -25,9 +25,6 @@ namespace Abilities
         public System.Action<AbilityType> OnAbilityActivated;
         public System.Action<AbilityType> OnAbilityFailed;
 
-        public Mana Mana => _mana;
-        public IEnumerable<AbilityConfig> AvailableAbilities => _configs.Values;
-
         public void Configure(Mana manaRef, Base baseRefRef, HeatSystem.HeatSystem heatRef,
                               IReadOnlyList<AbilityConfig> levelAbilities)
         {
@@ -48,7 +45,7 @@ namespace Abilities
             }
         }
 
-        public bool HasAbility(AbilityType type) => _configs.ContainsKey(type);
+        private bool HasAbility(AbilityType type) => _configs.ContainsKey(type);
         public AbilityConfig GetConfig(AbilityType type) =>
             _configs.TryGetValue(type, out var cfg) ? cfg : null;
 

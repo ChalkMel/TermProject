@@ -24,7 +24,6 @@ namespace EnemySystem
         [Header("Death")]
         [SerializeField] private ParticleSystem deathParticles;
         [SerializeField] private float deathDelay = 1f;
-        [SerializeField] private bool autoDelayFromParticles = false;
         [SerializeField] private Collider2D bodyCollider;
         public Collider2D BodyCollider => bodyCollider;
         [SerializeField] private SpriteRenderer bodyRenderer;
@@ -44,8 +43,7 @@ namespace EnemySystem
         private float _damage;
         private int _reward;
         private float _currentHealth;
-
-        private bool _reachedBase;
+        
         private bool _isDying;
         public EnemyPath Path => _path;
         public int CurrentPointIndex => _currentPointIndex;
@@ -76,18 +74,14 @@ namespace EnemySystem
 
         private Vector3 _initialScale;
         private System.Action _returnCallback;
-        private Coroutine _deathRoutine;
 
-        // ── Pool ────────────────────────────────────────
         public void SetCallback(System.Action callback) => _returnCallback = callback;
 
         public void Activate()
         {
             StopAllCoroutines();
-            _deathRoutine = null;
             _paused = false;
             _isDying = false;
-            _reachedBase = false;
             _blockingTower = null;
             _attackCooldown = 0f;
 
@@ -98,7 +92,6 @@ namespace EnemySystem
         public void Deactivate()
         {
             StopAllCoroutines();
-            _deathRoutine = null;
             _returnCallback = null;
 
             if (bodyCollider != null) bodyCollider.enabled = false;
@@ -106,8 +99,7 @@ namespace EnemySystem
 
             gameObject.SetActive(false);
         }
-
-        // ── Lifecycle ───────────────────────────────────
+        
         private void Awake()
         {
             _initialScale = transform.localScale;
@@ -131,26 +123,31 @@ namespace EnemySystem
             float rewMult = difficulty?.EnemyRewardMultiplier  ?? 1f;
 
             _maxHealth = config.MaxHealth * hpMult;
-            _speed     = config.Speed      * spdMult;
-            _damage    = config.Damage     * dmgMult;
-            _reward    = Mathf.RoundToInt(config.Reward * rewMult);
+            _speed = config.Speed * spdMult;
+            _damage = config.Damage * dmgMult;
+            _reward = Mathf.RoundToInt(config.Reward * rewMult);
             _currentHealth = _maxHealth;
             _currentPointIndex = 0;
-
-            _reachedBase = false;
+            
             _isDying = false;
             _blockingTower = null;
             _attackCooldown = 0f;
 
             Status?.ResetForPool();
 
-            if (healthBar == null)    healthBar    = GetComponentInChildren<EnemyHealthBar>(true);
-            if (bodyCollider == null) bodyCollider = GetComponent<Collider2D>();
-            if (bodyRenderer == null) bodyRenderer = GetComponentInChildren<SpriteRenderer>();
+            if (healthBar == null)    
+                healthBar    = GetComponentInChildren<EnemyHealthBar>(true);
+            if (bodyCollider == null) 
+                bodyCollider = GetComponent<Collider2D>();
+            if (bodyRenderer == null) 
+                bodyRenderer = GetComponentInChildren<SpriteRenderer>();
 
-            if (healthBar != null)    healthBar.SetValue(1f);
-            if (bodyCollider != null) bodyCollider.enabled = true;
-            if (bodyRenderer != null) bodyRenderer.enabled = true;
+            if (healthBar != null)    
+                healthBar.SetValue(1f);
+            if (bodyCollider != null)
+                bodyCollider.enabled = true;
+            if (bodyRenderer != null)
+                bodyRenderer.enabled = true;
         }
         
         private void OnMouseDown()
@@ -214,8 +211,8 @@ namespace EnemySystem
             if (_path == null || _path.PointCount < 2) return;
 
             Vector2 targetPoint = _path.GetNextPoint(_currentPointIndex);
-            Vector2 direction   = (targetPoint - (Vector2)transform.position).normalized;
-            float moveSpeed     = _speed * Status.MoveSpeedMultiplier * Time.deltaTime;
+            Vector2 direction = (targetPoint - (Vector2)transform.position).normalized;
+            float moveSpeed = _speed * Status.MoveSpeedMultiplier * Time.deltaTime;
             transform.position += (Vector3)(direction * moveSpeed);
 
             if (Vector2.Distance(transform.position, targetPoint) < 0.1f)
@@ -229,7 +226,6 @@ namespace EnemySystem
         {
             if (_isDying) return;
             _isDying = true;
-            _reachedBase = true;
             _audio?.Play(SoundType.KettleAttacked);
             _base.GetDamage(_damage * Status.DamageMultiplier);
             OnEnemyReachedBase?.Invoke(this);
@@ -265,20 +261,14 @@ namespace EnemySystem
             if (deathParticles != null)
             {
                 deathParticles.Play();
-                if (autoDelayFromParticles)
-                {
-                    var main = deathParticles.main;
-                    delay = main.duration + main.startLifetime.constantMax;
-                }
             }
 
-            _deathRoutine = StartCoroutine(DeathRoutine(delay));
+            StartCoroutine(DeathRoutine(delay));
         }
 
         private IEnumerator DeathRoutine(float delay)
         {
             yield return new WaitForSeconds(delay);
-            _deathRoutine = null;
             _returnCallback?.Invoke();
         }
     }

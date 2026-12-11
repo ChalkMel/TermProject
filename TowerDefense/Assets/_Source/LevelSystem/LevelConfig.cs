@@ -29,7 +29,6 @@ namespace LevelSystem
         [field: SerializeField] public Sprite LevelIcon { get; private set; }
         
         [Header("Abilities")]
-        [Tooltip("Способности, доступные на этом уровне")]
         [field:SerializeField] public List<AbilityConfig> Abilities { get; private set; }= new List<AbilityConfig>();
         
         [Header("Audio")]

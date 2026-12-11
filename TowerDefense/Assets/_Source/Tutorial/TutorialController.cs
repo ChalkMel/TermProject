@@ -17,7 +17,8 @@ namespace Tutorial
 {
     public class TutorialController : MonoBehaviour
     {
-        [Header("Steps")] [SerializeField] private List<TutorialStep> steps = new();
+        [Header("Steps")] 
+        [SerializeField] private List<TutorialStep> steps = new();
 
         [Header("UI")] [SerializeField] private TutorialMask mask;
         [SerializeField] private TutorialDialogView dialog;
@@ -56,9 +57,12 @@ namespace Tutorial
         private int _stepIndex = -1;
         private bool _running;
 
-        public void Init(Credits credits, EnemySpawner enemySpawner,
-            TowerPlacementController towerPlacement, HeatSystem.HeatSystem heat,
-            AbilityController abilities, Camera cam)
+        public void Init(Credits credits, 
+            EnemySpawner enemySpawner, 
+            TowerPlacementController towerPlacement, 
+            HeatSystem.HeatSystem heat,
+            AbilityController abilities, 
+            Camera cam)
         {
 
             _credits = credits;
@@ -104,15 +108,6 @@ namespace Tutorial
                 if (step.Condition == TutorialConditionType.TowerPlaced)
                     mask.ShowWorld(tile, 10);
             };
-        }
-
-        private void HandleTooltipShown(TowerRuntimeBase tower)
-        {
-            if (_stepIndex < 0 || _stepIndex >= steps.Count) return;
-            var step = steps[_stepIndex];
-
-            if (step.Condition == TutorialConditionType.TowerUpgraded)
-                mask.Hide();
         }
 
         public void StartTutorial()

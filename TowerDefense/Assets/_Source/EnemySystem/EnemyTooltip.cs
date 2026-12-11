@@ -123,7 +123,7 @@ namespace EnemySystem
             if (_current == null) return;
             if (!input.ClickDown) return;
 
-            if (input.IsPointerOverUI()) return;
+            if (InputReader.IsPointerOverUI()) return;
 
             var cam = Camera.main;
             if (cam == null) return;

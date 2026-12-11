@@ -4,7 +4,6 @@ namespace MiniGames.TapTapDash
 {
   public class TapTapDashFinish : MonoBehaviour
   {
-    [Tooltip("Радиус попадания. Чуть больше половины клетки — прощает мелкие промахи.")]
     [SerializeField] private float radius = 0.6f;
 
     public float Radius => radius;

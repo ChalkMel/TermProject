@@ -13,10 +13,14 @@ namespace LevelSystem.UI
 
         public void Apply(LevelInfoViewModel vm)
         {
-            if (levelTitle != null)      levelTitle.text      = vm.Title;
-            if (levelSubtitle != null)   levelSubtitle.text   = vm.Subtitle;
-            if (difficultyText != null)  difficultyText.text  = vm.DifficultyText;
-            if (levelIcon != null && vm.Icon != null) levelIcon.sprite = vm.Icon;
+            if (levelTitle != null)      
+                levelTitle.text = vm.Title;
+            if (levelSubtitle != null)  
+                levelSubtitle.text = vm.Subtitle;
+            if (difficultyText != null) 
+                difficultyText.text = vm.DifficultyText;
+            if (levelIcon != null && vm.Icon != null)
+                levelIcon.sprite = vm.Icon;
         }
     }
 }

@@ -11,7 +11,7 @@ namespace HeatSystem
         [SerializeField] private TextMeshProUGUI heatText;
         [SerializeField] private Button button;
 
-        [Header("Wdtnf")]
+        [Header("Colors")]
         [SerializeField] private Color normalColor = Color.white;
         [SerializeField] private SpriteRenderer sr;
         [SerializeField] private Color coldColor;
@@ -31,9 +31,9 @@ namespace HeatSystem
 
             if (heatSystem == null) return;
 
-            heatSystem.OnHeatChanged        += Draw;
-            heatSystem.OnOverheated         += HandleOverheat;
-            heatSystem.OnOverheatRecovered  += HandleRecover;
+            heatSystem.OnHeatChanged += Draw;
+            heatSystem.OnOverheated += HandleOverheat;
+            heatSystem.OnOverheatRecovered += HandleRecover;
 
             Draw(heatSystem.Heat, heatSystem.MaxHeat);
 
@@ -45,9 +45,9 @@ namespace HeatSystem
         {
             if (heatSystem == null) return;
 
-            heatSystem.OnHeatChanged        -= Draw;
-            heatSystem.OnOverheated         -= HandleOverheat;
-            heatSystem.OnOverheatRecovered  -= HandleRecover;
+            heatSystem.OnHeatChanged -= Draw;
+            heatSystem.OnOverheated -= HandleOverheat;
+            heatSystem.OnOverheatRecovered -= HandleRecover;
         }
 
         private void Update()

@@ -7,7 +7,6 @@ namespace MiniGames.WolfAndEggs
     [RequireComponent(typeof(Collider2D))]
     public class FallingItem : MonoBehaviour
     {
-        [Tooltip("Ниже этого Y предмет считается упавшим мимо.")]
         [SerializeField] private float missYThreshold = -8f;
 
         private FallingItemConfig _config;

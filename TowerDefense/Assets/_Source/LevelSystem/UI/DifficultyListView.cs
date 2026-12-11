@@ -28,12 +28,6 @@ namespace LevelSystem.UI
             }
         }
 
-        public void SetSelected(DifficultyConfig difficulty)
-        {
-            foreach (var b in _buttons)
-                b.SetSelected(b.Config == difficulty);
-        }
-
         private void Clear()
         {
             foreach (var b in _buttons)

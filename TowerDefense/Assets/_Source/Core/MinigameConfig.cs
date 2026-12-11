@@ -9,8 +9,6 @@ namespace Core
         {
             [field: SerializeField] public string SceneName   { get; private set; }
             [field: SerializeField] public string DisplayName { get; private set; }
-            
-            [Tooltip("Настройки мини-игры")]
             [field: SerializeField] public MinigameSettingsBase Settings { get; private set; }
         }
     }

@@ -5,7 +5,6 @@ namespace MiniGames
 {
     public class MinigameStartGate : MonoBehaviour
     {
-        [Tooltip("Оверлей с надписью Tap to start / кнопкой Start. Скрывается после старта.")]
         [SerializeField] private GameObject overlay;
 
         private bool _started;

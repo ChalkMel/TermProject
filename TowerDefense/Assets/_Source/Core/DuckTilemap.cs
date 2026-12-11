@@ -13,12 +13,9 @@ namespace Ducks
     {
         [Header("Refs")]
         [SerializeField] private Tilemap tilemap;
-        [Tooltip("Какие тайлы — утки. Пусто = весь тайлмап.")]
-        [SerializeField] private List<TileBase> duckTiles = new();
 
         [Header("Audio")]
         [SerializeField] private SoundType quackSound = SoundType.DuckQuack;
-        [Tooltip("Мини-пауза между кряками одной утки.")]
         [SerializeField] private float sameCellCooldown = 0.2f;
 
         [Header("Feedback")]
@@ -26,24 +23,19 @@ namespace Ducks
         [SerializeField] private float punchAmount  = 0.2f;
         [SerializeField] private float punchDuration = 0.15f;
         [SerializeField] private AudioService audio;
-
-        private readonly HashSet<TileBase> _duckSet = new();
+        
         private readonly Dictionary<Vector3Int, float> _lastQuackTime = new();
 
         private void Awake()
         {
             if (tilemap == null) tilemap = GetComponent<Tilemap>();
-
-            _duckSet.Clear();
-            foreach (var d in duckTiles)
-                if (d != null) _duckSet.Add(d);
         }
 
         private void Update()
         {
             if (InputReader.Instance == null) return;
             if (!InputReader.Instance.ClickDown) return;
-            if (InputReader.Instance.IsPointerOverUI()) return;
+            if (InputReader.IsPointerOverUI()) return;
 
             var cam = Camera.main;
             if (cam == null) return;
@@ -54,7 +46,6 @@ namespace Ducks
             Vector3Int cell = tilemap.WorldToCell(world);
             TileBase tile = tilemap.GetTile(cell);
             if (tile == null) return;
-            if (_duckSet.Count > 0 && !_duckSet.Contains(tile)) return;
 
             Quack(cell);
         }

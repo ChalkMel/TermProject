@@ -43,21 +43,20 @@ namespace EnemySystem
             _target = _current = 1f;
             Apply(1f, force: true);
         }
+        private void LateUpdate() 
+        {
+            if (!smooth) return;
+            if (Mathf.Approximately(_current, _target)) return;
+         
+            _current = Mathf.MoveTowards(_current, _target, smoothSpeed * Time.deltaTime);
+            Apply(_current, force: false);
+        }
 
         public void SetValue(float normalized)
         {
             _target = Mathf.Clamp01(normalized);
             if (!smooth) { _current = _target; Apply(_current, force: true); }
             else          Apply(_current, force: false);
-        }
-
-        private void LateUpdate()
-        {
-            if (!smooth) return;
-            if (Mathf.Approximately(_current, _target)) return;
-
-            _current = Mathf.MoveTowards(_current, _target, smoothSpeed * Time.deltaTime);
-            Apply(_current, force: false);
         }
 
         private void Apply(float normalized, bool force)
@@ -72,8 +71,7 @@ namespace EnemySystem
             pos.x = _fillInitialLocalPos.x - _fillFullWidth * (1f - normalized) * 0.5f;
             fill.localPosition = pos;
             
-            bool visible = true;
-            if (hideWhenFull  && normalized >= 0.999f) visible = false;
+            bool visible = !(hideWhenFull  && normalized >= 0.999f);
             if (hideWhenEmpty && normalized <= 0.001f) visible = false;
 
             if (healthBar != null) healthBar.SetActive(visible);

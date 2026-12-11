@@ -106,12 +106,6 @@ namespace LevelSystem.UI
         {
             if (!_model.CanStart) return;
             if (!LevelProgress.IsUnlocked(_model.SelectedLevel, levels)) return;
-
-            if (string.IsNullOrEmpty(_model.SelectedLevel.SceneName))
-            {
-                Debug.LogError($"У уровня '{_model.SelectedLevel.name}' не задан SceneName.");
-                return;
-            }
             if (_model.SelectedDifficulty == null)
             {
                 var fallback = defaultDifficulty != null ? defaultDifficulty : (difficulties.Count > 0 ? difficulties[0] : null);

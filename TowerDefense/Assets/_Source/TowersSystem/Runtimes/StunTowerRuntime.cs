@@ -30,7 +30,7 @@ namespace TowersSystem.Runtimes
     public override string GetUpgradePreviewText()
     {
       float nextStun  = StunOnHit + stunBonusPerLevel;
-      float nextRange = Range + level_range_bonus;
+      float nextRange = Range + LEVEL_RANGE_BONUS;
 
       return $"Стан: {StunOnHit:F2}s → <color={color}>{nextStun:F2}s</color={color}>\n" +
              $"Урон: {Range:F1} → <color={color}>{nextRange:F1}</color={color}>";

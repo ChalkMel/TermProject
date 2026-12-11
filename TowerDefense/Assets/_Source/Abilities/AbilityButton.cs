@@ -17,27 +17,6 @@ namespace Abilities
 
         public AbilityType Type => _config != null ? _config.Type : default;
 
-        public void Init(AbilityController controller, AbilityConfig config)
-        {
-            _controller = controller;
-            _config = config;
-
-            if (button != null) button.onClick.AddListener(HandleClick);
-
-            if (icon != null)
-            {
-                icon.sprite  = config.Icon;
-                icon.enabled = config.Icon != null;
-            }
-        }
-
-        private void OnDestroy()
-        {
-            if (button != null) button.onClick.RemoveListener(HandleClick);
-        }
-
-        private void HandleClick() => _controller?.TryActivate(_config.Type);
-
         private void Update()
         {
             if (_controller == null || _config == null) return;
@@ -59,6 +38,14 @@ namespace Abilities
             }
         }
         
+        private void OnDestroy()
+        {
+            if (button != null) button.onClick.RemoveListener(HandleClick);
+        }
+
+        private void HandleClick() => _controller?.TryActivate(_config.Type);
+        
+        
         public void OnPointerEnter(PointerEventData eventData)
         {
             if (_config == null) return;
@@ -68,6 +55,20 @@ namespace Abilities
         public void OnPointerExit(PointerEventData eventData)
         {
             AbilityTooltip.Instance?.Hide();
+        }
+        
+        public void Init(AbilityController controller, AbilityConfig config)
+        {
+            _controller = controller;
+            _config = config;
+
+            if (button != null) button.onClick.AddListener(HandleClick);
+
+            if (icon != null)
+            {
+                icon.sprite  = config.Icon;
+                icon.enabled = config.Icon != null;
+            }
         }
     }
 }

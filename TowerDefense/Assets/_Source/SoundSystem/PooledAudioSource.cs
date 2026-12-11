@@ -36,15 +36,12 @@ namespace SoundSystem
         {
             if (config == null || config.Clip == null) return;
 
-            _source.clip                  = config.Clip;
+            _source.clip = config.Clip;
             _source.outputAudioMixerGroup = config.MixerGroup;
-            _source.volume                = config.Volume;
-            _source.pitch                 = 1f + UnityEngine.Random.Range(
-                                                -config.PitchVariation,
-                                                 config.PitchVariation);
-            _source.loop                  = config.Loop;
+            _source.volume = config.Volume;
+            _source.pitch = 1f + UnityEngine.Random.Range(-config.PitchVariation, config.PitchVariation);
+            _source.loop = config.Loop;
             
-
             _source.Play();
 
             if (!config.Loop)

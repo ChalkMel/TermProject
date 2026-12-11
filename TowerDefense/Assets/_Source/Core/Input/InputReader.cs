@@ -23,11 +23,11 @@ namespace Core.Input
         private InputAction _tap;
 
         public Vector2 Point => _point?.ReadValue<Vector2>() ?? Vector2.zero;
-        public Vector2 Move  => _move?.ReadValue<Vector2>() ?? Vector2.zero;
-        public bool ClickDown  => _click  != null && _click.WasPressedThisFrame();
-        public bool ClickHeld  => _click  != null && _click.IsPressed();
+        public Vector2 Move => _move?.ReadValue<Vector2>() ?? Vector2.zero;
+        public bool ClickDown => _click != null && _click.WasPressedThisFrame();
+        public bool ClickHeld => _click != null && _click.IsPressed();
         public bool CancelDown => _cancel != null && _cancel.WasPressedThisFrame();
-        public bool TapDown    => _tap    != null && _tap.WasPressedThisFrame();
+        public bool TapDown => _tap != null && _tap.WasPressedThisFrame();
 
         private void Awake()
         {
@@ -71,7 +71,7 @@ namespace Core.Input
             }
         }
 
-        public bool IsPointerOverUI()
+        public static bool IsPointerOverUI()
         {
             var es = EventSystem.current;
             return es != null && es.IsPointerOverGameObject();

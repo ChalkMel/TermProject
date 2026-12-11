@@ -28,7 +28,7 @@ namespace TowersSystem.Runtimes
 
         private void ApplySplashDamage(Vector2 center)
         {
-            float dmg = Damage;   // = (Tower.Damage + levelBonus) * Status.Multiplier
+            float dmg = Damage;
             if (dmg <= 0f) return;
 
             _hitEnemies.Clear();
@@ -51,12 +51,6 @@ namespace TowersSystem.Runtimes
 
         private void SpawnExplosionVisual(Vector2 center)
         {
-            if (Config.ExplosionVfxPrefab == null)
-            {
-                Debug.LogWarning("[AreaTower] ExplosionVfxPrefab не назначен в TowerConfig!");
-                return;
-            }
-
             var vfx = Instantiate(Config.ExplosionVfxPrefab, center, Quaternion.identity);
 
             var s = vfx.transform.localScale;
@@ -87,7 +81,7 @@ namespace TowersSystem.Runtimes
             float nextBonus  = LevelDamageBonus + Config.Damage * 0.3f;
             float nextDamage = (Config.Damage + nextBonus)
                                * Status.GetMultiplier(TowerStat.OutgoingDamage);
-            float nextRange  = Range + level_range_bonus;
+            float nextRange  = Range + LEVEL_RANGE_BONUS;
 
             return $"Урон: {Damage:F1} → <color={color}>{nextDamage:F1}</color>\n" +
                    $"Радиус: {Range:F1} → <color={color}>{nextRange:F1}</color>";

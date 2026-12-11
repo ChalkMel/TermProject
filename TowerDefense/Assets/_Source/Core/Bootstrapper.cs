@@ -3,7 +3,6 @@ using AcornSystem;
 using BaseSystem;
 using Core.Core;
 using EnemySystem;
-using HeatSystem;
 using LevelSystem;
 using Resources;
 using ResourceSystem;

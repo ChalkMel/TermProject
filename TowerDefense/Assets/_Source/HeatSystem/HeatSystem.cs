@@ -40,9 +40,9 @@ namespace HeatSystem
 
         public bool IsAlive => baseRef == null || baseRef.IsAlive;
 
-        public System.Action<float, float> OnHeatChanged;
-        public System.Action OnOverheated;
-        public System.Action OnOverheatRecovered;
+        public Action<float, float> OnHeatChanged;
+        public Action OnOverheated;
+        public Action OnOverheatRecovered;
 
         public void PauseGameplay()  => enabled = false;
         public void ResumeGameplay() => enabled = true;
@@ -149,8 +149,6 @@ namespace HeatSystem
             heatPerPress    *= difficulty.HeatPerPressMultiplier;
             overheatDamage  *= difficulty.OverheatDamageMultiplier;
         }
-
-        public void SetMaxHeat(float value) => maxHeat = Mathf.Max(1f, value);
         public void SetDecay(float perSecond) => decayPerSecond = perSecond;
 
         private void OnDestroy()

@@ -66,7 +66,7 @@ namespace TowersSystem.Runtimes
             if (!base.UpgradeTower()) return false;
 
             _levelBuffBonus += SlowBonusPerLevel;
-            _levelRangeBonus += RangeBonusPerLevel;
+            LevelRangeBonus += RangeBonusPerLevel;
 
             RefreshEffects();
 
@@ -104,7 +104,7 @@ namespace TowersSystem.Runtimes
                 100f
             );
 
-            float nextRange = Range + _levelRangeBonus + RangeBonusPerLevel;
+            float nextRange = Range + LevelRangeBonus + RangeBonusPerLevel;
 
             return $"Эффект: -{EffectiveSlowPercent}% → -{nextSlow}%\n" +
                    $"Радиус: {Range:F1} → {nextRange:F1}";

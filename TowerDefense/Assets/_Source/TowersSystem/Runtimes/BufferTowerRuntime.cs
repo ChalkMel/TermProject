@@ -9,8 +9,8 @@ namespace TowersSystem.Runtimes
 {
     public class BufferTowerRuntime : TowerRuntimeBase
     {
-        private const int BuffBonusPerLevel = 5;
-        private const float RangeBonusPerLevel = 0.2f;
+        private const int BUFF_BONUS_PER_LEVEL = 5;
+        private const float RANGE_BONUS_PER_LEVEL = 0.2f;
 
         private readonly Dictionary<AttackerTowerRuntime, BuffEntry> _buffedAttackers = new();
         
@@ -32,8 +32,8 @@ namespace TowersSystem.Runtimes
             if (!base.UpgradeTower())
                 return false;
 
-            _levelBuffBonus += BuffBonusPerLevel;
-            _levelRangeBonus += RangeBonusPerLevel;
+            _levelBuffBonus += BUFF_BONUS_PER_LEVEL;
+            LevelRangeBonus += RANGE_BONUS_PER_LEVEL;
 
             RefreshBuffs();
 
@@ -88,8 +88,8 @@ namespace TowersSystem.Runtimes
 
         public override string GetUpgradePreviewText()
         {
-            int nextBuff = EffectiveBuff + BuffBonusPerLevel;
-            float nextRange = Range + _levelRangeBonus + RangeBonusPerLevel;
+            int nextBuff = EffectiveBuff + BUFF_BONUS_PER_LEVEL;
+            float nextRange = Range + LevelRangeBonus + RANGE_BONUS_PER_LEVEL;
 
             return $"Бафф: +{EffectiveBuff}% → +{nextBuff}%\n" +
                    $"Радиус: {Range:F1} → {nextRange:F1}";

@@ -14,11 +14,11 @@ namespace LevelSystem.UI
         public LevelCardViewModel(LevelConfig config, string title, string subtitle,
             Sprite icon, bool locked, bool completed)
         {
-            Config    = config;
-            Title     = title;
-            Subtitle  = subtitle;
-            Icon      = icon;
-            Locked    = locked;
+            Config = config;
+            Title = title;
+            Subtitle = subtitle;
+            Icon = icon;
+            Locked = locked;
             Completed = completed;
         }
     }

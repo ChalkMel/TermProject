@@ -29,7 +29,8 @@ namespace EnemySystem.Status
         public bool IsStunned => _stunTimer > 0f;
 
         public float StunRemaining => _stunTimer;
-
+        
+        
         public float MoveSpeedMultiplier =>
             (1f - _slowPercent.Resolve()) *
             GetMultiplier(EnemyStat.MoveSpeed);
@@ -42,6 +43,20 @@ namespace EnemySystem.Status
 
         public ModifierSet SlowPercent => _slowPercent;
 
+        private void Update()
+        {
+            if (!IsStunned)
+                return;
+
+            _stunTimer -= Time.deltaTime;
+
+            if (_stunTimer <= 0f)
+            {
+                _stunTimer = 0f;
+                OnStunEnded?.Invoke();
+            }
+        }
+        
         public ModifierSet GetMultiplierSet(EnemyStat stat)
         {
             return _multipliers.TryGetValue(stat, out var set)
@@ -65,20 +80,6 @@ namespace EnemySystem.Status
 
             if (!wasStunned)
                 OnStunStarted?.Invoke();
-        }
-
-        private void Update()
-        {
-            if (!IsStunned)
-                return;
-
-            _stunTimer -= Time.deltaTime;
-
-            if (_stunTimer <= 0f)
-            {
-                _stunTimer = 0f;
-                OnStunEnded?.Invoke();
-            }
         }
         
         public void ResetForPool()

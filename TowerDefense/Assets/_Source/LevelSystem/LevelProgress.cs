@@ -48,13 +48,6 @@ namespace LevelSystem
       PlayerPrefs.Save();
     }
 
-    public static void ResetLevel(LevelConfig level) //это для меня
-    {
-      if (level == null) return;
-      PlayerPrefs.DeleteKey(Key(level));
-      PlayerPrefs.Save();
-    }
-
     public static void ResetAll(IEnumerable<LevelConfig> levels)
     {
       if (levels == null) return;

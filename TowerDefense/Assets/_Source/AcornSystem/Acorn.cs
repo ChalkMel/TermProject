@@ -24,11 +24,20 @@ namespace AcornSystem
         private Tween _returnTween;
 
         public event Action<Acorn> OnPickedUp;
-
-        private void Awake()
+        
+        private void Update()
         {
-            _collider = GetComponent<Collider2D>();
-            if (_collider != null) _collider.isTrigger = true;
+            if (_picked) return;
+            if (InputReader.Instance == null) return;
+            if (!InputReader.Instance.ClickDown) return;
+            if (InputReader.IsPointerOverUI()) return;
+
+            var cam = Camera.main;
+            if (cam == null) return;
+
+            Vector2 mouseWorld = cam.ScreenToWorldPoint(InputReader.Instance.Point);
+            if (_collider.OverlapPoint(mouseWorld))
+                PickUp();
         }
 
         public void Initialize(AcornSpawner spawner, Credits credits, int reward, IAudioService audio)
@@ -37,7 +46,10 @@ namespace AcornSystem
             _credits = credits;
             _reward  = reward;
             _audio   = audio;
+            _collider = GetComponent<Collider2D>();
+            if (_collider != null) _collider.isTrigger = true;
         }
+        
 
         public void SetCallback(Action callback) => _returnCallback = callback;
 
@@ -59,23 +71,8 @@ namespace AcornSystem
             gameObject.SetActive(false);
         }
 
-       
-        private void Update()
-        {
-            if (_picked) return;
-            if (InputReader.Instance == null) return;
-            if (!InputReader.Instance.ClickDown) return;
-            if (InputReader.Instance.IsPointerOverUI()) return;
 
-            var cam = Camera.main;
-            if (cam == null) return;
-
-            Vector2 mouseWorld = cam.ScreenToWorldPoint(InputReader.Instance.Point);
-            if (_collider.OverlapPoint(mouseWorld))
-                PickUp();
-        }
-
-        public void PickUp()
+        private void PickUp()
         {
             if (_picked) return;
             _picked = true;

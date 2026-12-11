@@ -108,7 +108,7 @@ namespace TowersSystem.BuildSystem
 
             if (input.ClickDown)
             {
-                if (input.IsPointerOverUI()) return;
+                if (InputReader.IsPointerOverUI()) return;
                 if (!valid) return;
                 PlaceTower(_selectedConfig, cell);
             }
@@ -142,7 +142,7 @@ namespace TowersSystem.BuildSystem
 
             if (input.ClickDown)
             {
-                if (input.IsPointerOverUI()) return;
+                if (InputReader.IsPointerOverUI()) return;
                 if (tooltip != null && tooltip.gameObject.activeSelf) _interaction.Hide();
 
                 if (_registry.TryGet(GetCellUnderMouse(), out TowerRuntimeBase existing) && existing != null)

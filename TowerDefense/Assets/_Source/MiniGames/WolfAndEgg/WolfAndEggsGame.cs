@@ -19,18 +19,14 @@ namespace MiniGames.WolfAndEggs
         [SerializeField] private int maxHealth = 5;
         [SerializeField] private bool scoreCanGoNegative = false;
 
-        [Tooltip("Цель по очкам. 0 или меньше — цель отключена, победа по завершении всех предметов.")]
+        [Tooltip("Target score")]
         [SerializeField] private int targetScore = 10;
 
         [Header("UI — In-Game")]
         [SerializeField] private TextMeshProUGUI scoreText;
-        [Tooltip("Картинки здоровья. Порядок: 0 — первый хп. Длина должна быть >= maxHealth.")]
         [SerializeField] private Image[] healthIcons;
-        [Tooltip("Спрайт для полного хп (если задан, применяется к активным иконкам).")]
         [SerializeField] private Sprite healthFullSprite;
-        [Tooltip("Спрайт для пустого хп (если задан, применяется к неактивным иконкам).")]
         [SerializeField] private Sprite healthEmptySprite;
-        [Tooltip("Если true — пустые иконки скрываются, а не заменяются на empty-спрайт.")]
         [SerializeField] private bool hideEmptyHealthIcons = true;
 
         [SerializeField] private TextMeshProUGUI targetText;
@@ -61,8 +57,8 @@ namespace MiniGames.WolfAndEggs
 
             if (spawner != null)
             {
-                spawner.OnItemCaught        += HandleCaught;
-                spawner.OnItemMissed        += HandleMissed;
+                spawner.OnItemCaught += HandleCaught;
+                spawner.OnItemMissed += HandleMissed;
                 spawner.OnSequenceCompleted += HandleSequenceCompleted;
             }
 
@@ -81,8 +77,8 @@ namespace MiniGames.WolfAndEggs
         private void OnDestroy()
         {
             if (spawner == null) return;
-            spawner.OnItemCaught        -= HandleCaught;
-            spawner.OnItemMissed        -= HandleMissed;
+            spawner.OnItemCaught -= HandleCaught;
+            spawner.OnItemMissed -= HandleMissed;
             spawner.OnSequenceCompleted -= HandleSequenceCompleted;
         }
         
@@ -91,10 +87,10 @@ namespace MiniGames.WolfAndEggs
             var s = MinigameContext.GetSettings<WolfAndEggsSettings>();
             if (s == null) return;
 
-            startingScore  = s.StartingScore;
+            startingScore = s.StartingScore;
             startingHealth = s.StartingHealth;
-            maxHealth      = s.MaxHealth;
-            targetScore    = s.TargetScore;
+            maxHealth = s.MaxHealth;
+            targetScore = s.TargetScore;
         }
         
         private void PrewarmHealthIcons()

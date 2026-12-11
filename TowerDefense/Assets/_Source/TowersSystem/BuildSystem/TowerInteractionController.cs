@@ -23,8 +23,8 @@ namespace TowersSystem.BuildSystem
     {
       _credits = credits;
       _tooltip = tooltip;
-      _range   = range;
-      _audio   = audio;
+      _range = range;
+      _audio = audio;
       _tooltip.OnHidden += HandleTooltipHidden;
     }
 

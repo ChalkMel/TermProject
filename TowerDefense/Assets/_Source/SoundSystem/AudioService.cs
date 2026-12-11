@@ -29,13 +29,6 @@ namespace SoundSystem
             }
             Instance = this;
 
-            if (audioSourcePrefab == null)
-            {
-                Debug.LogError("[AudioService] audioSourcePrefab is not assigned!");
-                enabled = false;
-                return;
-            }
-
             var factory = new Factory<PooledAudioSource>(audioSourcePrefab);
             _pool = new ObjectPool<PooledAudioSource>(factory, maxPoolSize, startPoolSize);
 
@@ -77,11 +70,11 @@ namespace SoundSystem
             var config = library != null ? library.Get(type) : null;
             if (config == null || config.Clip == null) return;
 
-            _currentMusic                     = type;
-            musicSource.clip                  = config.Clip;
+            _currentMusic = type;
+            musicSource.clip = config.Clip;
             musicSource.outputAudioMixerGroup = config.MixerGroup;
-            musicSource.volume                = config.Volume;
-            musicSource.loop                  = true;
+            musicSource.volume = config.Volume;
+            musicSource.loop = true;
             musicSource.Play();
         }
 

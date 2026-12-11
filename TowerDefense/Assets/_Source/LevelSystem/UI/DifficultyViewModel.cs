@@ -8,8 +8,8 @@ namespace LevelSystem.UI
 
         public DifficultyViewModel(DifficultyConfig config, string label, string description)
         {
-            Config      = config;
-            Label       = label;
+            Config = config;
+            Label = label;
             Description = description;
         }
     }
